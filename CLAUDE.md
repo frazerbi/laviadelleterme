@@ -808,6 +808,12 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
 - `Notice` (Successo, Errore, Info), con gli stessi colori di `wc-notices.css`.
 - `Riepilogo carrello`: il riquadro "Totale carrello".
 - Menu, footer, newsletter e il blocco Destinazioni, che erano gia' componenti.
+- Sezione `Account e checkout`: `Badge stato` (come `.booking-status`), `Voce menu account`, `Campo con etichetta`,
+  `Metodo di pagamento` (con i campi carta se selezionato), `Voce mini carrello`, `Riga ordine`, `Pulsante social`
+  e `Pulsante wallet`.
+
+Su `Page 1` ci sono anche i mockup Checkout, Mini carrello aperto, Il mio account e Login e registrazione. Sono
+composti in auto-layout con istanze di questi componenti.
 
 Nei mockup questi elementi sono istanze. Per cambiare la foto di una card o di una hero si sostituisce il
 riempimento immagine dell'istanza.
