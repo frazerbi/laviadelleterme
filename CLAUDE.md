@@ -784,9 +784,10 @@ Il 2026-12-09 nella copia e' stato costruito un design system. I mockup sono des
 mobile) e lo stesso giorno sono stati divisi **per percorso dell'utente**, una pagina Figma ciascuno, con le schermate
 in fila da sinistra a destra nell'ordine in cui l'utente le attraversa:
 - `Istituzionali`: Home, Chi siamo, Orari e contatti.
-- `Strutture`: Strutture, Struttura (la pagina della singola struttura).
-- `Prenota`: Prenota, Prenotazione – scelta data, Prenotazione – compilato, Prenotazione – pagina prodotto. Sopra,
-  la sezione archivio con i mockup del 2024.
+- `Strutture`: Strutture, poi una pagina per struttura (Terme di Genova, Monterosa SPA, Terme di Saint-Vincent),
+  rifatte il 2026-12-09 sul sito vero. Il frame `Strutture` (elenco delle strutture) sul sito non esiste: nel menu
+  "Strutture" è solo una tendina senza link e `/strutture/` dà 404.
+- `Prenota`: Prenota, Prenotazione – scelta data, Prenotazione – compilato, Prenotazione – pagina prodotto.
 - `Regala`: Regala, Promozioni, Regala – pagina prodotto, Regala – pagina prodotto, opzione scelta (fino al
   2026-12-09 si chiamavano "Prodotto" e "Prodotto2": è la pagina del coupon senza modulo di prenotazione).
 - `Carrello, checkout e account`: Mini carrello aperto, Carrello, Checkout, Login e registrazione, Il mio account.
@@ -838,10 +839,28 @@ segue). Nella pagina `Prenota` ci sono quattro schermate:
 - `Prenotazione – pagina prodotto`: la PDP precompilata stampata da `Booking_Redirect`, con frase di prenotazione,
   prezzo totale, nome prodotto, riepilogo grigio e "Aggiungi al carrello".
 
-I mockup del 2024 (calendario a settimane e overlay "Completa la tua esperienza") non esistono più sul sito. Sono
-nella sezione `Archivio – prenotazione 2024`, sopra le nuove schermate. In `Componenti` la sezione `Prenotazione`
+I mockup del 2024 (calendario a settimane e overlay "Completa la tua esperienza") non esistono più sul sito, e il
+2026-12-09 sono stati cancellati dal Figma. In `Componenti` la sezione `Prenotazione`
 contiene `Card scelta prenotazione` (le due card di `/prenota/`), `Opzione struttura`, `Card tipo ingresso`, `Campo prenotazione`, `Campo numerico`, `Giorno calendario` e
 `Calendario`.
+
+**Pagine struttura** (rifatte il 2026-12-09 su `/terme-di-genova/`, `/monterosa-spa/`, `/terme-di-saint-vincent/`).
+Le tre pagine del sito sono la stessa pagina Elementor con contenuti diversi, e i tre frame hanno la stessa sequenza:
+1. testata con foto e titolo (`Hero di pagina`)
+2. introduzione e link "> Prenota la tua giornata di benessere"
+3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra
+4. "Coupon Ingressi" con due `Card prodotto`
+5. fascia blu con tre `Punto di forza`
+6. Orari e Tariffe, fatte di `Riga tabella`, con il `Box promo` (solo Genova e Monterosa)
+7. "Come raggiungerci", con indirizzo, form di contatto e mappa (un segnaposto grigio)
+
+Saint-Vincent ha in più "Le nostre SPA private", con due card, dopo la fascia blu. I quattro componenti nuovi stanno
+nella sezione `Strutture` di `Componenti`. Le foto sono quelle del sito, caricate in Figma. Testi, prezzi e orari
+sono quelli del sito al 2026-12-09: se cambiano lì, nel Figma vanno aggiornati a mano.
+
+**Divergenza aperta: il menu.** Il componente `Menù` è ancora quello del vecchio design (Chi siamo, Strutture, Orari e
+contatti, Promozioni, Prenota, Regala, Gestione prenotazioni). Il sito ha Chi siamo, Strutture, Contatti a sinistra
+del logo e Shop, Prenota, Disponibilità, il pulsante Promo, carrello e account a destra. Vale per tutti i mockup.
 
 Il bordo `#ddd` di `booking-form.css` e' la variabile `bordo/leggero`. E' un letterale del plugin, fuori dai partial
 SCSS del tema. Il plugin usa anche raggi 8px e 4px, fuori dalla scala: nel Figma sono `raggio/md` e `raggio/sm`.
