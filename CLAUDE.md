@@ -780,10 +780,23 @@ Il sito si basa sul file Figma "La Via Delle Terme". Si lavora sulla **copia**
 l'originale (`fibD45pm3JDCaqYurbu0Wg`) non e' leggibile dall'MCP Figma, che vuole accesso da editor anche solo per
 leggere. Le due copie non si sincronizzano: una modifica fatta sull'originale va riportata a mano.
 
-Il 2026-12-09 nella copia e' stato costruito un design system. Le pagine sono tre:
-- `Page 1` contiene i mockup desktop a 1440px. Non ci sono frame mobile.
+Il 2026-12-09 nella copia e' stato costruito un design system. I mockup sono desktop a 1440px (non ci sono frame
+mobile) e lo stesso giorno sono stati divisi **per percorso dell'utente**, una pagina Figma ciascuno, con le schermate
+in fila da sinistra a destra nell'ordine in cui l'utente le attraversa:
+- `Istituzionali`: Home, Chi siamo, Orari e contatti.
+- `Strutture`: Strutture, Struttura (la pagina della singola struttura).
+- `Prenota`: Prenota, Prenotazione – scelta data, Prenotazione – compilato, Prenotazione – pagina prodotto. Sopra,
+  la sezione archivio con i mockup del 2024.
+- `Regala`: Regala, Promozioni, Regala – pagina prodotto, Regala – pagina prodotto, opzione scelta (fino al
+  2026-12-09 si chiamavano "Prodotto" e "Prodotto2": è la pagina del coupon senza modulo di prenotazione).
+- `Carrello, checkout e account`: Mini carrello aperto, Carrello, Checkout, Login e registrazione, Il mio account.
+  Sono le schermate in comune fra i percorsi Prenota e Regala.
+
+Dopo un divisore vengono le due pagine del design system:
 - `Fondamenta` mostra i campioni di colori, testi, spaziature, raggi e ombre, collegati ai valori veri.
 - `Componenti` raccoglie i componenti in sei sezioni: Navigazione, Pulsanti, Form, Card e blocchi, Carrello, Sezioni.
+
+`Page 1` non esiste più: conteneva tutti i mockup in un'unica fila, senza un ordine.
 
 **Le variabili rispecchiano il tema.** Sono in tre collezioni:
 - `Primitivi`: i valori grezzi, nascosti dai menu di Figma.
@@ -812,11 +825,11 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
   `Metodo di pagamento` (con i campi carta se selezionato), `Voce mini carrello`, `Riga ordine`, `Pulsante social`
   e `Pulsante wallet`.
 
-Su `Page 1` ci sono anche i mockup Checkout, Mini carrello aperto, Il mio account e Login e registrazione. Sono
-composti in auto-layout con istanze di questi componenti.
+I mockup Checkout, Mini carrello aperto, Il mio account e Login e registrazione sono composti in auto-layout con
+istanze di questi componenti.
 
 **Prenotazione** (rifatta il 2026-12-09 sul sito vero, `/prenota/prenota-e-acquista/` e la pagina prodotto che
-segue). Su `Page 1` ci sono quattro schermate:
+segue). Nella pagina `Prenota` ci sono quattro schermate:
 - `Prenota`: la pagina `/prenota/`, con le due strade (acquisto con prenotazione, oppure coupon gia' in mano verso
   `termegest.it/prenota.aspx`) e le note su bambini, annullamento e disponibilita'. Fino al 2026-12-09 si chiamava
   "Regala - selezione" e aveva altri testi e altre foto.
