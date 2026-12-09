@@ -815,6 +815,24 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
 Su `Page 1` ci sono anche i mockup Checkout, Mini carrello aperto, Il mio account e Login e registrazione. Sono
 composti in auto-layout con istanze di questi componenti.
 
+**Prenotazione** (rifatta il 2026-12-09 sul sito vero, `/prenota/prenota-e-acquista/` e la pagina prodotto che
+segue). Su `Page 1` ci sono quattro schermate:
+- `Prenota`: la pagina `/prenota/`, con le due strade (acquisto con prenotazione, oppure coupon gia' in mano verso
+  `termegest.it/prenota.aspx`) e le note su bambini, annullamento e disponibilita'. Fino al 2026-12-09 si chiamava
+  "Regala - selezione" e aveva altri testi e altre foto.
+- `Prenotazione – scelta data`: struttura scelta, calendario aperto, step 3–5 spenti.
+- `Prenotazione – compilato`: tutti gli step scelti, pulsante attivo.
+- `Prenotazione – pagina prodotto`: la PDP precompilata stampata da `Booking_Redirect`, con frase di prenotazione,
+  prezzo totale, nome prodotto, riepilogo grigio e "Aggiungi al carrello".
+
+I mockup del 2024 (calendario a settimane e overlay "Completa la tua esperienza") non esistono più sul sito. Sono
+nella sezione `Archivio – prenotazione 2024`, sopra le nuove schermate. In `Componenti` la sezione `Prenotazione`
+contiene `Card scelta prenotazione` (le due card di `/prenota/`), `Opzione struttura`, `Card tipo ingresso`, `Campo prenotazione`, `Campo numerico`, `Giorno calendario` e
+`Calendario`.
+
+Il bordo `#ddd` di `booking-form.css` e' la variabile `bordo/leggero`. E' un letterale del plugin, fuori dai partial
+SCSS del tema. Il plugin usa anche raggi 8px e 4px, fuori dalla scala: nel Figma sono `raggio/md` e `raggio/sm`.
+
 Nei mockup questi elementi sono istanze. Per cambiare la foto di una card o di una hero si sostituisce il
 riempimento immagine dell'istanza.
 
