@@ -69,3 +69,76 @@ durata, kit, piatto light, giorni, Splash & Spa Tamaro — sta solo nelle condiz
     il 2026-11-12: il periodo è definito una volta sola in `Booking_Redirect::CHRISTMAS_START` / `CHRISTMAS_END`
     (24 dic – 6 gen) e lo leggono entrambe.
   - ~~124174 non è nella mappa di `controllo-codici`~~ — aggiunto il 2026-11-12 al listino a prezzo pieno.
+
+## Ripresa del 2026-12-09: analisi e proposta di pagina prodotto
+
+Lo zip `Pagina shop – proposta-html.zip` nella root del repo è lo stesso canvas di `shop-mockup.dc.html` (cambia solo
+l'`<head>` dell'export). Confronto con il catalogo vero (Store API, 2026-12-09):
+
+- **Gold "All-Week" ora si chiama "Gold Ticket – Weekend too"** (120140): la card del mockup dice solo "Gold Ticket".
+- Sul sito i Gold sono le **prime** card dello shop; il mockup li mette per ultimi.
+- La fascia "Prenota direttamente" elenca 4 passi, ma il form adottato in Figma ne ha 6
+  (Struttura, Data, Ingresso, Orario, Persone, Conferma e paga): allineare.
+- "Hai già un coupon? Prenota su TermeGest" vale solo per gli ingressi. Gli altri si prenotano per telefono o email,
+  e non tutti allo stesso recapito: massaggio e Mega Bonus al centralino (02 4507 4560), Private SPA alla struttura di
+  Saint-Vincent, pacchetti hotel via email alle strutture ricettive.
+- Mega Bonus: il mockup omette le esclusioni (8–23 agosto e 24 dicembre–6 gennaio).
+- 1604 "Pernottamento + 2 Ingressi Terme" (€ 250) e 109421 "Pura Acqua di Fonte" (€ 10,90) esistono ma non sono
+  nello shop, né oggi né nel mockup: da decidere se restano fuori.
+- Colori nuovi fuori dai partial (`#B8912E` oro, `#9B1C1C` natale, `#EEF5F8` fascia): andrebbero in `_colors.scss`
+  e nelle variabili Figma prima di implementare.
+
+**Proposta di pagina prodotto coupon** in Figma, pagina `Regala`: frame `Regala – pagina prodotto – proposta`
+(`4054:558`), sotto la scheda attuale. Esempio sul prodotto più difficile, Ingresso Lunedì – Venerdì (variabile):
+- variazioni come card con prezzo (`Opzione ingresso`) al posto della tendina "Scegli un'opzione", prezzo visibile
+  da subito;
+- "cosa include" con ✓/✗ (`Voce inclusa`), le stesse voci delle card dello shop;
+- riquadro "Quando vale" con i giorni e il periodo escluso, più il rimando al biglietto natalizio;
+- "Come funziona il regalo" in 3 passi (email con PDF, prenotazione su TermeGest, 6 mesi + proroga);
+- condizioni in righe etichetta/valore (`Riga condizione`) al posto dell'accordion; testo completo dietro un link;
+- riquadro "Non è un regalo?" verso la prenotazione con data;
+- tre card di altri coupon.
+
+I tre componenti nuovi sono nella sezione `Regala` di `Componenti` (`4053:578`).
+Implementazione: il template prodotto è unico (Elementor 175), quindi i dati per prodotto (voci incluse, giorni,
+periodo escluso) dovrebbero venire da campi ACF o dalla descrizione breve, non dal template.
+
+**Bozza shop in Figma (2026-12-09)**, pagina `Regala`, sotto il frame del sito attuale:
+- `Regala – proposta` (`4058:735`, x=0): la pagina intera con la scelta "Lunedì – venerdì";
+- `Regala – proposta, altre scelte di giorni` (`4058:1145`): la fascia Ingressi con "Tutti i giorni" e
+  "Festività natalizie";
+- la proposta di pagina prodotto è stata spostata nella stessa fila (y=4200).
+
+Fonte: `proposta-shop.html`, la versione mandata al cliente (testi, ordine delle card, foto). Differenze volute
+rispetto alla bozza, dall'analisi sopra: la fascia "Prenota direttamente" ha i 6 passi del form; nel box "Hai già un
+coupon?" c'è la colonna "Massaggi, Private SPA e pacchetti si prenotano per telefono o email"; il Mega Bonus riporta le date escluse.
+Restano come nella bozza (decisioni aperte): Gold per ultimo, opzione natalizia sempre visibile, nome "Gold Ticket".
+Componenti nuovi nella sezione `Regala` di Componenti: `Card ingresso` (Evidenza = Nessuna/Oro/Completo/Natale),
+`Selettore giorni`, `Card esperienza` (Layout = Verticale/Orizzontale). Font del Figma (Playfair/Open Sans), non
+Amiri/Mulish della bozza. Oro, rosso Natale e gli azzurri della fascia sono ancora valori fissi, non variabili.
+
+## Verifica dei dati (2026-12-09)
+
+Letti dalle schede pubbliche di tutti i prodotti dello shop (lettura sul server non fatta: negata). Quello che i
+mockup mostrano in forma strutturata oggi esiste **solo come testo libero**:
+- **Cosa include, durata, giorni, periodo escluso**: scritti nella descrizione breve (prodotti semplici) o nella
+  descrizione della variazione (14, 228, 391, 1608). La descrizione breve dei variabili è vuota.
+- **Come prenotarsi / Condizioni di vendita**: due schede dell'accordion che cambiano per prodotto, quindi lette da
+  campi del prodotto (probabilmente ACF, `come_prenotarsi` e simili: da verificare in admin). Vuote sul 1604.
+- **Canale di prenotazione**: quattro diversi (TermeGest online; centralino; telefono/email della struttura di
+  Saint-Vincent; email delle strutture ricettive).
+- **Persone**: 1 per gli ingressi, 2 per Private SPA e pacchetti; non è un campo.
+- Il Gold (120150/120140) ha assegnati **entrambi** i termini di `pa_tipologia-ingressi`, ma è solo mezza giornata.
+- Pacchetto hotel 1608: esclusi anche prefestivi, festivi, 8–21 agosto e 7–11 dicembre (la card del mockup non lo
+  dice). Private SPA: la condizione rimanda a `termegest.it/annullapren.aspx` anche se si prenota per telefono.
+
+## Decisione sull'implementazione (2026-12-09)
+
+L'utente crea **i campi in WordPress da sé** (ACF da admin, non `acf-json` scritto da Claude) e vuole usare
+**Elementor dove possibile**: tag dinamici ACF nei widget del template prodotto 175, condizioni di visualizzazione
+per nascondere i blocchi vuoti. Il codice resta solo dove Elementor non arriva:
+- le card delle varianti al posto della tendina, con il prezzo che cambia (JS che comanda il select di WooCommerce);
+- "cosa include" se i dati stanno sui termini di `pa_tipologia-ingressi`, perché cambiano con la variante scelta;
+- il selettore dei giorni nello shop (tre stati, prezzi presi da WooCommerce).
+Da fare alla ripresa: elenco dei campi da creare (nomi, tipi, dove), da concordare con l'utente; verificare i nomi
+dei campi già letti dall'accordion ("Come prenotarsi", "Condizioni di vendita").
