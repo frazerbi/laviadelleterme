@@ -862,9 +862,17 @@ Anche la fascia blu sta nei 1280px, mentre sul sito va da bordo a bordo. I quatt
 nella sezione `Strutture` di `Componenti`. Le foto sono quelle del sito, caricate in Figma. Testi, prezzi e orari
 sono quelli del sito al 2026-12-09: se cambiano lì, nel Figma vanno aggiornati a mano.
 
-**Divergenza aperta: il menu.** Il componente `Menù` è ancora quello del vecchio design (Chi siamo, Strutture, Orari e
-contatti, Promozioni, Prenota, Regala, Gestione prenotazioni). Il sito ha Chi siamo, Strutture, Contatti a sinistra
-del logo e Shop, Prenota, Disponibilità, il pulsante Promo, carrello e account a destra. Vale per tutti i mockup.
+**Il menu è quello del sito** dal 2026-12-09. Il componente `Menù` ha:
+- a sinistra Chi siamo, Strutture e Contatti;
+- al centro il logo;
+- a destra Shop, Prenota, Disponibilità (link a `termegest.it/disponibilita.aspx`), il pulsante Promo, carrello e
+  account. L'importo del carrello non c'è, come sul sito.
+
+Prima aveva Orari e contatti, Promozioni, Regala e Gestione prenotazioni. Restano due differenze volute:
+- I margini laterali sono 80px (`spazio/80`), allineati al contenuto. Sul sito sono circa 20px.
+- L'altezza è 68px invece di circa 82px, perché nei mockup a posizioni fisse il menu sta sopra la testata.
+
+La voce della pagina corrente usa la variante `Type=Higlighted` di `Menu Item`.
 
 Il bordo `#ddd` di `booking-form.css` e' la variabile `bordo/leggero`. E' un letterale del plugin, fuori dai partial
 SCSS del tema. Il plugin usa anche raggi 8px e 4px, fuori dalla scala: nel Figma sono `raggio/md` e `raggio/sm`.
