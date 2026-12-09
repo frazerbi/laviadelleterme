@@ -773,6 +773,48 @@ stati ordine ed email.
 Fuori dal profilo, perche' riguardano solo le prenotazioni (che su termeshop non esistono): il link al regolamento e
 il destinatario admin dell'email di conferma prenotazione in `Booking_Email_Notification`.
 
+### Design di riferimento (Figma)
+
+Il sito si basa sul file Figma "La Via Delle Terme". Si lavora sulla **copia**
+`https://www.figma.com/design/FlyQDNT8ssNCelec1vBdvk/La-Via-Delle-Terme` (fileKey `FlyQDNT8ssNCelec1vBdvk`):
+l'originale (`fibD45pm3JDCaqYurbu0Wg`) non e' leggibile dall'MCP Figma, che vuole accesso da editor anche solo per
+leggere. Le due copie non si sincronizzano: una modifica fatta sull'originale va riportata a mano.
+
+Il 2026-12-09 nella copia e' stato costruito un design system. Le pagine sono tre:
+- `Page 1` contiene i mockup desktop a 1440px. Non ci sono frame mobile.
+- `Fondamenta` mostra i campioni di colori, testi, spaziature, raggi e ombre, collegati ai valori veri.
+- `Componenti` raccoglie i componenti in sei sezioni: Navigazione, Pulsanti, Form, Card e blocchi, Carrello, Sezioni.
+
+**Le variabili rispecchiano il tema.** Sono in tre collezioni:
+- `Primitivi`: i valori grezzi, nascosti dai menu di Figma.
+- `Colori`: i colori per ruolo, divisi in `sfondo/`, `testo/`, `bordo/` e `stato/`.
+- `Dimensioni`: le spaziature `spazio/4…80` e i raggi `raggio/sm|md|lg`.
+
+Le corrispondenze con il codice:
+- Il blu e' `#0074A0` (`--lvdt-button-bg`) e il grigio del testo e' `#424242` (`c.$grey`).
+- I colori di stato e i loro testi sono quelli di `scss/_colors.scss`.
+- I raggi 3/10/12 sono la scala `--lvdt-radius-*`.
+
+Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-text`, `var(--lvdt-radius-sm)`, …):
+**se cambia un valore in `scss/`, va cambiato anche nella variabile Figma**, e viceversa. Nei mockup i grigi
+`#4D4D4D` e `#000` sono stati unificati su `#424242` e il raggio di 2px dei campi e' diventato 3px, come nel codice.
+
+**I componenti seguono le parti del sito:**
+- Pulsanti: `Button` e `Button_Dark`, con l'etichetta nella proprieta' `Text`. `Button` ha anche lo stato
+  `Disabled`.
+- Form: `Campo di testo` e `Checkbox`.
+- Card: `Card prodotto` (Regala, Promozioni, "Completa la tua esperienza") e `Card destinazione` (blocco Destinazioni).
+- `Hero di pagina`: la testata delle pagine interne.
+- `Notice` (Successo, Errore, Info), con gli stessi colori di `wc-notices.css`.
+- `Riepilogo carrello`: il riquadro "Totale carrello".
+- Menu, footer, newsletter e il blocco Destinazioni, che erano gia' componenti.
+
+Nei mockup questi elementi sono istanze. Per cambiare la foto di una card o di una hero si sostituisce il
+riempimento immagine dell'istanza.
+
+**Divergenza aperta: il font.** Gli stili di testo del Figma usano Open Sans e Playfair Display, mentre il sito usa
+Muli (`scss/_fonts.scss` e il kit Elementor). Finche' non si decide quale dei due vale, non allineare l'uno all'altro.
+
 ### Assets Pipeline (plugin-custom-skianet)
 
 - Source CSS: `assets/css/booking-form.css`, `assets/css/booking-only-form.css`, `assets/css/pdp.css`
