@@ -792,8 +792,9 @@ in fila da sinistra a destra nell'ordine in cui l'utente le attraversa:
 - `Prenota`: Prenota, Prenotazione – scelta data, Prenotazione – compilato, Prenotazione – pagina prodotto.
 - `Regala`: Regala, Promozioni, Regala – pagina prodotto, Regala – pagina prodotto, opzione scelta (fino al
   2026-12-09 si chiamavano "Prodotto" e "Prodotto2": è la pagina del coupon senza modulo di prenotazione).
-- `Carrello, checkout e account`: Mini carrello aperto, Carrello, Checkout, Login e registrazione, Il mio account.
-  Sono le schermate in comune fra i percorsi Prenota e Regala.
+- `Carrello, checkout e account`: Carrello, Checkout, Login e registrazione, Il mio account.
+  Sono le schermate in comune fra i percorsi Prenota e Regala. Il mini carrello non sta qui: si apre dal Menù su
+  qualunque pagina, quindi dal 2026-12-09 e' un componente globale (vedi sotto).
 
 Dopo un divisore vengono le due pagine del design system:
 - `Fondamenta` mostra i campioni di colori, testi, spaziature, raggi e ombre, collegati ai valori veri.
@@ -824,27 +825,44 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
 - `Notice` (Successo, Errore, Info), con gli stessi colori di `wc-notices.css`.
 - `Riepilogo carrello`: il riquadro "Totale carrello".
 - Menu, footer, newsletter e il blocco Destinazioni, che erano gia' componenti.
+- `Mini carrello`, nella sezione Navigazione accanto al `Menù`: il pannello laterale del Menu Cart
+  (`features/global/mini-cart.css`). Accanto c'e' l'esempio "mini carrello aperto sopra una pagina", con il velo.
 - Sezione `Account e checkout`: `Badge stato` (come `.booking-status`), `Voce menu account`, `Campo con etichetta`,
   `Metodo di pagamento` (con i campi carta se selezionato), `Voce mini carrello`, `Riga ordine`, `Pulsante social`
   e `Pulsante wallet`.
 
-I mockup Checkout, Mini carrello aperto, Il mio account e Login e registrazione sono composti in auto-layout con
+I mockup Checkout, Il mio account e Login e registrazione (e l'esempio del mini carrello) sono composti in auto-layout con
 istanze di questi componenti.
 
-**Prenotazione** (rifatta il 2026-12-09 sul sito vero, `/prenota/prenota-e-acquista/` e la pagina prodotto che
-segue). Nella pagina `Prenota` ci sono quattro schermate:
-- `Prenota`: la pagina `/prenota/`, con le due strade (acquisto con prenotazione, oppure coupon gia' in mano verso
-  `termegest.it/prenota.aspx`) e le note su bambini, annullamento e disponibilita'. Fino al 2026-12-09 si chiamava
-  "Regala - selezione" e aveva altri testi e altre foto.
-- `Prenotazione – scelta data`: struttura scelta, calendario aperto, step 3–5 spenti.
+**Prenotazione** (rifatta il 2026-12-09 sul sito vero, poi ridisegnata lo stesso giorno: **il Figma qui e' avanti
+rispetto al sito**). La pagina `Prenota` ha quattro schermate in fila:
+- `Prenota`: la pagina `/prenota/`, che e' gia' il primo passo del form. Ha tre `Card struttura – prenota` con le foto
+  delle strutture, al posto delle due card con foto generiche, e ogni card porta al form con la struttura gia' scelta.
+  Poi c'e' il riquadro secondario "Hai gia' un coupon o un Gold Ticket?", che dice che si apre su termegest.it, e in
+  fondo "Buono a sapersi" (bambini, annullamento entro 48 ore, coupon regalo).
+- `Prenotazione – scelta data`: il form appena aperto. Il titolo nomina la struttura ("Prenota a Terme di Genova") e
+  lo STEP 1 non e' piu' la lista delle tre strutture: e' il riquadro `Struttura scelta`, con il link "Cambia
+  struttura" che torna a `/prenota/`. Il calendario e' aperto e gli step 3–5 sono spenti.
 - `Prenotazione – compilato`: tutti gli step scelti, pulsante attivo.
 - `Prenotazione – pagina prodotto`: la PDP precompilata stampata da `Booking_Redirect`, con frase di prenotazione,
-  prezzo totale, nome prodotto, riepilogo grigio e "Aggiungi al carrello".
+  prezzo totale, nome prodotto, riepilogo grigio e "Aggiungi al carrello". Sopra ha in piu' una barra con
+  "‹ Modifica prenotazione" e lo stepper all'ultimo passo.
 
-I mockup del 2024 (calendario a settimane e overlay "Completa la tua esperienza") non esistono più sul sito, e il
-2026-12-09 sono stati cancellati dal Figma. In `Componenti` la sezione `Prenotazione`
-contiene `Card scelta prenotazione` (le due card di `/prenota/`), `Opzione struttura`, `Card tipo ingresso`, `Campo prenotazione`, `Campo numerico`, `Giorno calendario` e
-`Calendario`.
+Tutte e quattro portano lo `Stepper prenotazione`, con i passi Struttura, Data, Ingresso, Orario, Persone e
+Conferma e paga. La variante `Passo` indica il passo attivo: 1, 2, 5 e 6 nelle quattro schermate. I passi gia' fatti
+sono link per tornarci. Sotto la fila c'e' `Prenota – sito attuale (prima della proposta)`, come riferimento: va
+cancellato quando la nuova pagina e' online.
+
+**Cosa serve sul sito per realizzarla:** il form deve accettare la struttura dall'URL (es. `?struttura=terme-genova`),
+cosa che `booking-form.js` oggi non fa, e mostrare `Struttura scelta` al posto della lista. Lo stepper va aggiunto al
+form e alla PDP, che e' stampata lato server da `Booking_Redirect`. La pagina `/prenota/` va rifatta in Elementor.
+
+I mockup del 2024 (calendario a settimane e overlay "Completa la tua esperienza") non esistono piu' sul sito, e il
+2026-12-09 sono stati cancellati dal Figma. In `Componenti` la sezione `Prenotazione` contiene:
+- i componenti del sito: `Card scelta prenotazione` (le due card di oggi su `/prenota/`), `Opzione struttura`,
+  `Card tipo ingresso`, `Campo prenotazione`, `Campo numerico`, `Giorno calendario` e `Calendario`;
+- quelli del nuovo design: `Card struttura – prenota`, `Struttura scelta`, `Passo prenotazione` (stati Attivo,
+  Completato e Prossimo), `Stepper prenotazione`, `Info pratica` e le icone `Icona/*` (tracciati Lucide).
 
 **Pagine struttura** (rifatte il 2026-12-09 su `/terme-di-genova/`, `/monterosa-spa/`, `/terme-di-saint-vincent/`).
 Le tre pagine del sito sono la stessa pagina Elementor con contenuti diversi, e i tre frame hanno la stessa sequenza:
