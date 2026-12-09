@@ -784,9 +784,11 @@ Il 2026-12-09 nella copia e' stato costruito un design system. I mockup sono des
 mobile) e lo stesso giorno sono stati divisi **per percorso dell'utente**, una pagina Figma ciascuno, con le schermate
 in fila da sinistra a destra nell'ordine in cui l'utente le attraversa:
 - `Istituzionali`: Home, Chi siamo, Orari e contatti.
-- `Strutture`: Strutture, poi una pagina per struttura (Terme di Genova, Monterosa SPA, Terme di Saint-Vincent),
-  rifatte il 2026-12-09 sul sito vero. Il frame `Strutture` (elenco delle strutture) sul sito non esiste: nel menu
-  "Strutture" è solo una tendina senza link e `/strutture/` dà 404.
+- `Strutture`: Strutture (l'elenco), poi una pagina per struttura (Terme di Genova, Monterosa SPA, Terme di
+  Saint-Vincent), rifatte il 2026-12-09 sul sito vero. L'elenco sul sito non esiste: nel menu "Strutture" è solo
+  una tendina senza link e `/strutture/` dà 404. L'utente ha deciso di tenerlo come pagina del design. Ha le tre
+  card "Centri Benessere", con nomi, testi e foto di testata delle pagine vere. I blocchi "Hotel" e "Affittacamere"
+  sono stati tolti perché sul sito non esistono.
 - `Prenota`: Prenota, Prenotazione – scelta data, Prenotazione – compilato, Prenotazione – pagina prodotto.
 - `Regala`: Regala, Promozioni, Regala – pagina prodotto, Regala – pagina prodotto, opzione scelta (fino al
   2026-12-09 si chiamavano "Prodotto" e "Prodotto2": è la pagina del coupon senza modulo di prenotazione).
@@ -854,7 +856,9 @@ Le tre pagine del sito sono la stessa pagina Elementor con contenuti diversi, e 
 6. Orari e Tariffe, fatte di `Riga tabella`, con il `Box promo` (solo Genova e Monterosa)
 7. "Come raggiungerci", con indirizzo, form di contatto e mappa (un segnaposto grigio)
 
-Saint-Vincent ha in più "Le nostre SPA private", con due card, dopo la fascia blu. I quattro componenti nuovi stanno
+Saint-Vincent ha in più "Le nostre SPA private", con due card, dopo la fascia blu. Come nelle altre pagine, il
+contenuto sta in 1280px, con 80px di margine per lato (`spazio/80`). Solo testata e footer vanno a tutta larghezza.
+Anche la fascia blu sta nei 1280px, mentre sul sito va da bordo a bordo. I quattro componenti nuovi stanno
 nella sezione `Strutture` di `Componenti`. Le foto sono quelle del sito, caricate in Figma. Testi, prezzi e orari
 sono quelli del sito al 2026-12-09: se cambiano lì, nel Figma vanno aggiornati a mano.
 
