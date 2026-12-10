@@ -16,16 +16,17 @@ auth_command:
   service: host
   command: |
     set -eu -o pipefail
-    mkdir -p .ddev/.downloads
     # Serve anche come prova di connessione: la versione del core alla quale
-    # allineare quello locale.
+    # allineare quello locale. Non in .ddev/.downloads, che DDEV svuota dopo
+    # questo passo. (Il dump ripulito invece resta li', ignorato da git.)
     ssh -o BatchMode=yes -o ConnectTimeout=15 laviadelleterme \
-      'cd www/laviadelleterme.it/public_html && wp core version' > .ddev/.downloads/wp-version
+      'cd www/laviadelleterme.it/public_html && wp core version' > .ddev/.wp-version-produzione
 
 db_pull_command:
   service: host
   command: |
     set -eu -o pipefail
+    mkdir -p .ddev/.downloads
     ssh -o BatchMode=yes laviadelleterme 'bash -s' -- www/laviadelleterme.it/public_html \
       < .ddev/lvdt/dump-ripulito.sh > .ddev/.downloads/db.sql.gz
     # Un dump di pochi byte e' un errore, non un DB vuoto.

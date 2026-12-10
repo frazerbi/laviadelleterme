@@ -2,9 +2,12 @@
 /**
  * wp-config dell'ambiente locale DDEV.
  *
- * Il wp-config.php nella radice del repo (ignorato da git) contiene solo un
- * require di questo file: lo crea .ddev/lvdt/dopo-il-pull.sh, e una modifica
- * qui vale subito senza rigenerarlo. NON caricarlo mai su un server.
+ * Il wp-config.php nella radice del repo (ignorato da git) fa il require di
+ * questo file e poi di wp-settings.php: lo scrive .ddev/lvdt/dopo-il-pull.sh, e
+ * una modifica qui vale subito senza rigenerarlo. Il require di wp-settings.php
+ * deve stare nel wp-config.php vero, non qui: WP-CLI legge quel file e si rifiuta
+ * di partire ("Strange wp-config.php file") se non lo trova. NON caricare mai
+ * nessuno dei due su un server.
  */
 
 define( 'DB_NAME', 'db' );
@@ -58,5 +61,3 @@ if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $_SERVER['HTTP_X
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', dirname( __DIR__, 2 ) . '/' );
 }
-
-require_once ABSPATH . 'wp-settings.php';

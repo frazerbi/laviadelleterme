@@ -9,6 +9,10 @@ cd /var/www/html
 URL_LOCALE=${DDEV_PRIMARY_URL:-https://laviadelleterme.ddev.site}
 PLUGIN_DIR=wp-content/plugins/plugin-custom-skianet
 
+# WP-CLI senza plugin ne' tema: per i passi che lavorano solo sul DB. Con i
+# plugin caricati e nessun amministratore nel DB, WP-CLI non parte.
+WPS=(wp --skip-plugins --skip-themes)
+
 # Plugin spenti in locale: mandano dati a servizi esterni o non funzionano fuori
 # da SiteGround. WP Mail SMTP in particolare spedirebbe le email davvero invece
 # di lasciarle in Mailpit.
@@ -26,15 +30,20 @@ PLUGIN_SPENTI=(
 CODICI_PER_PRODOTTO=20
 
 echo "== wp-config"
-if [ ! -f wp-config.php ]; then
-	printf '%s\n' '<?php' \
-		'// Solo ambiente locale DDEV: la configurazione e'"'"' in .ddev/lvdt/wp-config.php.' \
-		'// NON caricare questo file su un server.' \
-		"require __DIR__ . '/.ddev/lvdt/wp-config.php';" > wp-config.php
+# Riscritto ogni volta, se e' il nostro (o se manca): un wp-config.php fatto a
+# mano, senza il riferimento a .ddev/lvdt/, resta com'e'.
+if [ ! -f wp-config.php ] || grep -q '.ddev/lvdt/' wp-config.php; then
+	cat > wp-config.php <<'PHP'
+<?php
+// Solo ambiente locale DDEV: la configurazione e' in .ddev/lvdt/wp-config-locale.php.
+// NON caricare questo file su un server.
+require __DIR__ . '/.ddev/lvdt/wp-config-locale.php';
+require_once ABSPATH . 'wp-settings.php';
+PHP
 fi
 
 echo "== core di WordPress"
-VERSIONE=$(cat .ddev/.downloads/wp-version 2>/dev/null || true)
+VERSIONE=$(cat .ddev/.wp-version-produzione 2>/dev/null || true)
 if [ -z "$VERSIONE" ]; then
 	echo "Versione della produzione sconosciuta: rilancia 'ddev pull produzione'." >&2
 	exit 1
@@ -48,23 +57,38 @@ if [ ! -f "$PLUGIN_DIR/vendor/autoload.php" ]; then
 	composer install --no-scripts --working-dir="$PLUGIN_DIR"
 fi
 
-if ! wp core is-installed 2>/dev/null; then
+if ! "${WPS[@]}" core is-installed 2>/dev/null; then
 	echo "Il DB e' vuoto: lancia 'ddev pull produzione' senza --skip-db." >&2
 	exit 1
 fi
 
+echo "== utenti locali"
+# Il dump non contiene utenti: si creano un admin e un cliente di prova, PRIMA
+# di ogni altro comando. Con i plugin caricati WP-CLI si ferma ("No
+# administrator user found") finche' nel DB non c'e' un amministratore, e SG
+# Security mette "admin" fra i nomi vietati: per questo --skip-plugins.
+if ! "${WPS[@]}" user get admin --field=ID >/dev/null 2>&1; then
+	"${WPS[@]}" user create admin admin@example.test --role=administrator --user_pass=admin --display_name="Admin locale" --quiet
+fi
+if ! "${WPS[@]}" user get cliente --field=ID >/dev/null 2>&1; then
+	"${WPS[@]}" user create cliente cliente@example.test --role=customer --user_pass=cliente \
+		--first_name=Cliente --last_name=Prova --display_name="Cliente Prova" --quiet
+fi
+
 echo "== indirizzi"
 for vecchio in https://laviadelleterme.it https://www.laviadelleterme.it http://laviadelleterme.it http://www.laviadelleterme.it; do
-	wp search-replace "$vecchio" "$URL_LOCALE" --all-tables --skip-columns=guid --report-changed-only --quiet
+	"${WPS[@]}" search-replace "$vecchio" "$URL_LOCALE" --all-tables --skip-columns=guid --report-changed-only --quiet
 	# Elementor salva i suoi dati in JSON, con le barre protette (https:\/\/...).
-	wp search-replace "${vecchio//\//\\/}" "${URL_LOCALE//\//\\/}" --all-tables --skip-columns=guid --report-changed-only --quiet
+	"${WPS[@]}" search-replace "${vecchio//\//\\/}" "${URL_LOCALE//\//\\/}" --all-tables --skip-columns=guid --report-changed-only --quiet
 done
-wp option update blog_public 0 --quiet
+"${WPS[@]}" option update blog_public 0 --quiet
 
 echo "== plugin spenti in locale"
+# --skip-plugins: si spengono senza caricarli (e senza i loro hook di
+# disattivazione, che qui non servono).
 for plugin in "${PLUGIN_SPENTI[@]}"; do
-	if wp plugin is-active "$plugin" 2>/dev/null; then
-		wp plugin deactivate "$plugin" --quiet
+	if "${WPS[@]}" plugin is-active "$plugin" 2>/dev/null; then
+		"${WPS[@]}" plugin deactivate "$plugin" --quiet
 		echo "   spento: $plugin"
 	fi
 done
@@ -82,16 +106,6 @@ if ( $s ) {
 	update_option( "woocommerce_stripe_settings", $s );
 }
 '
-
-echo "== utenti locali"
-# Il dump non contiene utenti: si creano un admin e un cliente di prova.
-if ! wp user get admin --field=ID >/dev/null 2>&1; then
-	wp user create admin admin@example.test --role=administrator --user_pass=admin --display_name="Admin locale" --quiet
-fi
-if ! wp user get cliente --field=ID >/dev/null 2>&1; then
-	wp user create cliente cliente@example.test --role=customer --user_pass=cliente \
-		--first_name=Cliente --last_name=Prova --display_name="Cliente Prova" --quiet
-fi
 
 echo "== codici di licenza finti"
 # La tabella dei codici arriva vuota: senza codici liberi il checkout si blocca

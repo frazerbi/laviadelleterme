@@ -1007,7 +1007,9 @@ struttura è la stessa di `public_html`, e un comando aggiorna DB e file dalla p
    ddev launch        # apre https://laviadelleterme.ddev.site
    ```
 
-Gli utenti sono `admin`/`admin` e `cliente`/`cliente`. Le email finiscono in Mailpit e nessuna esce davvero.
+Si entra con il proprio account di produzione ("Gestore Negozio", `marketing@laviadelleterme.com`, stessa password)
+oppure con `admin`/`admin`. Per gli acquisti di prova c'è `cliente`/`cliente`. Le email finiscono in Mailpit e nessuna esce
+davvero.
 
 #### Comandi
 
@@ -1050,8 +1052,9 @@ Il sito locale legge i file del repo, quindi una modifica si vede al primo ricar
 - `lvdt/pull-file.sh`: la copia dei file con rsync.
 - `lvdt/dopo-il-pull.sh`: la sistemazione dopo il pull (hook `post-pull` in `config.lvdt.yaml`). Si può rilanciare
   da solo con `ddev exec .ddev/lvdt/dopo-il-pull.sh`.
-- `lvdt/wp-config.php`: la configurazione locale. Il `wp-config.php` della radice, ignorato da git, contiene solo il
-  `require` di questo file.
+- `lvdt/wp-config-locale.php`: la configurazione locale. Il `wp-config.php` della radice, ignorato da git, fa il
+  `require` di questo file e poi di `wp-settings.php`. Il secondo deve stare proprio lì: WP-CLI legge il
+  `wp-config.php` e si rifiuta di partire ("Strange wp-config.php file") se non lo trova.
 
 **I dati personali non lasciano il server.** Il dump completo non esiste mai, né sul server né sul Mac:
 `dump-ripulito.sh` passa a `mysqldump` le tabelle una per una, ciascuna secondo la sua classe:
@@ -1061,6 +1064,11 @@ Il sito locale legge i file del repo, quindi una modifica si vede al primo ricar
 | `DATI` | struttura + dati | contenuti e configurazione |
 | `FILTRATE` | solo una parte delle righe | `posts`, `postmeta`, `options` |
 | `PERSONALI` | solo la struttura | utenti, ordini e lookup, commenti (sono anche le note degli ordini), sessioni, token di pagamento, `wc_ld_license_codes`, Action Scheduler (i job MailUp portano le email), invii dei form Elementor, log di sicurezza e delle email, utenti social |
+
+**Unica eccezione agli utenti:** l'account del titolare (`UTENTI_DA_TENERE` nello script, oggi solo
+`marketing@laviadelleterme.com`, utente 35) arriva con la sua riga di `users` e i suoi `usermeta`, senza le sessioni
+(`session_tokens`). Lo ha chiesto l'utente il 2026-12-10, per entrare con le proprie credenziali. Gli altri utenti
+restano fuori.
 
 Una tabella che non sta in nessun elenco arriva **vuota**, con un avviso nell'output del pull: è un elenco consentito,
 quindi la tabella di un plugin nuovo non passa finché non viene classificata.
@@ -1079,7 +1087,7 @@ Il filtro `perl` in fondo allo script fa due cose sul flusso del dump:
   riserva della pagina, renderizzato per chi la stava modificando: nella pagina Checkout (960) e nel template 116466
   c'erano nome, indirizzo e telefono dell'amministratore.
 
-Per controllare un dump, nel file sotto `.ddev/.downloads/` cerca email (`grep -oiE '[a-z0-9._%+-]+@…'`), IP e numeri
+Il dump ripulito resta in `.ddev/.downloads/db.sql.gz` (ignorato da git). Per controllarlo, nel file cerca email (`grep -oiE '[a-z0-9._%+-]+@…'`), IP e numeri
 di telefono. Il 2026-12-10 restavano solo indirizzi aziendali, il destinatario di una notifica d'ordine e l'account del
 titolare.
 
@@ -1092,7 +1100,10 @@ titolare.
 
 Il `.gitignore` ignora core e contenuti scaricati: il repo traccia ancora solo il nostro plugin e il tema figlio.
 
-**Cosa fa `dopo-il-pull.sh`:**
+**Cosa fa `dopo-il-pull.sh`.** Quasi tutti i comandi WP-CLI hanno `--skip-plugins --skip-themes`: con i plugin caricati
+e nessun amministratore nel DB, WP-CLI si ferma con "No administrator user found", e SG Security vieta lo username
+`admin`. Per lo stesso motivo gli utenti si creano per primi. La versione del core da scaricare sta in
+`.ddev/.wp-version-produzione`, perché DDEV svuota `.ddev/.downloads` durante il pull. I passi:
 - Sostituisce gli URL, anche nella forma `https:\/\/` del JSON di Elementor.
 - Spegne i plugin che parlano con servizi esterni: WP Mail SMTP Pro (manderebbe le email fuori da Mailpit), GA4 Pro,
   Facebook, Nextend, SG Optimizer/Security e Cookiebot.
@@ -1101,7 +1112,7 @@ Il `.gitignore` ignora core e contenuti scaricati: il repo traccia ancora solo i
   `_wc_ld_license_code = yes`: senza codici, `check_cart_codes_stock()` bloccherebbe il checkout.
 - Lancia il cron di disponibilità, che fa letture vere su TermeGest.
 
-**TermeGest in locale.** Con `WP_ENVIRONMENT_TYPE = 'local'` (impostata da `lvdt/wp-config.php`)
+**TermeGest in locale.** Con `WP_ENVIRONMENT_TYPE = 'local'` (impostata da `lvdt/wp-config-locale.php`)
 `TermeGest_API::is_simulated()` è vera. `set_venduto()` e `set_prenotazione()` allora non chiamano TermeGest e
 restituiscono un esito positivo finto: i parametri vanno nel log `termegest-simulato`, e `Booking_TermeGest_Sync`
 aggiunge all'ordine una nota "TermeGest SIMULATO". Le letture (`getDisponibilita*`) passano. Senza questo blocco un

@@ -42,6 +42,12 @@ DATI=(
 
 FILTRATE=(posts postmeta options)
 
+# Gli unici utenti copiati: gli account del titolare, per entrare in locale con
+# le proprie credenziali e ritrovare i propri contenuti. Tutti gli altri utenti
+# arrivano assenti (users e usermeta restano PERSONALI). Di questi account non
+# si copiano le sessioni attive (session_tokens).
+UTENTI_DA_TENERE="'marketing@laviadelleterme.com'"
+
 # Pattern alla bash: l'asterisco vale "qualunque cosa".
 PERSONALI=(
 	users usermeta
@@ -97,6 +103,9 @@ OPTIONS_WHERE="option_name NOT IN (${OPZIONI_ESCLUSE})"
 for pattern in "${OPZIONI_ESCLUSE_LIKE[@]}"; do
 	OPTIONS_WHERE+=" AND option_name NOT LIKE '${pattern}'"
 done
+
+USERS_WHERE="user_email IN (${UTENTI_DA_TENERE})"
+USERMETA_WHERE="user_id IN (SELECT ID FROM ${P}users WHERE ${USERS_WHERE}) AND meta_key NOT IN ('session_tokens')"
 
 # --- Classificazione --------------------------------------------------------
 
@@ -175,6 +184,8 @@ dump() {
 	dump --no-create-info --where="$POSTS_WHERE" "$DB_NAME" "${P}posts"
 	dump --no-create-info --where="$POSTMETA_WHERE" "$DB_NAME" "${P}postmeta"
 	dump --no-create-info --where="$OPTIONS_WHERE" "$DB_NAME" "${P}options"
+	dump --no-create-info --where="$USERS_WHERE" "$DB_NAME" "${P}users"
+	dump --no-create-info --where="$USERMETA_WHERE" "$DB_NAME" "${P}usermeta"
 } | perl -pe '
 	# Chiavi Stripe live e segreti dei webhook: sostituite da x della stessa
 	# lunghezza, perche'"'"' stanno in opzioni serializzate (s:107:"...") e una

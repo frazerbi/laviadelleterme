@@ -14,6 +14,8 @@ wordpress/*
 !/wp-content/themes/
 /wp-content/themes/*
 !/wp-content/themes/hello-theme-child-master/
+# versione del core della produzione, scritta da `ddev pull produzione`
+/.ddev/.wp-version-produzione
 .vite
 package-lock.json
 .env
