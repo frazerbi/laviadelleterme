@@ -909,6 +909,35 @@ SCSS del tema. Il plugin usa anche raggi 8px e 4px, fuori dalla scala: nel Figma
 Nei mockup questi elementi sono istanze. Per cambiare la foto di una card o di una hero si sostituisce il
 riempimento immagine dell'istanza.
 
+**Versione mobile** (iniziata il 2026-12-09). La pagina `Mobile` sta prima del divisore e ha schermate a 390px, in
+fila nell'ordine del percorso: Home, Terme di Genova (modello per le pagine struttura), Prenota (la proposta nuova,
+al passo 1), Regala, Carrello. In fondo alla fila ci sono i due overlay, Menu aperto e Mini carrello aperto.
+I componenti stanno nella sezione `Mobile` di `Componenti`:
+- `Hero mobile` (titolo in basso su velo sfumato, sottotitolo opzionale), `Newsletter mobile`, `Stepper mobile`
+  (passo corrente + barra a sei segmenti, varianti Passo=1…6), `Blocco foto e testo mobile` (foto sempre sopra),
+  `Card prodotto mobile` per la griglia a due colonne. Quando le card stanno in una riga e si vuole i pulsanti
+  allineati, l'istanza va a FILL in verticale e il suo `Contenuto` a layoutGrow 1. Questo non vale per una card
+  rimasta sola in una riga, che deve restare HUG, altrimenti si schiaccia.
+- Si riusano così come sono, a tutta larghezza: Card struttura – prenota, Info pratica, Card destinazione (nel
+  carosello), Punto di forza, Riga tabella e Box promo, con i testi passati agli stili `Mobile/…` sull'istanza.
+  `Riga tabella` adesso ha l'altezza in HUG, così le etichette lunghe delle tariffe vanno a capo; sul desktop la riga
+  resta alta 24.
+- `Header mobile`: logo a sinistra; a destra Prenota, il carrello con il numero di articoli e l'hamburger. Ha due
+  varianti, `Default` e `Menu aperto` (con la X). Sul sito oggi il carrello è a sinistra e non c'è Prenota.
+- `Menu mobile`: a tutto schermo. `Voce menu mobile` ha le varianti Link, Gruppo chiuso, Gruppo aperto ed Esterno.
+  Le strutture si aprono a fisarmonica con `Sottovoce menu mobile`. Sotto ci sono Promo, "Accedi o registrati"
+  (l'account non sta nell'header) e il telefono.
+- `Mini carrello mobile`: a tutta larghezza, invece di `min(420px, 90vw)`. Riusa `Voce mini carrello`.
+- `Voce carrello mobile`: una scheda per riga, al posto della tabella. La variante Prenotazione ha la quantità
+  fissa (`Selettore quantità`, Tipo=Fisso), perché `Booking_Cart_Handler::disable_quantity_change()` non la lascia
+  cambiare. La variante Coupon ha il selettore − / +.
+- `Footer mobile`: una colonna, con i link legali uno per riga.
+- Le icone Lucide `Icona/menu`, `chiudi`, `carrello`, `utente`, `chevron-giu`, `chevron-su`, `meno`, `piu`,
+  `cestino` e `telefono`.
+
+La tipografia mobile è negli stili `Mobile/…`, documentati in `Fondamenta` → `Testi mobile`. Usa le famiglie del
+Figma, non Muli (vedi sotto). Il testo resta a 16px, il minimo per evitare lo zoom di iOS sui campi.
+
 **Divergenza aperta: il font.** Gli stili di testo del Figma usano Open Sans e Playfair Display, mentre il sito usa
 Muli (`scss/_fonts.scss` e il kit Elementor). Finche' non si decide quale dei due vale, non allineare l'uno all'altro.
 
