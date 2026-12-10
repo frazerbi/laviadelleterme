@@ -182,6 +182,17 @@ per …" is success, "ATTENZIONE: n/n codici NON sincronizzati" carries TermeGes
 unrecognised code block), and "ERRORE: Nessun codice per … - setVenduto non inviato" means WC License Delivery gave the
 item nothing.
 
+**"Sincronizzati" means only that no SOAP fault came back — open bug, being diagnosed.** `TermeGest_API::set_venduto()`
+returns `status => true` for any answer without an exception. `SetVendutoResult` is a free string, though, and neither
+the service pages (`setinfo.asmx`) nor the WSDL say which value means "sold": the WSDL has no `documentation` at all,
+checked 2026-12-10. If TermeGest refused a code with a text answer instead of a fault, it would be counted as sold, and
+on a booking line `setPrenotazione` would go out anyway. **Guessing the success value is worse than the bug**: a wrong
+guess would turn every real sale into an error and stop all bookings in production.
+
+Since 2026-12-10 the success notes end with " - risposta TermeGest: "…" ×n", and the same line goes to the WooCommerce
+log `termegest-setvenduto`. Behaviour is unchanged. Once a few real orders show the success value, the check belongs in
+`set_venduto()` (status = the answer is that value) and the diagnostic can go.
+
 ### Out-of-stock codes must not crash the checkout
 
 WC License Delivery 2.1 assigns codes from its own `woocommerce_order_status_{wc_ld_delivery_order_status}` hook
