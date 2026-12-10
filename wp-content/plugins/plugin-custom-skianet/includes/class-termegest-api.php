@@ -42,6 +42,39 @@ class TermeGest_API {
     // La chiave di setVenduto dipende dal sito: skianet_site()['termegest_security_key'].
 
     /**
+     * In locale (WP_ENVIRONMENT_TYPE = 'local', l'ambiente DDEV) le due
+     * scritture, setVenduto e setPrenotazione, non partono: tornano un esito
+     * positivo finto. Senza questo blocco un ordine di prova manderebbe a
+     * TermeGest, con la chiave di produzione, i codici finti e i dati del cliente,
+     * e potrebbe occupare un posto vero in una fascia oraria. Le letture
+     * (getDisponibilita*) invece passano, cosi' il calendario locale mostra la
+     * disponibilita' vera.
+     */
+    public static function is_simulated(): bool {
+        return \defined('WP_ENVIRONMENT_TYPE') && 'local' === WP_ENVIRONMENT_TYPE;
+    }
+
+    /**
+     * Esito finto di una scrittura simulata, con i parametri nel log
+     * "termegest-simulato" (WooCommerce → Stato → Log) per controllare cosa
+     * sarebbe partito.
+     *
+     * @return array{status: bool, message: string}
+     */
+    private function simulated_result(string $method, array $parameters): array {
+        unset($parameters['security'], $parameters['protection']);
+
+        if (\function_exists('wc_get_logger')) {
+            wc_get_logger()->info(
+                $method . ' SIMULATO: ' . wp_json_encode($parameters),
+                ['source' => 'termegest-simulato']
+            );
+        }
+
+        return ['status' => true, 'message' => 'SIMULATO (ambiente locale): nessuna chiamata a TermeGest'];
+    }
+
+    /**
      * Ottieni istanza singleton
      */
     public static function get_instance() {
@@ -238,6 +271,10 @@ class TermeGest_API {
             'protection' => $protection,
         ];
 
+        if (self::is_simulated()) {
+            return $this->simulated_result('setPrenotazione', $parameters);
+        }
+
         try {
             $response = $this->call_with_retry(fn () => $this->get_reserv_client()->setPrenotazione(
                 new SetPrenotazione(...array_values($parameters))
@@ -262,6 +299,10 @@ class TermeGest_API {
      * @return string Risultato operazione
      */
     public function set_venduto(string $codice, float $prezzo, string $nome, string $email): array {
+        if (self::is_simulated()) {
+            return $this->simulated_result('setVenduto', compact('codice', 'prezzo', 'nome', 'email'));
+        }
+
         $security = skianet_site()['termegest_security_key'];
 
         // Su termeshop la chiave arriva solo dal wp-config: senza, meglio un errore

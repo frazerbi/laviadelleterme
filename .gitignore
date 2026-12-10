@@ -1,5 +1,19 @@
 # ignore everything in WP...
 wordpress/*
+
+# Ambiente locale DDEV (`ddev pull produzione`): il core e i contenuti di
+# wp-content scaricati dalla produzione non si tracciano. Il repo resta com'era:
+# solo il nostro plugin e il tema figlio (piu' le eccezioni piu' sotto).
+/wp-admin/
+/wp-includes/
+/index.php
+/wp-*.php
+/xmlrpc.php
+/wp-content/*
+!/wp-content/plugins/
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/hello-theme-child-master/
 .vite
 package-lock.json
 .env

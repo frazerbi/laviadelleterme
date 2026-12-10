@@ -1,0 +1,45 @@
+# `ddev pull produzione`: aggiorna l'ambiente locale dalla produzione.
+#   ddev pull produzione               DB + file
+#   ddev pull produzione --skip-files  solo DB
+#   ddev pull produzione --skip-db     solo file
+#   ddev pull produzione -y            senza la domanda di conferma
+#
+# Tutto gira sul Mac (service: host) con l'host SSH "laviadelleterme" di
+# ~/.ssh/config, cioe' l'account SiteGround che ospita produzione e staging2.
+# Solo letture: niente push verso il server (non ci sono db_push/files_push).
+#
+# DB: il dump viene filtrato SUL SERVER da .ddev/lvdt/dump-ripulito.sh, quindi
+# utenti, ordini, codici e log non arrivano mai sul Mac.
+# Dopo il pull: .ddev/lvdt/dopo-il-pull.sh (hook in .ddev/config.lvdt.yaml).
+
+auth_command:
+  service: host
+  command: |
+    set -eu -o pipefail
+    mkdir -p .ddev/.downloads
+    # Serve anche come prova di connessione: la versione del core alla quale
+    # allineare quello locale.
+    ssh -o BatchMode=yes -o ConnectTimeout=15 laviadelleterme \
+      'cd www/laviadelleterme.it/public_html && wp core version' > .ddev/.downloads/wp-version
+
+db_pull_command:
+  service: host
+  command: |
+    set -eu -o pipefail
+    ssh -o BatchMode=yes laviadelleterme 'bash -s' -- www/laviadelleterme.it/public_html \
+      < .ddev/lvdt/dump-ripulito.sh > .ddev/.downloads/db.sql.gz
+    # Un dump di pochi byte e' un errore, non un DB vuoto.
+    test "$(wc -c < .ddev/.downloads/db.sql.gz)" -gt 100000
+
+files_pull_command:
+  service: host
+  command: |
+    set -eu -o pipefail
+    LVDT_SSH_HOST=laviadelleterme LVDT_REMOTE_PATH=www/laviadelleterme.it/public_html \
+      bash .ddev/lvdt/pull-file.sh
+
+# I file vanno gia' al loro posto in files_pull_command: l'import di default di
+# DDEV (che copierebbe .ddev/.downloads/files dentro uploads) non serve.
+files_import_command:
+  service: host
+  command: "true"

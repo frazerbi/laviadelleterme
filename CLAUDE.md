@@ -965,6 +965,141 @@ that `vendor/`. A quick check before uploading: autoload every class in `src/` a
 `*ClientFactory::factory()` with the real WSDL URLs — that is where an incompatible library version breaks. Then, on
 staging2, `wp cron event run termegest_check_availability` makes real `getDisponibilita` calls.
 
+### Ambiente locale (DDEV)
+
+Dal 2026-12-10 il sito gira anche in locale con **DDEV**, che usa Docker. Il docroot è la radice del repo, quindi la
+struttura è la stessa di `public_html`, e un comando aggiorna DB e file dalla produzione.
+
+#### Primo avvio (una volta sola per Mac)
+
+1. **Docker Desktop.** Si scarica da <https://www.docker.com/products/docker-desktop/> (versione "Apple Silicon"),
+   oppure con `brew install --cask docker`. Poi si apre l'app e si aspetta che la balena nella barra in alto smetta di
+   animarsi. Se è già installato, va aggiornato dal menu della balena → *Check for updates*. **Una versione vecchia
+   non funziona**: con la 4.17 (engine 20.10) DDEV si ferma con `invalid tar header` mentre estrae le immagini, e con
+   `buildx 0.17.0 or later` se manca il buildx nuovo. Per il secondo errore si installa `brew install docker-buildx` e
+   si punta `~/.docker/cli-plugins/docker-buildx` a `/opt/homebrew/lib/docker/cli-plugins/docker-buildx`. Il
+   2026-12-10 questo Mac era fermo alla 4.17, con il buildx già ripuntato.
+   In *Settings → Resources* bastano 4 GB di memoria.
+2. **DDEV** (dal 2026-12-10 sul Mac è installata la 1.25.6):
+   ```bash
+   brew install ddev/ddev/ddev
+   mkcert -install    # una volta: rende "fidato" l'https di *.ddev.site (chiede la password del Mac)
+   ```
+3. **SSH verso il server.** Il pull usa l'host `laviadelleterme` di `~/.ssh/config`: `ssh laviadelleterme true` deve
+   rispondere senza chiedere password.
+4. **Avvio e primo pull.** Il primo `ddev start` scarica le immagini, circa 1 GB. Il primo pull dura qualche minuto:
+   ~900 MB di file e il DB (~1 MB compresso).
+   ```bash
+   cd ~/Documents/Code/laviadelleterme
+   ddev start
+   ddev pull produzione -y
+   ddev launch        # apre https://laviadelleterme.ddev.site
+   ```
+
+Gli utenti sono `admin`/`admin` e `cliente`/`cliente`. Le email finiscono in Mailpit e nessuna esce davvero.
+
+#### Comandi
+
+Si lanciano dalla cartella del repo.
+
+| Comando | Cosa fa |
+|---|---|
+| `ddev start` / `ddev stop` | Accende / spegne il progetto. Il DB resta fra un avvio e l'altro. |
+| `ddev poweroff` | Spegne tutti i progetti DDEV e il router (es. prima di chiudere Docker). |
+| `ddev pull produzione -y` | Riallinea DB e file alla produzione. **Sovrascrive il DB locale**, ordini di prova compresi. |
+| `ddev pull produzione --skip-files -y` | Solo DB (pochi secondi). |
+| `ddev pull produzione --skip-db -y` | Solo file: plugin, tema padre, immagini. |
+| `ddev exec .ddev/lvdt/dopo-il-pull.sh` | Rifà solo la sistemazione dopo il pull: URL, plugin spenti, Stripe test, utenti, codici finti, disponibilità. Così rimetti 20 codici liberi dopo tanti ordini di prova. |
+| `ddev launch` / `ddev launch /wp-admin/` | Apre il sito / l'admin nel browser. |
+| `ddev mailpit` | Apre la casella delle email inviate dal sito. |
+| `ddev wp …` | WP-CLI nel container, es. `ddev wp plugin list`, `ddev wp cron event run termegest_check_availability`. |
+| `ddev exec tail -f wp-content/debug.log` | Segue il log PHP (`WP_DEBUG_LOG` è acceso). |
+| `ddev logs` | Log di nginx/PHP-FPM. |
+| `ddev snapshot` / `ddev snapshot restore --latest` | Salva / ripristina il DB locale, es. prima di una prova che lo sporca. |
+| `ddev describe` | URL, porte, stato dei servizi. |
+| `ddev ssh` | Shell nel container web. |
+| `ddev mysql` | Client MySQL sul DB locale. |
+| `ddev delete -O` | Cancella il progetto e il suo DB (i file del repo restano). Per ripartire da zero. |
+
+I log di WooCommerce, compreso `termegest-simulato`, si leggono in admin: WooCommerce → Stato → Log.
+
+Il build degli asset non cambia ed è sempre sul Mac:
+- plugin: `npm run build` in `wp-content/plugins/plugin-custom-skianet`;
+- tema: `npm run build` in `scss/`.
+
+Il sito locale legge i file del repo, quindi una modifica si vede al primo ricaricamento.
+
+#### Come funziona
+
+**Tutto è in `.ddev/`**, escluso dal deploy (`--exclude=.ddev/` in `deploy.yml`):
+- `providers/produzione.yaml`: le fasi del pull. Girano tutte sul Mac (`service: host`) con l'host SSH
+  `laviadelleterme` di `~/.ssh/config`, l'account SiteGround che ospita produzione e staging2. Fanno solo letture: non
+  esiste un push.
+- `lvdt/dump-ripulito.sh`: gira **sul server** e manda sul Mac un dump già ripulito.
+- `lvdt/pull-file.sh`: la copia dei file con rsync.
+- `lvdt/dopo-il-pull.sh`: la sistemazione dopo il pull (hook `post-pull` in `config.lvdt.yaml`). Si può rilanciare
+  da solo con `ddev exec .ddev/lvdt/dopo-il-pull.sh`.
+- `lvdt/wp-config.php`: la configurazione locale. Il `wp-config.php` della radice, ignorato da git, contiene solo il
+  `require` di questo file.
+
+**I dati personali non lasciano il server.** Il dump completo non esiste mai, né sul server né sul Mac:
+`dump-ripulito.sh` passa a `mysqldump` le tabelle una per una, ciascuna secondo la sua classe:
+
+| Classe | Cosa arriva | Tabelle |
+|---|---|---|
+| `DATI` | struttura + dati | contenuti e configurazione |
+| `FILTRATE` | solo una parte delle righe | `posts`, `postmeta`, `options` |
+| `PERSONALI` | solo la struttura | utenti, ordini e lookup, commenti (sono anche le note degli ordini), sessioni, token di pagamento, `wc_ld_license_codes`, Action Scheduler (i job MailUp portano le email), invii dei form Elementor, log di sicurezza e delle email, utenti social |
+
+Una tabella che non sta in nessun elenco arriva **vuota**, con un avviso nell'output del pull: è un elenco consentito,
+quindi la tabella di un plugin nuovo non passa finché non viene classificata.
+
+Cosa viene tolto dalle tre tabelle filtrate:
+- da `posts`: ordini, rimborsi, coupon (`_used_by` contiene le email di chi li ha usati), revisioni, e i **19.470
+  allegati in `nsl_avatars/`**, che sono le foto profilo del social login;
+- da `postmeta`: `_elementor_element_cache`, HTML già renderizzato;
+- da `options`: transient, cache degli utenti, il log dei login falliti, le opzioni `acui_*` (la prima riga di un CSV
+  di utenti importato) e le chiavi dei servizi esterni (Satispay, SMTP, Facebook, GA4, Nextend e altre).
+
+Il filtro `perl` in fondo allo script fa due cose sul flusso del dump:
+- Sostituisce con `x` le chiavi Stripe **live** e i `whsec_`, mantenendo la lunghezza perché stanno in opzioni
+  serializzate. Le chiavi test restano, quindi in locale Stripe funziona in modalità test.
+- Svuota i `value` dei campi `billing_`/`shipping_`/`account_` nel `post_content`. Elementor ci salva un HTML di
+  riserva della pagina, renderizzato per chi la stava modificando: nella pagina Checkout (960) e nel template 116466
+  c'erano nome, indirizzo e telefono dell'amministratore.
+
+Per controllare un dump, nel file sotto `.ddev/.downloads/` cerca email (`grep -oiE '[a-z0-9._%+-]+@…'`), IP e numeri
+di telefono. Il 2026-12-10 restavano solo indirizzi aziendali, il destinatario di una notifica d'ordine e l'account del
+titolare.
+
+**File.** Il core di WordPress si scarica da wordpress.org, alla stessa versione della produzione. Da
+`wp-content/` invece rsync copia senza `--delete`:
+- plugin, tema padre, mu-plugin e traduzioni. Il nostro plugin e il tema figlio restano quelli del repo;
+- da `uploads`, solo i tipi di file elencati (immagini, font, pdf, video, css/js/json). Restano fuori `nsl_avatars`,
+  `wc-logs`, `ur-logs`, `woocommerce_uploads`, `facebook_for_woocommerce`, `elementor/forms`, `ultimatemember`, le
+  cache, i `*.csv`/`*.log`/`*.sql`/`*.zip` e i `Coupon_Ordine_*.pdf`.
+
+Il `.gitignore` ignora core e contenuti scaricati: il repo traccia ancora solo il nostro plugin e il tema figlio.
+
+**Cosa fa `dopo-il-pull.sh`:**
+- Sostituisce gli URL, anche nella forma `https:\/\/` del JSON di Elementor.
+- Spegne i plugin che parlano con servizi esterni: WP Mail SMTP Pro (manderebbe le email fuori da Mailpit), GA4 Pro,
+  Facebook, Nextend, SG Optimizer/Security e Cookiebot.
+- Mette Stripe in `testmode` e crea i due utenti.
+- Aggiunge **20 codici finti liberi** (`LOCALE-<id>-0001…`) per ogni prodotto o variazione con
+  `_wc_ld_license_code = yes`: senza codici, `check_cart_codes_stock()` bloccherebbe il checkout.
+- Lancia il cron di disponibilità, che fa letture vere su TermeGest.
+
+**TermeGest in locale.** Con `WP_ENVIRONMENT_TYPE = 'local'` (impostata da `lvdt/wp-config.php`)
+`TermeGest_API::is_simulated()` è vera. `set_venduto()` e `set_prenotazione()` allora non chiamano TermeGest e
+restituiscono un esito positivo finto: i parametri vanno nel log `termegest-simulato`, e `Booking_TermeGest_Sync`
+aggiunge all'ordine una nota "TermeGest SIMULATO". Le letture (`getDisponibilita*`) passano. Senza questo blocco un
+ordine di prova manderebbe con la chiave di produzione i codici finti e i dati del cliente. E `set_venduto()` dà
+`status => true` a ogni risposta senza eccezione, quindi un rifiuto di TermeGest scritto come testo farebbe partire
+anche `setPrenotazione`, su una fascia oraria vera.
+`Booking_Redirect` usa la mappa di staging solo con `'staging'`, quindi in locale legge gli ID di produzione: sono
+quelli giusti per un DB copiato dalla produzione. MailUp resta spento perché le sue costanti non ci sono.
+
 ### Deployment
 
 GitHub Actions (`.github/workflows/deploy.yml`) deploys automatically to `staging2.laviadelleterme.it` on every push to `main`, via rsync over SSH (port 18765). Requires `SSH_KEY` secret in GitHub Actions.

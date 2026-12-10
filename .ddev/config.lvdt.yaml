@@ -1,0 +1,5 @@
+# Aggiunte di progetto alla configurazione DDEV (DDEV unisce i config.*.yaml a
+# config.yaml). Vedi .ddev/providers/produzione.yaml e .ddev/lvdt/.
+hooks:
+  post-pull:
+    - exec: .ddev/lvdt/dopo-il-pull.sh
