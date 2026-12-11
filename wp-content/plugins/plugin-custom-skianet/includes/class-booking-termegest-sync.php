@@ -51,10 +51,10 @@ class Booking_TermeGest_Sync {
         
         $has_prenotazione_function = function_exists('skianet_termegest_set_prenotazione');
 
-        // In locale le note "sincronizzati" qui sotto sono vere solo a meta':
-        // le chiamate sono simulate da TermeGest_API. Lo si dice sull'ordine.
+        // In locale e su staging2 le note "sincronizzati" qui sotto sono vere solo
+        // a meta': le chiamate sono simulate da TermeGest_API. Lo si dice sull'ordine.
         if (TermeGest_API::is_simulated()) {
-            $order->add_order_note('TermeGest SIMULATO (ambiente locale): setVenduto e setPrenotazione non sono stati inviati. Parametri nel log "termegest-simulato".');
+            $order->add_order_note('TermeGest SIMULATO (ambiente di prova): setVenduto e setPrenotazione non sono stati inviati. Parametri nel log "termegest-simulato".');
         }
 
         // Processa TUTTI gli items dell'ordine

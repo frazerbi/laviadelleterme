@@ -166,7 +166,7 @@ coupon PDF per non-booking item. What is actually required:
 3. **`controllo-codici`**: add the id to the full-price or promo map, or the stock is invisible to staff.
 
 **What must *not* be touched**: the category stays out of `$allowed` in `Booking_Handler::validate_category()` and out
-of `Booking_Redirect`'s two maps, and the product page must not carry the `[booking_form]` shortcode. Leaving them out
+of `Booking_Redirect`'s map, and the product page must not carry the `[booking_form]` shortcode. Leaving them out
 is what makes "not-booked only" structural — with no route into the booking form, the item can never acquire a
 `_booking_id` (and `Booking_Cart_Handler::add_booking_data_to_cart()` drops a stale session booking whose product id
 doesn't match the item being added).
@@ -737,21 +737,21 @@ on the three colours. Do not add per-page notice color or font-size overrides �
 
 ### Ambiente (staging vs produzione)
 
-**La produzione dichiara `define( 'WP_ENVIRONMENT_TYPE', 'production' );` nel proprio `wp-config.php`** (dal
-2026-11-11). `plugin-custom-skianet.php` definisce lo stesso `'staging'`, ma dietro un `if ( ! defined() )`: il
-wp-config viene caricato prima, quindi in produzione vince lui e su staging2 (che nel wp-config non lo definisce) vale
-il default del plugin. Il file del plugin e' cosi' identico nei due ambienti e si carica via FTP cosi' com'e'. Fino a
-quella data il valore stava solo nel file del plugin e andava cambiato a mano a ogni upload in produzione. Se un giorno
-la riga sparisse dal wp-config (es. un wp-config rigenerato), `Booking_Redirect` userebbe i product ID di staging:
-la spia piu' rapida e' la barra admin, dove WordPress mostra "Staging".
+**Ogni ambiente dichiara `WP_ENVIRONMENT_TYPE` nel proprio `wp-config.php`**: `'production'` la produzione (dal
+2026-11-11), `'staging'` staging2 (riga aggiunta dal sistema di staging di SiteGround), `'local'` l'ambiente DDEV.
+`plugin-custom-skianet.php` definisce comunque `'staging'` dietro un `if ( ! defined() )`, per i siti che non la
+dichiarano. Su termeshop, per esempio, vale proprio quel default.
 
-Chi legge l'ambiente usa la **costante**, non `wp_get_environment_type()`: quella funzione memorizza il valore in una
-static alla prima chiamata, che puo' capitare prima del caricamento dei plugin.
-
-Unico consumatore oggi: `Booking_Redirect`, che tiene due mappe gemelle categoria TermeGest → product/variation ID
-(`$product_config` per la produzione, `$product_config_staging` per staging). Fra i due ambienti cambiano solo gli ID,
-percio' la mappa e' duplicata per intero invece di avere una base con override. Una voce con `product_id` vuoto vale
-"categoria non mappata su questo ambiente" e ferma il redirect prima di passare `null` a `wc_get_product()`.
+**Dal 2026-12-11 il codice del plugin non sceglie piu' niente in base all'ambiente.**
+- `Booking_Redirect` ha **una sola mappa** categoria TermeGest → product/variation ID, `$product_config`. Fino a quella
+  data c'era anche `$product_config_staging`, che differiva solo per `v3` (93933 su staging, 109134 in produzione).
+  Non serve piu' perche' staging2 e l'ambiente locale sono copie del DB di produzione (vedi "Riallineare staging2"
+  sotto). Una voce con `product_id` vuoto vale "categoria non mappata" e ferma il redirect prima di passare `null` a
+  `wc_get_product()`.
+- La simulazione di TermeGest (`TermeGest_API::is_simulated()`) vale sempre in `'local'` e, altrove, solo con
+  **`define( 'SKIANET_TERMEGEST_SIMULATO', true );`** nel wp-config, che oggi c'e' solo su staging2. **Non va legata a
+  `'staging'`**: e' il default del plugin sui siti che non dichiarano l'ambiente, e su termeshop spegnerebbe le vendite
+  su TermeGest senza un errore.
 
 ### Configurazione per sito (laviadelleterme / termeshop)
 
@@ -1078,9 +1078,12 @@ Il sito locale legge i file del repo, quindi una modifica si vede al primo ricar
   `laviadelleterme` di `~/.ssh/config`, l'account SiteGround che ospita produzione e staging2. Fanno solo letture: non
   esiste un push.
 - `lvdt/dump-ripulito.sh`: gira **sul server** e manda sul Mac un dump già ripulito.
-- `lvdt/pull-file.sh`: la copia dei file con rsync.
+- `lvdt/pull-file.sh`: la copia dei file con rsync. I filtri di `uploads` sono in `lvdt/uploads-filtri.txt`.
 - `lvdt/dopo-il-pull.sh`: la sistemazione dopo il pull (hook `post-pull` in `config.lvdt.yaml`). Si può rilanciare
   da solo con `ddev exec .ddev/lvdt/dopo-il-pull.sh`.
+- `lvdt/codici-finti.php`: i codici di licenza finti, con il prefisso come argomento (`LOCALE`, `STAGING`).
+- `lvdt/riallinea-staging2.sh`: il riallineamento di staging2 (vedi "Riallineare staging2" in Deployment). Usa
+  `dump-ripulito.sh` in modo `staff`, `uploads-filtri.txt` e `codici-finti.php`.
 - `lvdt/wp-config-locale.php`: la configurazione locale. Il `wp-config.php` della radice, ignorato da git, fa il
   `require` di questo file e poi di `wp-settings.php`. Il secondo deve stare proprio lì: WP-CLI legge il
   `wp-config.php` e si rifiuta di partire ("Strange wp-config.php file") se non lo trova.
@@ -1142,14 +1145,14 @@ e nessun amministratore nel DB, WP-CLI si ferma con "No administrator user found
 - Lancia il cron di disponibilità, che fa letture vere su TermeGest.
 
 **TermeGest in locale.** Con `WP_ENVIRONMENT_TYPE = 'local'` (impostata da `lvdt/wp-config-locale.php`)
-`TermeGest_API::is_simulated()` è vera. `set_venduto()` e `set_prenotazione()` allora non chiamano TermeGest e
+`TermeGest_API::is_simulated()` è vera; su staging2 lo è per la costante `SKIANET_TERMEGEST_SIMULATO`. `set_venduto()` e `set_prenotazione()` allora non chiamano TermeGest e
 restituiscono un esito positivo finto: i parametri vanno nel log `termegest-simulato`, e `Booking_TermeGest_Sync`
 aggiunge all'ordine una nota "TermeGest SIMULATO". Le letture (`getDisponibilita*`) passano. Senza questo blocco un
 ordine di prova manderebbe con la chiave di produzione i codici finti e i dati del cliente. E `set_venduto()` dà
 `status => true` a ogni risposta senza eccezione, quindi un rifiuto di TermeGest scritto come testo farebbe partire
 anche `setPrenotazione`, su una fascia oraria vera.
-`Booking_Redirect` usa la mappa di staging solo con `'staging'`, quindi in locale legge gli ID di produzione: sono
-quelli giusti per un DB copiato dalla produzione. MailUp resta spento perché le sue costanti non ci sono.
+`Booking_Redirect` ha una sola mappa, con gli ID di produzione: sono quelli giusti per un DB copiato dalla produzione.
+MailUp resta spento perché le sue costanti non ci sono.
 
 ### Deployment
 
@@ -1179,6 +1182,39 @@ before it was committed here; on 2026-12-11 production still had theme 2.2.2 aga
 "not committed" means "not live"; when debugging a live behavior discrepancy, ask whether the relevant files were
 deployed (and how, and to which environment) rather than assuming git history reflects either environment. The
 production workflow's dry run is the quickest way to see the drift.
+
+### Riallineare staging2
+
+Dal 2026-12-11 staging2 si riallinea alla produzione, file e DB, con **`bash .ddev/lvdt/riallinea-staging2.sh`**,
+lanciato dal Mac dalla radice del repo. Chiede di scrivere `staging2` per confermare. Fino a quella data staging2 era
+una copia **completa** e ferma a marzo 2026: 76.789 utenti e 69.436 ordini veri, `blog_public` = 1, Facebook e GA4
+attivi, e i codici liberi veri della produzione con le scritture verso TermeGest non simulate.
+
+Cosa fa:
+1. Si ferma se staging2 non ha ancora il plugin con `SKIANET_TERMEGEST_SIMULATO`: il codice arriva col push.
+2. Salva il DB di staging2 in `~/backup-staging2/db-<data>.sql.gz` sul server (se ne tengono tre). Salva anche, in
+   `~/backup-staging2/opzioni/`, le tre opzioni proprie di staging2: `woocommerce_stripe_settings` (in modalita'
+   test), `woocommerce_satispay_settings` (staging2 ha un activation code suo) e `wp_mail_smtp`.
+3. Copia i file dalla produzione, sul server stesso. Copia core, plugin e temi cartella per cartella con `--delete`,
+   tranne il nostro plugin e il tema figlio. Poi mu-plugin, traduzioni e `uploads`, con gli stessi filtri della copia
+   locale. Infine cancella da `uploads` di staging2 i file personali rimasti dalla copia completa: avatar, log, form,
+   PDF dei coupon, CSV.
+4. Prende dalla produzione il dump ripulito (`dump-ripulito.sh` con secondo argomento **`staff`**). Rispetto al locale
+   tiene tutti gli amministratori e gli shop manager, invece del solo titolare. Il dump passa dal Mac e viene
+   cancellato alla fine. Poi `wp db clean` e import.
+5. Sistema il sito:
+   - sostituisce gli indirizzi e mette `blog_public` a 0;
+   - rimette le opzioni salvate al passo 2, e Stripe resta comunque in modalita' test;
+   - scrive `SKIANET_TERMEGEST_SIMULATO` nel wp-config;
+   - spegne Facebook, GA4 Pro, Nextend e SG Optimizer, e accende Query Monitor;
+   - crea 20 codici `STAGING-…` per prodotto;
+   - svuota le cache e lancia il cron di disponibilita'.
+
+Si entra con il proprio account di produzione, e solo lo staff. Gli account che esistevano solo su staging2 spariscono.
+Se lo script si ferma dopo l'inizio dell'import, stampa il comando per reimportare il backup.
+
+**Mai usare "Push to Live" dello strumento Staging di SiteGround.** Staging2 e' registrato li' come staging della
+produzione, e quel bottone sovrascriverebbe la produzione con un DB senza clienti ne' ordini.
 
 ### Disabled/Legacy Components
 

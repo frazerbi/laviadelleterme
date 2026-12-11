@@ -108,49 +108,9 @@ if ( $s ) {
 '
 
 echo "== codici di licenza finti"
-# La tabella dei codici arriva vuota: senza codici liberi il checkout si blocca
-# (Booking_Code_Assignment::check_cart_codes_stock()). Questi codici non
-# esistono su TermeGest, e in locale le chiamate set* sono comunque simulate.
-CODICI=$CODICI_PER_PRODOTTO wp eval '
-global $wpdb;
-$target = array();
-$ids = $wpdb->get_col( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = \"_wc_ld_license_code\" AND meta_value = \"yes\"" );
-foreach ( $ids as $id ) {
-	$product = wc_get_product( $id );
-	if ( ! $product ) {
-		continue;
-	}
-	// WC License Delivery cerca i codici sulla variazione, se c e.
-	$figli = $product->is_type( "variable" ) ? $product->get_children() : array();
-	foreach ( $figli ?: array( (int) $id ) as $tid ) {
-		$target[ $tid ] = true;
-	}
-}
-$tabella = $wpdb->prefix . "wc_ld_license_codes";
-$quanti = (int) getenv( "CODICI" );
-$aggiunti = 0;
-foreach ( array_keys( $target ) as $pid ) {
-	$liberi = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $tabella WHERE product_id = %d AND order_id = 0 AND license_status = \"0\"", $pid ) );
-	$totale = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $tabella WHERE product_id = %d", $pid ) );
-	for ( $i = $liberi; $i < $quanti; $i++ ) {
-		$totale++;
-		$wpdb->insert( $tabella, array(
-			"product_id"     => $pid,
-			"license_status" => "0",
-			"creation_date"  => current_time( "mysql" ),
-			"sold_date"      => "0000-00-00 00:00:00",
-			"license_code1"  => sprintf( "LOCALE-%d-%04d", $pid, $totale ),
-			"license_code2"  => "",
-			"license_code3"  => "",
-			"license_code4"  => "",
-			"license_code5"  => "",
-			"order_id"       => 0,
-		) );
-		$aggiunti++;
-	}
-}
-printf( "   %d prodotti a codici, %d codici aggiunti\n", count( $target ), $aggiunti );
-'
+# La tabella dei codici arriva vuota: senza codici liberi il checkout si blocca.
+# In locale le chiamate set* verso TermeGest sono simulate.
+wp eval-file .ddev/lvdt/codici-finti.php LOCALE "$CODICI_PER_PRODOTTO"
 
 echo "== cache"
 wp transient delete --all --quiet || true

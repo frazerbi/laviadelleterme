@@ -42,16 +42,26 @@ class TermeGest_API {
     // La chiave di setVenduto dipende dal sito: skianet_site()['termegest_security_key'].
 
     /**
-     * In locale (WP_ENVIRONMENT_TYPE = 'local', l'ambiente DDEV) le due
-     * scritture, setVenduto e setPrenotazione, non partono: tornano un esito
-     * positivo finto. Senza questo blocco un ordine di prova manderebbe a
-     * TermeGest, con la chiave di produzione, i codici finti e i dati del cliente,
-     * e potrebbe occupare un posto vero in una fascia oraria. Le letture
-     * (getDisponibilita*) invece passano, cosi' il calendario locale mostra la
-     * disponibilita' vera.
+     * Le due scritture, setVenduto e setPrenotazione, non partono: tornano un
+     * esito positivo finto. Vale sempre in locale (WP_ENVIRONMENT_TYPE =
+     * 'local', l'ambiente DDEV) e, altrove, solo con
+     * define( 'SKIANET_TERMEGEST_SIMULATO', true ) nel wp-config: e' il caso di
+     * staging2, la cui copia della produzione ha codici finti. Senza questo blocco
+     * un ordine di prova manderebbe a TermeGest, con la chiave di produzione, i
+     * codici e i dati del cliente, e potrebbe occupare un posto vero in una
+     * fascia oraria. Le letture (getDisponibilita*) invece passano, cosi' il
+     * calendario mostra la disponibilita' vera.
+     *
+     * Non si guarda WP_ENVIRONMENT_TYPE = 'staging': e' anche il default che
+     * plugin-custom-skianet.php mette sui siti che non la dichiarano, e su un
+     * sito vero spegnerebbe le vendite su TermeGest senza un errore.
      */
     public static function is_simulated(): bool {
-        return \defined('WP_ENVIRONMENT_TYPE') && 'local' === WP_ENVIRONMENT_TYPE;
+        if (\defined('WP_ENVIRONMENT_TYPE') && 'local' === WP_ENVIRONMENT_TYPE) {
+            return true;
+        }
+
+        return \defined('SKIANET_TERMEGEST_SIMULATO') && true === SKIANET_TERMEGEST_SIMULATO;
     }
 
     /**

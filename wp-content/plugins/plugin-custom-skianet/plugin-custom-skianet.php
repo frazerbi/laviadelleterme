@@ -34,10 +34,12 @@ if ( ! defined( 'LOGO_TERME_FOOTER_PATH' ) ) {
     define( 'LOGO_TERME_FOOTER_PATH', PLUGIN_SKIANET_PATH . '/assets/img/footer-coupon.JPG' );
 }
 
-// Ambiente: decide quale mappa product ID usa Booking_Redirect. Il default e'
-// 'staging' (staging2 non lo definisce altrove); la produzione dichiara
-// 'production' nel proprio wp-config, caricato prima, che qui vince grazie al guard.
-// Il file si carica quindi uguale in entrambi gli ambienti.
+// Ambiente. Il codice del plugin non lo legge piu' per scegliere gli ID (dal
+// 2026-12-11 Booking_Redirect ha una sola mappa) ne' per simulare TermeGest
+// (serve SKIANET_TERMEGEST_SIMULATO, vedi TermeGest_API::is_simulated()). Il
+// default resta perche' altri plugin leggono wp_get_environment_type(): la
+// produzione dichiara 'production' e staging2 'staging' nel proprio wp-config,
+// caricato prima, che qui vince grazie al guard.
 if (! \defined('WP_ENVIRONMENT_TYPE')) {
     \define('WP_ENVIRONMENT_TYPE', 'staging');
 }

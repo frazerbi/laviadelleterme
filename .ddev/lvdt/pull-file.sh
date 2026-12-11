@@ -32,30 +32,8 @@ copia themes --exclude='/hello-theme-child-master/'
 copia mu-plugins
 copia languages
 
-# Cartelle di uploads che contengono dati personali, log o cache:
-#   nsl_avatars    foto profilo degli utenti del social login
-#   wc-logs        log di WooCommerce (email, ordini)
-#   ur-logs        log di User Registration
-#   woocommerce_uploads, facebook_for_woocommerce  esportazioni e file privati
-#   elementor/forms   file caricati dai form
-#   ultimatemember    foto degli utenti
-#   siteground-optimizer-assets, elementor/css  cache, rigenerata in locale
-# Coupon_Ordine_*.pdf: i PDF dei coupon (codici + nome del cliente) che il
-# plugin dovrebbe cancellare dopo l'invio ma che a volte restano.
-copia uploads \
-	--exclude='/nsl_avatars/' --exclude='/wc-logs/' --exclude='/ur-logs/' \
-	--exclude='/woocommerce_uploads/' --exclude='/facebook_for_woocommerce/' \
-	--exclude='/elementor/forms/' --exclude='/elementor/css/' \
-	--exclude='/ultimatemember/' --exclude='/siteground-optimizer-assets/' \
-	--exclude='Coupon_Ordine_*' \
-	--include='*/' \
-	--include='*.jpg' --include='*.jpeg' --include='*.png' --include='*.gif' \
-	--include='*.webp' --include='*.avif' --include='*.svg' --include='*.ico' \
-	--include='*.JPG' --include='*.JPEG' --include='*.PNG' \
-	--include='*.woff' --include='*.woff2' --include='*.ttf' --include='*.otf' --include='*.eot' \
-	--include='*.pdf' --include='*.mp4' --include='*.webm' \
-	--include='*.css' --include='*.js' --include='*.json' \
-	--exclude='*' \
-	--prune-empty-dirs
+# Uploads: i filtri (cartelle con dati personali escluse, poi solo i tipi di
+# file elencati) stanno in uploads-filtri.txt, condiviso con riallinea-staging2.sh.
+copia uploads --filter="merge $(dirname "$0")/uploads-filtri.txt" --prune-empty-dirs
 
 echo "File aggiornati."

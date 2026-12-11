@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Gira SUL SERVER, non in locale: lo lancia `ddev pull produzione` con
 #   ssh <host> 'bash -s' -- <percorso del sito> < .ddev/lvdt/dump-ripulito.sh
+# e riallinea-staging2.sh con un secondo argomento, `staff` (vedi UTENTI_DA_TENERE).
 # e scrive su stdout un dump gzip GIA' RIPULITO dei dati personali. Il dump
 # completo non esiste mai, ne' sul server ne' in locale: le righe escluse non
 # escono dal database.
@@ -18,6 +19,7 @@
 set -euo pipefail
 
 cd "$1"
+MODO_UTENTI=${2:-titolare}
 
 P=$(wp db prefix)
 
@@ -47,6 +49,9 @@ FILTRATE=(posts postmeta options)
 # arrivano assenti (users e usermeta restano PERSONALI). Di questi account non
 # si copiano le sessioni attive (session_tokens).
 UTENTI_DA_TENERE="'marketing@laviadelleterme.com'"
+# Con `staff` (staging2) si tengono invece tutti gli amministratori e gli shop
+# manager della produzione: staging2 e' su internet e ci entra lo staff, con le
+# stesse password della produzione. Niente clienti in nessuno dei due casi.
 
 # Pattern alla bash: l'asterisco vale "qualunque cosa".
 PERSONALI=(
@@ -104,7 +109,11 @@ for pattern in "${OPZIONI_ESCLUSE_LIKE[@]}"; do
 	OPTIONS_WHERE+=" AND option_name NOT LIKE '${pattern}'"
 done
 
-USERS_WHERE="user_email IN (${UTENTI_DA_TENERE})"
+case $MODO_UTENTI in
+	titolare) USERS_WHERE="user_email IN (${UTENTI_DA_TENERE})" ;;
+	staff) USERS_WHERE="ID IN (SELECT user_id FROM ${P}usermeta WHERE meta_key = '${P}capabilities' AND (meta_value LIKE '%\"administrator\"%' OR meta_value LIKE '%\"shop_manager\"%'))" ;;
+	*) echo "Modo utenti sconosciuto: ${MODO_UTENTI} (titolare o staff)" >&2; exit 1 ;;
+esac
 USERMETA_WHERE="user_id IN (SELECT ID FROM ${P}users WHERE ${USERS_WHERE}) AND meta_key NOT IN ('session_tokens')"
 
 # --- Classificazione --------------------------------------------------------

@@ -1,0 +1,49 @@
+# Filtri rsync per wp-content/uploads, usati da pull-file.sh (copia in locale)
+# e da riallinea-staging2.sh (copia su staging2) con --filter="merge <file>".
+# Una regola per riga, la prima che corrisponde vince.
+#
+# Cartelle con dati personali, log o cache:
+#   nsl_avatars    foto profilo degli utenti del social login
+#   wc-logs        log di WooCommerce (email, ordini)
+#   ur-logs        log di User Registration
+#   woocommerce_uploads, facebook_for_woocommerce  esportazioni e file privati
+#   elementor/forms   file caricati dai form
+#   ultimatemember    foto degli utenti
+#   siteground-optimizer-assets, elementor/css  cache, si rigenera
+# Coupon_Ordine_*.pdf: i PDF dei coupon (codici + nome del cliente) che il
+# plugin dovrebbe cancellare dopo l'invio ma che a volte restano.
+- /nsl_avatars/
+- /wc-logs/
+- /ur-logs/
+- /woocommerce_uploads/
+- /facebook_for_woocommerce/
+- /elementor/forms/
+- /elementor/css/
+- /ultimatemember/
+- /siteground-optimizer-assets/
+- Coupon_Ordine_*
+# Poi solo i tipi di file elencati: immagini, font, pdf, video, css e js dei widget.
++ */
++ *.jpg
++ *.jpeg
++ *.png
++ *.gif
++ *.webp
++ *.avif
++ *.svg
++ *.ico
++ *.JPG
++ *.JPEG
++ *.PNG
++ *.woff
++ *.woff2
++ *.ttf
++ *.otf
++ *.eot
++ *.pdf
++ *.mp4
++ *.webm
++ *.css
++ *.js
++ *.json
+- *
