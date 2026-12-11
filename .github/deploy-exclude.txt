@@ -1,0 +1,39 @@
+# File del repo che NON vanno sul server. Lista unica, letta con --exclude-from
+# da entrambi i deploy: deploy.yml (staging2, a ogni push) e
+# deploy-produzione.yml (produzione, a mano). Una riga per pattern rsync;
+# le righe che iniziano con # sono commenti.
+#
+# Il deploy non usa --delete: aggiungere qui un file gia' presente sul server
+# non lo toglie dal server, va cancellato a mano.
+
+# .git/ soprattutto: actions/checkout lascia il repo completo nella workspace e
+# senza questa riga finirebbe dentro public_html, con tutto il sorgente
+# scaricabile da chiunque.
+.git/
+.github/
+.claude/
+.ddev/
+.gitignore
+CLAUDE.md
+importa-disiscritti-mailup.php
+design/
+.DS_Store
+
+# Sorgenti SCSS del tema: sul server va solo il CSS compilato.
+wp-content/themes/hello-theme-child-master/scss/
+
+# JSON di disponibilita': li scrive il cron sul server. Una copia dal repo
+# sovrascriverebbe la disponibilita' reale.
+wp-content/plugins/plugin-custom-skianet/assets/data/
+
+# Strumenti di sviluppo del plugin.
+wp-content/plugins/plugin-custom-skianet/build.js
+wp-content/plugins/plugin-custom-skianet/README.md
+wp-content/plugins/plugin-custom-skianet/composer.json
+wp-content/plugins/plugin-custom-skianet/composer.lock
+wp-content/plugins/plugin-custom-skianet/package.json
+wp-content/plugins/plugin-custom-skianet/package-lock.json
+wp-content/plugins/plugin-custom-skianet/pint.json
+wp-content/plugins/plugin-custom-skianet/rector.php
+wp-content/plugins/plugin-custom-skianet/utils/
+wp-content/plugins/plugin-custom-skianet/node_modules/

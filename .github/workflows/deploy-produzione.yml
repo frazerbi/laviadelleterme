@@ -1,0 +1,92 @@
+name: Deploy in produzione
+
+# Solo a mano: GitHub → Actions → "Deploy in produzione" → Run workflow.
+# Di default e' una PROVA: elenca i file che cambierebbero e non carica niente.
+# Per caricare davvero si rilancia togliendo la spunta "Solo prova".
+#
+# Carica in laviadelleterme.it i file tracciati di main (il nostro plugin e il
+# tema figlio), meno quelli in .github/deploy-exclude.txt. Non tocca il DB,
+# vendor/ (non e' in git: si carica ancora a mano) ne' altri plugin.
+on:
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Solo prova: elenca i file che cambierebbero, senza caricarli'
+        type: boolean
+        default: true
+
+# Mai due deploy in produzione insieme.
+concurrency:
+  group: deploy-produzione
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 🚀 laviadelleterme.it
+    runs-on: ubuntu-latest
+    # Solo main: il menu "Run workflow" lascerebbe scegliere qualunque branch.
+    if: github.ref == 'refs/heads/main'
+    env:
+      SSH_HOST: ssh.laviadelleterme.it
+      SSH_PORT: '18765'
+      SSH_USER: u2-hnksdm9lq7dq
+      REMOTE_PATH: www/laviadelleterme.it/public_html
+      PROVA: ${{ inputs.prova }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: 🚚 Codice di main
+        uses: actions/checkout@v4
+
+      - name: 🔑 Chiave SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Chiave dell'host fissata (letta il 2026-12-11): se SiteGround la
+          # cambia, il deploy si ferma invece di parlare con un server qualsiasi.
+          echo '[ssh.laviadelleterme.it]:18765 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDgCMCJRLGML4xcieHEicdhxeRt8cyceAds51KUqkOg1' > ~/.ssh/known_hosts
+
+      - name: 📂 File (prova o caricamento)
+        run: |
+          set -o pipefail
+          OPZIONI=()
+          if [ "$PROVA" = true ]; then OPZIONI+=(--dry-run); fi
+          # --checksum + --no-times: passano solo i file col contenuto diverso,
+          # gli altri sul server restano intatti (mtime compresa), e l'elenco
+          # sotto contiene solo modifiche vere. rsync scrive ogni file in un
+          # temporaneo e poi lo rinomina: SiteGround non vede mai un file a meta'.
+          # Niente --delete: un file tolto dal repo va cancellato a mano.
+          rsync --archive --no-times --checksum --compress --itemize-changes \
+            --exclude-from=.github/deploy-exclude.txt \
+            "${OPZIONI[@]}" \
+            -e "ssh -p $SSH_PORT -i $HOME/.ssh/deploy_key -o BatchMode=yes" \
+            ./ "$SSH_USER@$SSH_HOST:$REMOTE_PATH/" | tee "$RUNNER_TEMP/rsync.log"
+
+          # Riepilogo nella pagina del job: solo file nuovi o cambiati.
+          FILE=$(grep -E '^[<>c]f' "$RUNNER_TEMP/rsync.log" | awk '{print $2}' || true)
+          {
+            if [ "$PROVA" = true ]; then
+              echo "## Prova: nessun file caricato"
+              echo "Rilancia togliendo la spunta \"Solo prova\" per caricare questi file."
+            else
+              echo "## Caricati in produzione"
+            fi
+            echo
+            if [ -n "$FILE" ]; then
+              echo "$FILE" | sed 's/^/- `/; s/$/`/'
+            else
+              echo "Nessun file diverso: la produzione e' gia' allineata a main."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 🧹 Cache di SiteGround
+        if: ${{ !inputs.prova }}
+        run: |
+          # Pagine in cache, memcached e opcache di PHP: senza, le pagine gia' in
+          # cache continuano a puntare ai CSS della versione precedente.
+          ssh -p "$SSH_PORT" -i ~/.ssh/deploy_key -o BatchMode=yes "$SSH_USER@$SSH_HOST" \
+            "cd $REMOTE_PATH && wp sg purge"

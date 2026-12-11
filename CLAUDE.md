@@ -406,7 +406,7 @@ the Italian comments would otherwise make Sass print `@charset "UTF-8";` above t
 opens with a "GENERATO da scss/… — non modificare" comment (in `style.css` it sits *after* the theme header, which
 WordPress reads for `Version`). **The compiled `.css` is committed**, so the CI rsync and the manual FTP uploads work
 exactly as before, with no Node on the server; the whole `scss/` folder (sources, `package.json`, `node_modules`) is
-kept off the server by one `--exclude` in `deploy.yml` — don't FTP it either. Enqueue paths didn't change: the `.css`
+kept off the server by one line in `.github/deploy-exclude.txt` — don't FTP it either. Enqueue paths didn't change: the `.css`
 are still where the modules load them. A fix made directly to a `.css` (FTP hotfix, or out of habit) is **lost at the
 next build**, so carry it into the `.scss`. Step 0 (2026-11-13) was a pure rename: the compiled output was checked to
 be identical to the old hand-written files once minified (only `var( x )` → `var(x)` and `1 / -1` → `1/-1` differ).
@@ -1073,7 +1073,7 @@ Il sito locale legge i file del repo, quindi una modifica si vede al primo ricar
 
 #### Come funziona
 
-**Tutto è in `.ddev/`**, escluso dal deploy (`--exclude=.ddev/` in `deploy.yml`):
+**Tutto è in `.ddev/`**, escluso dal deploy (riga `.ddev/` in `.github/deploy-exclude.txt`):
 - `providers/produzione.yaml`: le fasi del pull. Girano tutte sul Mac (`service: host`) con l'host SSH
   `laviadelleterme` di `~/.ssh/config`, l'account SiteGround che ospita produzione e staging2. Fanno solo letture: non
   esiste un push.
@@ -1153,9 +1153,32 @@ quelli giusti per un DB copiato dalla produzione. MailUp resta spento perché le
 
 ### Deployment
 
-GitHub Actions (`.github/workflows/deploy.yml`) deploys automatically to `staging2.laviadelleterme.it` on every push to `main`, via rsync over SSH (port 18765). Requires `SSH_KEY` secret in GitHub Actions.
+Two GitHub Actions, both rsync over SSH (port 18765, same SiteGround account, secret `SSH_KEY`), both copying the
+**tracked files of `main`** (our plugin and the child theme) minus **`.github/deploy-exclude.txt`** — one list read
+with `--exclude-from` by both, so staging and production can't drift apart on what stays off the server (until
+2026-12-11 the excludes were inline in `deploy.yml`). Neither touches the DB, nor `vendor/` (not in git: still built
+locally and uploaded by hand), nor any other plugin. Neither has `--delete`: a file removed from the repo, or newly
+excluded, must be deleted from the server by hand.
 
-**Manual uploads**: the user also sometimes uploads changed files directly to staging **or production** via FTP/SFTP (e.g. Cyberduck) instead of going through git push — production (`laviadelleterme.it`) has no CI deploy at all, so it is *only* ever updated this way. This means both environments' actual state can diverge from — or be ahead of — what's committed in this repo (e.g. `performance-optimization.php` existed on production before it was committed here). Don't assume "not committed" means "not live"; when debugging a live behavior discrepancy, ask whether the relevant files were deployed (git push or manual upload, and to which environment) rather than assuming git history reflects either environment.
+- **`deploy.yml` → `staging2.laviadelleterme.it`**, automatically on every push to `main`.
+- **`deploy-produzione.yml` → `laviadelleterme.it`**, only by hand: GitHub → Actions → "Deploy in produzione" → Run
+  workflow (added 2026-12-11). **It is a dry run by default** ("Solo prova" ticked): it lists the files that would
+  change, in the job's summary page, and uploads nothing; untick it and run again to upload. It refuses any branch but
+  `main`, never runs twice at once, and pins the server's ed25519 host key (if SiteGround changes it, the deploy stops
+  — replace the line in the workflow after checking the new key). rsync runs with `--checksum --no-times`, so only
+  files whose content differs are written and the summary lists only real changes; each file is written to a temp
+  name and renamed, so SiteGround Optimizer can't minify a half-written source (the 0-byte `.min.css` of 2026-11-11
+  came from FTP). After a real upload it runs `wp sg purge` (page cache, memcached, PHP opcache), otherwise cached
+  pages keep pointing at the previous theme version's CSS. **The log file must stay outside the workspace**
+  (`$RUNNER_TEMP`): written into it, rsync would upload it to `public_html` too.
+
+**Manual uploads**: before 2026-12-11 production had no CI deploy and was updated *only* via FTP/SFTP (Cyberduck),
+and the user sometimes still uploads by hand to either environment. So both environments' actual state can diverge
+from — or be ahead of — what's committed in this repo (e.g. `performance-optimization.php` existed on production
+before it was committed here; on 2026-12-11 production still had theme 2.2.2 against 2.2.6 on `main`). Don't assume
+"not committed" means "not live"; when debugging a live behavior discrepancy, ask whether the relevant files were
+deployed (and how, and to which environment) rather than assuming git history reflects either environment. The
+production workflow's dry run is the quickest way to see the drift.
 
 ### Disabled/Legacy Components
 

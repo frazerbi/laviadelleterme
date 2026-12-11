@@ -21,30 +21,8 @@ jobs:
         private-ssh-key: ${{ secrets.SSH_KEY }}
         destination-path: /home/u2-hnksdm9lq7dq/www/staging2.laviadelleterme.it/public_html/
         ssh-port: 18765
-        # Escludi tutto cio' che serve solo allo sviluppo: non deve finire nella
-        # webroot. In particolare .git/ - actions/checkout lascia il repo completo
-        # nella workspace e senza questa exclude finisce dentro public_html,
-        # rendendo l'intero sorgente scaricabile da chiunque.
+        # Le esclusioni sono in .github/deploy-exclude.txt, la stessa lista usata
+        # dal deploy in produzione (deploy-produzione.yml).
         rsync-options: >-
           --archive --verbose --compress --update
-          --exclude=.git/
-          --exclude=.github/
-          --exclude=.claude/
-          --exclude=.ddev/
-          --exclude=.gitignore
-          --exclude=CLAUDE.md
-          --exclude=importa-disiscritti-mailup.php
-          --exclude=design/
-          --exclude=.DS_Store
-          --exclude=wp-content/themes/hello-theme-child-master/scss/
-          --exclude=wp-content/plugins/plugin-custom-skianet/assets/data/
-          --exclude=wp-content/plugins/plugin-custom-skianet/build.js
-          --exclude=wp-content/plugins/plugin-custom-skianet/README.md
-          --exclude=wp-content/plugins/plugin-custom-skianet/composer.json
-          --exclude=wp-content/plugins/plugin-custom-skianet/composer.lock
-          --exclude=wp-content/plugins/plugin-custom-skianet/package.json
-          --exclude=wp-content/plugins/plugin-custom-skianet/package-lock.json
-          --exclude=wp-content/plugins/plugin-custom-skianet/pint.json
-          --exclude=wp-content/plugins/plugin-custom-skianet/rector.php
-          --exclude=wp-content/plugins/plugin-custom-skianet/utils/
-          --exclude=wp-content/plugins/plugin-custom-skianet/node_modules/
+          --exclude-from=.github/deploy-exclude.txt
