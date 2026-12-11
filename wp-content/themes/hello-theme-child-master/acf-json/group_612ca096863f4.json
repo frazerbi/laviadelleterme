@@ -62,7 +62,7 @@
         },
         {
             "key": "field_612ca110197a7",
-            "label": "Luogo Fiera p",
+            "label": "Luogo Fiera",
             "name": "luogo_fiera",
             "aria-label": "",
             "type": "text",
@@ -103,5 +103,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796983669
+    "modified": 1796983791
 }
