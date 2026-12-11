@@ -12,7 +12,24 @@ jobs:
     steps:
     - name: 🚚 Get Latest Code
       uses: actions/checkout@v3
-    
+
+    - name: 🐘 PHP 8.2 e Composer
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.2'
+        extensions: soap
+        tools: composer:v2
+        coverage: none
+
+    # vendor/ non e' in git: lo costruisce il deploy dal composer.lock, senza i
+    # pacchetti di sviluppo, e lo carica insieme al plugin. Se l'autoload non
+    # trova piu' le classi che src/ usa, il deploy si ferma qui.
+    - name: 📦 vendor/ del plugin
+      working-directory: wp-content/plugins/plugin-custom-skianet
+      run: |
+        composer install --no-dev --optimize-autoloader --no-scripts --no-interaction --no-progress
+        php ../../../.github/verifica-vendor.php
+
     - name: 📂 Sync Files
       uses: SamKirkland/web-deploy@v1
       with:

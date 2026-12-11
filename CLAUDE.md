@@ -973,17 +973,22 @@ touch `$_SESSION` starts the session itself, and all of them run before any outp
 
 ### Vendor in Production
 
-The `vendor/` directory must be generated with `--no-dev` for production to exclude dev-only tools:
-
-```bash
-composer install --no-dev --optimize-autoloader
-```
+**Since 2026-12-11 both deploys build `vendor/`** (decided by the user, so it can't drift from `composer.lock`): the
+two workflows install PHP 8.2 with `ext-soap` (`shivammathur/setup-php`), run
+`composer install --no-dev --optimize-autoloader --no-scripts` in the plugin folder, and then
+`.github/verifica-vendor.php`, which autoloads every class of `src/` and `config/` plus the library classes the
+factories import (`Soap\ExtSoapEngine\ExtSoapOptions`, …) and **stops the deploy** if one is missing. No network: the
+WSDLs aren't fetched. Tested the other way round on a copy without `php-soap/ext-soap-engine` (the soap-client 4
+break): it fails. The `vendor/` that rsync then uploads is the workspace one, so it goes up with the plugin; on the day
+of the switch a fresh build was byte-identical to the one on both servers (3,313 files), so the first deploy changed
+nothing in it. **Don't upload `vendor/` by hand any more**: the next deploy would overwrite it anyway. Without
+`--delete`, files of a package dropped from the lock stay on the server: remove them by hand.
 
 Dev-only packages (must NOT be deployed): `rector/`, `driftingly/`, `laravel/` (pint), `phpstan/`, `roave/`.
 (`veewee/` is **not** one of them: it is a runtime dependency of `php-soap/*`.)
 
-The Composer part of `vendor/` is **not in git**: it is built locally and uploaded by hand, and the CI does not run
-`composer install`. **FPDF is not part of it**: it lives in `lib/fpdf/` (only `fpdf.php` + `font/`), tracked, and is
+`vendor/` is **not in git** (`.gitignore` of the plugin); locally DDEV's `dopo-il-pull.sh` builds it with the dev
+tools. **FPDF is not part of it**: it lives in `lib/fpdf/` (only `fpdf.php` + `font/`), tracked, and is
 `require`d lazily by `Booking_Nonbooking_Email::create_pdf()`, so regenerating `vendor/` can't delete it. (It sat in
 `vendor/fpdf/` until 2026-11-11, when it was also removed from both servers.)
 
@@ -996,10 +1001,10 @@ the version both servers run, and `roave/security-advisories` refuses anything o
 uses it (the SOAP clients go through `ExtSoapEngine`, i.e. PHP's own `SoapClient`).
 
 **Updating the dependencies**: `composer update --no-scripts` (the post-update hooks run pint and rector over the
-code), then build the deployable copy with `composer install --no-dev --optimize-autoloader --no-scripts` and upload
-that `vendor/`. A quick check before uploading: autoload every class in `src/` and call both
-`*ClientFactory::factory()` with the real WSDL URLs — that is where an incompatible library version breaks. Then, on
-staging2, `wp cron event run termegest_check_availability` makes real `getDisponibilita` calls.
+code), commit `composer.lock` and push: staging2's deploy builds and checks the new `vendor/`. Then, on staging2,
+`wp cron event run termegest_check_availability` makes real `getDisponibilita` calls — the class check above doesn't
+fetch the WSDLs, this does. Production gets it at the next button deploy (its dry run lists the `vendor/` files that
+change).
 
 ### Ambiente locale (DDEV)
 
@@ -1155,8 +1160,8 @@ MailUp resta spento perché le sue costanti non ci sono.
 Two GitHub Actions, both rsync over SSH (port 18765, same SiteGround account, secret `SSH_KEY`), both copying the
 **tracked files of `main`** (our plugin and the child theme) minus **`.github/deploy-exclude.txt`** — one list read
 with `--exclude-from` by both, so staging and production can't drift apart on what stays off the server (until
-2026-12-11 the excludes were inline in `deploy.yml`). Neither touches the DB, nor `vendor/` (not in git: still built
-locally and uploaded by hand), nor any other plugin. Neither has `--delete`: a file removed from the repo, or newly
+2026-12-11 the excludes were inline in `deploy.yml`). Both also build the plugin's `vendor/` from `composer.lock` and
+upload it (see "Vendor in Production"). Neither touches the DB, nor any other plugin. Neither has `--delete`: a file removed from the repo, or newly
 excluded, must be deleted from the server by hand.
 
 - **`deploy.yml` → `staging2.laviadelleterme.it`**, automatically on every push to `main`.

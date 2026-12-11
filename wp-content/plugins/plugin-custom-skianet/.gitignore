@@ -1,8 +1,8 @@
 # Dependencies
 node_modules/
 
-# vendor/ si costruisce in locale (composer install --no-dev --optimize-autoloader
-# --no-scripts) e si carica a mano: il deploy non esegue composer. FPDF sta in lib/.
+# vendor/ lo costruiscono i deploy da composer.lock (vedi .github/workflows) e in
+# locale dopo-il-pull.sh. FPDF sta in lib/.
 vendor/
 
 # Build artifacts

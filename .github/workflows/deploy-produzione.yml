@@ -5,8 +5,8 @@ name: Deploy in produzione
 # Per caricare davvero si rilancia togliendo la spunta "Solo prova".
 #
 # Carica in laviadelleterme.it i file tracciati di main (il nostro plugin e il
-# tema figlio), meno quelli in .github/deploy-exclude.txt. Non tocca il DB,
-# vendor/ (non e' in git: si carica ancora a mano) ne' altri plugin.
+# tema figlio), meno quelli in .github/deploy-exclude.txt, piu' il vendor/ del
+# plugin costruito qui da composer.lock. Non tocca il DB ne' altri plugin.
 on:
   workflow_dispatch:
     inputs:
@@ -38,6 +38,23 @@ jobs:
     steps:
       - name: 🚚 Codice di main
         uses: actions/checkout@v4
+
+      - name: 🐘 PHP 8.2 e Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: soap
+          tools: composer:v2
+          coverage: none
+
+      # vendor/ non e' in git: lo costruisce il deploy dal composer.lock, senza i
+      # pacchetti di sviluppo, e lo carica insieme al plugin. Se l'autoload non
+      # trova piu' le classi che src/ usa, il deploy si ferma qui.
+      - name: 📦 vendor/ del plugin
+        working-directory: wp-content/plugins/plugin-custom-skianet
+        run: |
+          composer install --no-dev --optimize-autoloader --no-scripts --no-interaction --no-progress
+          php ../../../.github/verifica-vendor.php
 
       - name: 🔑 Chiave SSH
         env:

@@ -14,12 +14,12 @@ Plugin di La Via delle Terme per TermeGest: prenotazioni, assegnazione dei codic
 
 ## `vendor/`
 
-Non e' in git e il deploy non lo costruisce: si fa in locale, senza i pacchetti di sviluppo, e si carica a mano.
+Non e' in git: lo costruiscono i due deploy (staging2 e produzione) da `composer.lock`, senza i pacchetti di sviluppo,
+e lo caricano col plugin. Prima di caricarlo `.github/verifica-vendor.php` controlla che tutte le classi di `src/` e
+`config/` si carichino, e se no ferma il deploy. Non va piu' caricato a mano.
 
-```bash
-cd wp-content/plugins/plugin-custom-skianet
-composer install --no-dev --optimize-autoloader --no-scripts
-```
+Per aggiornare le dipendenze: `composer update --no-scripts`, commit di `composer.lock`, push (staging2), poi il
+bottone per la produzione.
 
 ## Configurazione
 
