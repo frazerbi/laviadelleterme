@@ -214,6 +214,14 @@ wp rewrite flush --quiet
 wp elementor flush-css --quiet 2>/dev/null || true
 wp cache flush --quiet
 wp sg purge 2>/dev/null || true
+echo "   tabelle degli allegati di WP Mail SMTP"
+# Il registro salva gli allegati in due tabelle sue, che in produzione non
+# esistono (li' il salvataggio e' spento) e quindi non arrivano col dump. Le crea
+# la migrazione del plugin, che pero' guarda la versione registrata in
+# un'opzione: quella rimessa da staging2 dice gia' "fatto". Si cancella e si
+# rilancia, con i plugin caricati.
+wp --skip-plugins --skip-themes option delete wp_mail_smtp_logs_attachments_db_version --quiet 2>/dev/null || true
+wp eval '( new \WPMailSMTP\Pro\Emails\Logs\Attachments\Migration() )->init();' 2>/dev/null || echo "   migrazione allegati fallita: il registro non salvera' i PDF" >&2
 echo "   disponibilita' (letture vere da TermeGest)"
 wp cron event run termegest_check_availability --quiet || echo "   cron di disponibilita' fallito: il calendario restera' chiuso" >&2
 echo "   staff:"

@@ -1213,7 +1213,10 @@ Cosa fa:
    - spegne Facebook, GA4 Pro, Nextend e SG Optimizer, e accende Query Monitor. **WP Mail SMTP resta acceso** e spedisce
      davvero, all'indirizzo di chi ordina. Il suo registro salva anche testo e allegati (`log_email_content`,
      `save_attachments`), cosi' in WP Mail SMTP → Email Log si leggono le email come le riceve il cliente, PDF del coupon
-     compreso. Solo su staging2: in produzione il registro salva solo oggetto e destinatario;
+     compreso. Gli allegati stanno in due tabelle (`wpmailsmtp_email_attachments`, `wpmailsmtp_attachment_files`) che
+     in produzione non esistono: le crea la migrazione del plugin, rilanciata dallo script dopo aver cancellato
+     `wp_mail_smtp_logs_attachments_db_version` (accendere l'opzione solo nel DB non le crea). Solo su staging2: in
+     produzione il registro salva solo oggetto e destinatario;
    - crea 20 codici `STAGING-…` per prodotto;
    - svuota le cache e lancia il cron di disponibilita'.
 
