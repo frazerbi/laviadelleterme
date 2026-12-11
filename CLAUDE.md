@@ -1211,10 +1211,9 @@ Cosa fa:
    - rimette le opzioni salvate al passo 2, e Stripe resta comunque in modalita' test;
    - scrive `SKIANET_TERMEGEST_SIMULATO` nel wp-config;
    - spegne Facebook, GA4 Pro, Nextend e SG Optimizer, e accende Query Monitor. **WP Mail SMTP resta acceso** e spedisce
-     davvero, all'indirizzo di chi ordina. Il suo registro salva anche il testo (`log_email_content`), cosi' in WP Mail
-     SMTP → Email Log si leggono le email come le riceve il cliente. Gli allegati no (`save_attachments` spento, deciso
-     il 2026-12-11): il PDF del coupon si vede nella casella di chi ha ordinato. Solo su staging2: in produzione il
-     registro salva solo oggetto e destinatario;
+     davvero, all'indirizzo di chi ordina: le email del cliente arrivano nella casella dell'account usato per l'ordine.
+     Il registro (WP Mail SMTP → Email Log) salva solo oggetto, destinatario ed esito, come in produzione: testo e
+     allegati sono stati provati e tolti su richiesta il 2026-12-11;
    - crea 20 codici `STAGING-…` per prodotto;
    - svuota le cache e lancia il cron di disponibilita'.
 
