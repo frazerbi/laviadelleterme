@@ -24,7 +24,7 @@ const PLUGIN_SKIANET_TEXT_DOMAIN = 'skianet-custom';
 \define('PLUGIN_SKIANET_PATH', untrailingslashit(plugin_dir_path(PLUGIN_SKIANET_FILE)));
 \define('PLUGIN_SKIANET_URL', untrailingslashit(plugin_dir_url(PLUGIN_SKIANET_FILE)));
 
-// Profilo del sito (laviadelleterme / termeshop), scelto con SKIANET_SITE in wp-config.
+// Configurazione del sito: marchio, email, testi del coupon, chiave TermeGest.
 require_once PLUGIN_SKIANET_PATH . '/includes/site-config.php';
 
 if ( ! defined( 'LOGO_TERME_PATH' ) ) {
@@ -32,16 +32,6 @@ if ( ! defined( 'LOGO_TERME_PATH' ) ) {
 }
 if ( ! defined( 'LOGO_TERME_FOOTER_PATH' ) ) {
     define( 'LOGO_TERME_FOOTER_PATH', PLUGIN_SKIANET_PATH . '/assets/img/footer-coupon.JPG' );
-}
-
-// Ambiente. Il codice del plugin non lo legge piu' per scegliere gli ID (dal
-// 2026-12-11 Booking_Redirect ha una sola mappa) ne' per simulare TermeGest
-// (serve SKIANET_TERMEGEST_SIMULATO, vedi TermeGest_API::is_simulated()). Il
-// default resta perche' altri plugin leggono wp_get_environment_type(): la
-// produzione dichiara 'production' e staging2 'staging' nel proprio wp-config,
-// caricato prima, che qui vince grazie al guard.
-if (! \defined('WP_ENVIRONMENT_TYPE')) {
-    \define('WP_ENVIRONMENT_TYPE', 'staging');
 }
 
 require_once PLUGIN_SKIANET_PATH.'/vendor/autoload.php';
@@ -62,9 +52,9 @@ require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-checkout-fields.php'
 require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-only-handler.php';
 
 
-// Hook activation - registra il cron (solo dove ci sono le prenotazioni)
+// Hook activation - registra il cron
 register_activation_hook(__FILE__, function() {
-    if (skianet_site()['bookings'] && !wp_next_scheduled('termegest_check_availability')) {
+    if (!wp_next_scheduled('termegest_check_availability')) {
         wp_schedule_event(time(), 'daily', 'termegest_check_availability');
     }
 });
@@ -77,23 +67,14 @@ function init_booking_handler_plugin() {
 
     // Prenotazioni: form, redirect della PDP, cron di disponibilita', dati di
     // prenotazione nel carrello, dichiarazione sanitaria, form "solo prenotazione".
-    // Su un sito solo coupon (profilo con bookings => false) non si istanziano:
-    // i file restano caricati perche' il resto usa i loro metodi statici
-    // (Booking_Cart_Handler::get_item_license_codes(), Booking_Handler::get_ticket_types()).
-    if (skianet_site()['bookings']) {
-        Booking_Handler::get_instance();
-        Booking_Redirect::get_instance();
-        Availability_Checker::get_instance();
-        Booking_Cart_Handler::get_instance();
-        Booking_Checkout_Fields::get_instance();
-        Booking_Only_Handler::get_instance();
-    } elseif (wp_next_scheduled('termegest_check_availability')) {
-        // Evento rimasto da un'attivazione precedente: senza Availability_Checker
-        // girerebbe a vuoto ogni giorno.
-        Availability_Checker::deactivate();
-    }
+    Booking_Handler::get_instance();
+    Booking_Redirect::get_instance();
+    Availability_Checker::get_instance();
+    Booking_Cart_Handler::get_instance();
+    Booking_Checkout_Fields::get_instance();
+    Booking_Only_Handler::get_instance();
 
-    // Coupon e codici: servono su tutti i siti.
+    // Coupon e codici.
     Booking_Code_Assignment::get_instance();
     Booking_Termegest_Sync::get_instance();
     Booking_Order_Status::get_instance();

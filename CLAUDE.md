@@ -137,8 +137,7 @@ Because they are registered outside WooCommerce's own set, WooCommerce's paid li
 `Booking_Order_Status::add_paid_statuses()` adds both to it** via `woocommerce_order_is_paid_statuses`, so
 `$order->is_paid()` is true for them. The trigger was GA4 `purchase`: WooCommerce Google Analytics Pro sends it on
 `woocommerce_payment_complete` only if `is_paid()`, and by then the processing → completed → booked/not-booked chain
-(which runs inside the `save()` of `payment_complete()`) has already moved the order, so no purchase was ever sent —
-seen on termeshop's first order. The theme's checks predate the filter and stay as they are:
+(which runs inside the `save()` of `payment_complete()`) has already moved the order, so no purchase was ever sent. The theme's checks predate the filter and stay as they are:
 `laviadelleterme_order_is_confirmed()` names all four statuses, and `features/satispay/satispay.php` tests
 `$order->get_date_paid()` instead. WooCommerce **Analytics** keeps its own status list (Analytics → Settings),
 independent of this filter.
@@ -753,8 +752,8 @@ on the three colours. Do not add per-page notice color or font-size overrides �
 
 **Ogni ambiente dichiara `WP_ENVIRONMENT_TYPE` nel proprio `wp-config.php`**: `'production'` la produzione (dal
 2026-11-11), `'staging'` staging2 (riga aggiunta dal sistema di staging di SiteGround), `'local'` l'ambiente DDEV.
-`plugin-custom-skianet.php` definisce comunque `'staging'` dietro un `if ( ! defined() )`, per i siti che non la
-dichiarano. Su termeshop, per esempio, vale proprio quel default.
+Il plugin non ne mette piu' un default (fino al 2026-12-11 definiva `'staging'` sui siti che non la dichiaravano):
+se un giorno la riga sparisse da un wp-config, WordPress varrebbe `'production'`.
 
 **Dal 2026-12-11 il codice del plugin non sceglie piu' niente in base all'ambiente.**
 - `Booking_Redirect` ha **una sola mappa** categoria TermeGest → product/variation ID, `$product_config`. Fino a quella
@@ -764,39 +763,22 @@ dichiarano. Su termeshop, per esempio, vale proprio quel default.
   `wc_get_product()`.
 - La simulazione di TermeGest (`TermeGest_API::is_simulated()`) vale sempre in `'local'` e, altrove, solo con
   **`define( 'SKIANET_TERMEGEST_SIMULATO', true );`** nel wp-config, che oggi c'e' solo su staging2. **Non va legata a
-  `'staging'`**: e' il default del plugin sui siti che non dichiarano l'ambiente, e su termeshop spegnerebbe le vendite
-  su TermeGest senza un errore.
+  `'staging'`**: spegnere le vendite verso TermeGest dev'essere una scelta esplicita, non l'effetto di come un ambiente
+  si dichiara (WordPress e altri plugin leggono quel valore, e un wp-config copiato se lo porta dietro).
 
-### Configurazione per sito (laviadelleterme / termeshop)
+### Configurazione del sito
 
-Il plugin deve poter girare anche sull'istanza termeshop, al posto di `plugin-custom-termeshop` (repo a parte,
-`../termeshop`). Quello che cambia fra i due siti sta in un profilo, `skianet_site()` in `includes/site-config.php`,
-scelto con `define( 'SKIANET_SITE', 'termeshop' );` nel wp-config. **Senza la costante vale `laviadelleterme`**, con
-gli stessi valori che erano scritti nel codice fino al 2026-11-12: su laviadelleterme non c'e' nulla da configurare.
+Marchio (footer delle email WooCommerce, firma dell'email coupon), destinatario admin dell'email coupon, immagine di
+intestazione del PDF (`assets/img/`, letta da `LOGO_TERME_PATH`, che il wp-config puo' sovrascrivere), colore del
+titolo del PDF (`#0074A0`, come i link delle email), blocco "link utili" dell'email coupon, variazioni per cui quel
+blocco non si mostra e chiave TermeGest di `setVenduto` stanno in un solo posto: `skianet_site()` in
+`includes/site-config.php`. Il link al regolamento e il destinatario admin dell'email di conferma prenotazione
+restano invece in `Booking_Email_Notification`.
 
-Il profilo contiene nome del marchio (footer email WooCommerce, firma dell'email coupon), destinatario admin
-dell'email coupon, immagine di intestazione del PDF (`assets/img/`, letta da `LOGO_TERME_PATH`, che il wp-config puo'
-ancora sovrascrivere), il colore del titolo del PDF (blu `#0074A0` su laviadelleterme, azzurro `#60A4B7` su
-termeshop, gli stessi dei link nelle rispettive email), il blocco "link utili" dell'email coupon (su laviadelleterme la proroga, su termeshop "non
-prorogabili" + area riservata, copiato dal vecchio plugin) e le variazioni per cui quel blocco non si mostra (id di
-laviadelleterme, vuoto su termeshop).
-
-**Chiave TermeGest di `setVenduto`**: `SKIANET_TERMEGEST_SECURITY_KEY` nel wp-config la sovrascrive. Il profilo
-termeshop **non ha una chiave di default** di proposito: ripiegare su quella di laviadelleterme manderebbe i codici a
-un altro canale senza errori visibili. Senza chiave `set_venduto()` non chiama TermeGest e restituisce un errore, che
-finisce nella nota "ATTENZIONE … NON sincronizzati" dell'ordine. Non va confuso con `TERMEGEST_SECURITY_TOKEN`, la
-costante del vecchio plugin termeshop: nome diverso apposta, per non raccogliere un valore rimasto in un wp-config.
-
-**`bookings`** (`true` su laviadelleterme, `false` su termeshop): con `false` `init_booking_handler_plugin()` non
-istanzia `Booking_Handler`, `Booking_Redirect`, `Availability_Checker`, `Booking_Cart_Handler`,
-`Booking_Checkout_Fields` e `Booking_Only_Handler`, quindi niente shortcode, cron di disponibilita', sessione PHP
-all'aggiunta al carrello e dichiarazione sanitaria. I file restano caricati perche' il flusso coupon usa i loro metodi
-statici (`Booking_Cart_Handler::get_item_license_codes()` in primis). L'hook di attivazione non programma il cron, e un
-evento rimasto da prima viene cancellato al caricamento. Restano sempre attivi assegnazione codici, sync TermeGest,
-stati ordine ed email.
-
-Fuori dal profilo, perche' riguardano solo le prenotazioni (che su termeshop non esistono): il link al regolamento e
-il destinatario admin dell'email di conferma prenotazione in `Booking_Email_Notification`.
+**Questo repo e' solo per laviadelleterme** (deciso il 2026-12-11). Dal 2026-11-12 al 2026-12-11 il plugin aveva anche
+un profilo per un secondo sito, scelto con la costante `SKIANET_SITE`, e un flag `bookings` per spegnere le
+prenotazioni. Sono stati tolti: quel sito si gestisce nel suo progetto. Non reintrodurre profili o costanti per altri
+siti qui.
 
 ### Design di riferimento (Figma)
 
@@ -1240,4 +1222,3 @@ produzione, e quel bottone sovrascriverebbe la produzione con un DB senza client
 ### Disabled/Legacy Components
 
 - Files prefixed with `__` are disabled legacy code. None are left in the theme (the last four, in `woocommerce/emails/`, were deleted on 2026-08-25); the convention still applies elsewhere in the repo.
-- `plugin-custom-termeshop` — legacy plugin referenced in older docs; not present in this repo.

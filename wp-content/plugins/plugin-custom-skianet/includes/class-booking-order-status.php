@@ -55,7 +55,7 @@ class Booking_Order_Status {
      * WooCommerce Google Analytics Pro lo manda su woocommerce_payment_complete solo se
      * is_paid(), ma a quel punto la catena processing → completed → booked/not-booked
      * (gli hook qui sopra, dentro il save di payment_complete()) ha gia' spostato
-     * l'ordine. E' lo stesso guasto che termeshop aveva con coupon-sent fino ad agosto 2026.
+     * l'ordine.
      *
      * Valutato a runtime: nessun effetto retroattivo, nessun evento per lo storico.
      *

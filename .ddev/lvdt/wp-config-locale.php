@@ -24,14 +24,11 @@ define( 'WP_HOME', $lvdt_url );
 define( 'WP_SITEURL', $lvdt_url );
 
 // 'local' e' cio' che spegne le scritture su TermeGest
-// (TermeGest_API::is_simulated()). Booking_Redirect usa la mappa di staging
-// solo con 'staging', quindi qui usa gli ID di produzione: quelli giusti per
-// un DB copiato dalla produzione.
+// (TermeGest_API::is_simulated()).
 define( 'WP_ENVIRONMENT_TYPE', 'local' );
 
 // Niente costanti MailUp (LAVIADELLETERME_MAILUP_*): la sincronizzazione resta
-// spenta. Niente SKIANET_TERMEGEST_SECURITY_KEY: in locale setVenduto e'
-// simulato comunque.
+// spenta.
 
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );

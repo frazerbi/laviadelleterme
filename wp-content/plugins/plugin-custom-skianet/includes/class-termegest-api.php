@@ -39,7 +39,7 @@ class TermeGest_API {
      */
     private const WSDL_GET_RESERV = 'https://www.termegest.it/getReserv.asmx?WSDL';
     private const WSDL_SET_INFO = 'https://www.termegest.it/setinfo.asmx?WSDL';
-    // La chiave di setVenduto dipende dal sito: skianet_site()['termegest_security_key'].
+    // La chiave di setVenduto sta in skianet_site()['termegest_security_key'].
 
     /**
      * Le due scritture, setVenduto e setPrenotazione, non partono: tornano un
@@ -52,9 +52,10 @@ class TermeGest_API {
      * fascia oraria. Le letture (getDisponibilita*) invece passano, cosi' il
      * calendario mostra la disponibilita' vera.
      *
-     * Non si guarda WP_ENVIRONMENT_TYPE = 'staging': e' anche il default che
-     * plugin-custom-skianet.php mette sui siti che non la dichiarano, e su un
-     * sito vero spegnerebbe le vendite su TermeGest senza un errore.
+     * Non basta WP_ENVIRONMENT_TYPE = 'staging': spegnere le vendite verso
+     * TermeGest dev'essere una scelta esplicita nel wp-config, non l'effetto di
+     * come un ambiente si dichiara (WordPress e altri plugin leggono quel valore
+     * per i loro motivi, e un wp-config copiato se lo porta dietro).
      */
     public static function is_simulated(): bool {
         if (\defined('WP_ENVIRONMENT_TYPE') && 'local' === WP_ENVIRONMENT_TYPE) {
@@ -314,12 +315,6 @@ class TermeGest_API {
         }
 
         $security = skianet_site()['termegest_security_key'];
-
-        // Su termeshop la chiave arriva solo dal wp-config: senza, meglio un errore
-        // che finisce nella nota dell'ordine che un setVenduto col canale sbagliato.
-        if ('' === $security) {
-            return ['status' => false, 'message' => 'Chiave TermeGest non configurata (SKIANET_TERMEGEST_SECURITY_KEY in wp-config.php).'];
-        }
 
         $parameters = [
             'codice' => $codice,
