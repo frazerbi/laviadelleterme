@@ -943,11 +943,14 @@ I componenti stanno nella sezione `Mobile` di `Componenti`:
 - Le icone Lucide `Icona/menu`, `chiudi`, `carrello`, `utente`, `chevron-giu`, `chevron-su`, `meno`, `piu`,
   `cestino` e `telefono`.
 
-La tipografia mobile è negli stili `Mobile/…`, documentati in `Fondamenta` → `Testi mobile`. Usa le famiglie del
-Figma, non Muli (vedi sotto). Il testo resta a 16px, il minimo per evitare lo zoom di iOS sui campi.
+La tipografia mobile è negli stili `Mobile/…`, documentati in `Fondamenta` → `Testi mobile`. Usa ancora le famiglie del
+Figma (Playfair Display e Open Sans), da riallineare ad Amiri e Muli (vedi sotto). Il testo resta a 16px, il minimo per evitare lo zoom di iOS sui campi.
 
-**Divergenza aperta: il font.** Gli stili di testo del Figma usano Open Sans e Playfair Display, mentre il sito usa
-Muli (`scss/_fonts.scss` e il kit Elementor). Finche' non si decide quale dei due vale, non allineare l'uno all'altro.
+**Il font: valgono Amiri + Muli (deciso il 2026-12-11).** Il sito usa due famiglie, entrambe dal kit Elementor:
+**Amiri** (serif) per H1–H4, il globale "Testo Grande" e i link d'invito, **Muli** per testo, pulsanti, menu e H5–H6
+(`scss/_fonts.scss` dichiara solo Muli perché il tema stampa solo testo e pulsanti). Il Figma usa Playfair Display e
+Open Sans, cioè la stessa struttura serif + sans con altre famiglie: è il Figma che va riallineato, non il sito.
+Fino a quella data qui c'era scritto che il sito usa "Muli" e basta. La tipografia completa è in `DESIGN.md`.
 
 ### Assets Pipeline (plugin-custom-skianet)
 

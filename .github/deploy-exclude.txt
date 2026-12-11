@@ -19,6 +19,12 @@ importa-disiscritti-mailup.php
 design/
 .DS_Store
 
+# Contesto di design per la skill Impeccable (PRODUCT.md, DESIGN.md, .impeccable/):
+# li scrive nella radice del repo, che sul server e' public_html.
+PRODUCT.md
+DESIGN.md
+.impeccable/
+
 # Sorgenti SCSS del tema: sul server va solo il CSS compilato.
 wp-content/themes/hello-theme-child-master/scss/
 

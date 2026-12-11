@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T17:01:24+00:00",
+  "title": "Design System: La Via delle Terme",
+  "extensions": {
+    "colorMeta": {
+      "blu-terme": {
+        "role": "primary",
+        "displayName": "Blu Terme",
+        "canonical": "oklch(52.7% 0.110 233.8)",
+        "tonalRamp": [
+          "#000d21",
+          "#002640",
+          "#004161",
+          "#005d84",
+          "#1a7ba6",
+          "#64a8cd",
+          "#a1d6f5",
+          "#caf6ff"
+        ]
+      },
+      "turchese-ligure": {
+        "role": "secondary",
+        "displayName": "Turchese Ligure",
+        "canonical": "oklch(68.9% 0.097 205.7)",
+        "tonalRamp": [
+          "#001015",
+          "#00292f",
+          "#00444c",
+          "#01616a",
+          "#20808a",
+          "#48afbb",
+          "#89dee8",
+          "#b2feff"
+        ]
+      },
+      "grigio-testo": {
+        "role": "neutral",
+        "displayName": "Grigio Testo",
+        "canonical": "oklch(37.9% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#717171",
+          "#9e9e9e",
+          "#cecece",
+          "#eeeeee"
+        ]
+      },
+      "grigio-tenue": {
+        "role": "neutral",
+        "displayName": "Grigio Tenue"
+      },
+      "fondo-grigio": {
+        "role": "neutral",
+        "displayName": "Fondo Grigio"
+      },
+      "bianco": {
+        "role": "neutral",
+        "displayName": "Bianco"
+      },
+      "rosso": {
+        "role": "status",
+        "displayName": "Rosso",
+        "canonical": "oklch(53.5% 0.203 27.6)",
+        "tonalRamp": [
+          "#2c0000",
+          "#510000",
+          "#790000",
+          "#a3010b",
+          "#cc2925",
+          "#f47063",
+          "#ffab9e",
+          "#ffd3c7"
+        ]
+      },
+      "rosso-testo": {
+        "role": "status",
+        "displayName": "Rosso Testo"
+      },
+      "ambra": {
+        "role": "status",
+        "displayName": "Ambra",
+        "canonical": "oklch(67.1% 0.160 58.3)",
+        "tonalRamp": [
+          "#220000",
+          "#420d00",
+          "#632500",
+          "#873e00",
+          "#ad5700",
+          "#e48222",
+          "#ffb770",
+          "#ffdb9c"
+        ]
+      },
+      "ambra-testo": {
+        "role": "status",
+        "displayName": "Ambra Testo"
+      },
+      "verde": {
+        "role": "status",
+        "displayName": "Verde",
+        "canonical": "oklch(62.5% 0.139 156.7)",
+        "tonalRamp": [
+          "#001300",
+          "#002d0e",
+          "#004923",
+          "#006739",
+          "#098751",
+          "#4db67d",
+          "#8fe4b1",
+          "#b9ffd5"
+        ]
+      },
+      "verde-testo": {
+        "role": "status",
+        "displayName": "Verde Testo"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1, di solito bianco sopra la foto di testata."
+      },
+      "lead": {
+        "displayName": "Testo Grande",
+        "purpose": "Paragrafo d'apertura centrato sotto la testata."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "H2, titoli di sezione."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3, titoli di card e di blocco."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "H4."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Testo corrente."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pulsanti, in maiuscolo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "alone-card",
+        "value": "0 0 10px rgba(0, 0, 0, 0.15)",
+        "purpose": "Card destinazione e prodotto di Elementor; da non estendere a componenti nuovi."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover-pulsante",
+        "value": "background-color e color invertiti al passaggio del mouse",
+        "purpose": "Pulsanti primari e PROMO."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "mobile-extra",
+        "value": "992px"
+      },
+      {
+        "name": "tablet",
+        "value": "1024px"
+      },
+      {
+        "name": "tablet-extra",
+        "value": "1200px"
+      },
+      {
+        "name": "laptop",
+        "value": "1366px"
+      },
+      {
+        "name": "widescreen",
+        "value": "1800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pulsante primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'unica azione principale di un blocco.",
+      "html": "<a class=\"ds-btn\" href=\"#\">SCOPRI</a>",
+      "css": ".ds-btn { display: inline-block; font-family: 'Muli', sans-serif; font-size: 1.3rem; line-height: 1.3rem; font-weight: 400; text-transform: uppercase; text-decoration: none; color: #fff; background: var(--lvdt-button-bg, #0074A0); border: 1px solid var(--lvdt-button-bg, #0074A0); border-radius: var(--lvdt-radius-sm, 3px); padding: 0.9rem 2rem 1.1rem; transition: background-color .2s, color .2s; } .ds-btn:hover { background: #fff; color: var(--lvdt-button-bg, #0074A0); } .ds-btn:focus-visible { outline: 2px solid #0074A0; outline-offset: 2px; } .ds-btn:active { background: #005d84; color: #fff; }"
+    },
+    {
+      "name": "Pulsante su fascia turchese",
+      "kind": "button",
+      "refersTo": "button-on-band",
+      "description": "Azione secondaria sulla fascia di chiusura.",
+      "html": "<div class=\"ds-band-teal\"><a class=\"ds-btn-band\" href=\"#\">SCOPRI LE DATE</a></div>",
+      "css": ".ds-band-teal { background: #42ACB8; padding: 32px; text-align: center; } .ds-btn-band { display: inline-block; font-family: 'Muli', sans-serif; font-size: 1rem; text-transform: uppercase; text-decoration: none; color: #42ACB8; background: #fff; border: 1px solid #fff; padding: 0.6rem 1.5rem; } .ds-btn-band:hover { background: transparent; color: #fff; } .ds-btn-band:focus-visible { outline: 2px solid #fff; outline-offset: 2px; } .ds-btn-band:active { opacity: .85; }"
+    },
+    {
+      "name": "Link d'invito",
+      "kind": "custom",
+      "description": "Il link \"> Prenota\" in Amiri che porta sempre al form di prenotazione.",
+      "html": "<a class=\"ds-invite\" href=\"#\">&gt; Prenota la tua giornata di benessere</a>",
+      "css": ".ds-invite { font-family: 'Amiri', Georgia, serif; font-size: 1.8rem; color: #0074A0; text-decoration: underline; text-underline-offset: 4px; } .ds-invite:hover { color: #005d84; } .ds-invite:focus-visible { outline: 2px solid #0074A0; outline-offset: 4px; } .ds-invite:active { color: #004161; }"
+    },
+    {
+      "name": "Card destinazione",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Foto in alto, titolo Amiri, testo breve e pulsante.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__img\"></div><h3 class=\"ds-card__title\">Terme di Genova</h3><p class=\"ds-card__text\">Terme storiche dell’800 all’interno del contesto di Genova Acquasanta.</p><a class=\"ds-card__btn\" href=\"#\">SCOPRI</a></article>",
+      "css": ".ds-card { width: 320px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.15); text-align: center; padding-bottom: 32px; font-family: 'Muli', sans-serif; color: #424242; } .ds-card__img { height: 200px; background: linear-gradient(#64a8cd, #1a7ba6); } .ds-card__title { font-family: 'Amiri', Georgia, serif; font-weight: 600; font-size: 2.2rem; margin: 24px 16px 12px; } .ds-card__text { font-size: 1rem; line-height: 1.3; margin: 0 24px 24px; } .ds-card__btn { display: inline-block; font-size: 1rem; text-transform: uppercase; text-decoration: none; color: #fff; background: #0074A0; border: 1px solid #0074A0; padding: .7rem 1.6rem .8rem; } .ds-card__btn:hover { background: #fff; color: #0074A0; } .ds-card__btn:focus-visible { outline: 2px solid #0074A0; outline-offset: 2px; } .ds-card__btn:active { background: #005d84; color: #fff; }"
+    },
+    {
+      "name": "Fascia dei punti di forza",
+      "kind": "custom",
+      "description": "Fascia blu a tre colonne divise da linee bianche.",
+      "html": "<section class=\"ds-strengths\"><div><h3>Un coupon, tante scelte</h3><p>Acquisti una volta e scegli la location che preferisci.</p></div><div><h3>Entra quando vuoi</h3><p>Siamo aperti tutti i giorni dell’anno.</p></div><div><h3>Tranquillità garantita</h3><p>Monitoriamo gli accessi giornalieri.</p></div></section>",
+      "css": ".ds-strengths { display: grid; grid-template-columns: repeat(3, 1fr); background: #0074A0; color: #fff; text-align: center; padding: 48px 16px; } .ds-strengths > div { padding: 0 24px; } .ds-strengths > div + div { border-left: 1px solid rgba(255,255,255,.7); } .ds-strengths h3 { font-family: 'Amiri', Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0 0 12px; } .ds-strengths p { font-family: 'Muli', sans-serif; font-size: .95rem; margin: 0; }"
+    },
+    {
+      "name": "Campo di testo",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Campo dei form di checkout: grigio, senza bordo, angoli vivi.",
+      "html": "<label class=\"ds-field\"><span>Nome</span><input type=\"text\" placeholder=\"Mario\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Muli', sans-serif; color: #424242; font-size: 1rem; } .ds-field input { font: inherit; font-size: 16px; color: #424242; background: #F1F1F1; border: 0; border-radius: 0; padding: 16px; } .ds-field input:hover { background: #eaeaea; } .ds-field input:focus-visible { outline: 2px solid #0074A0; outline-offset: 0; } .ds-field input:active { background: #e6e6e6; }"
+    },
+    {
+      "name": "Notice di errore",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Notice WooCommerce: tinta 0.18, bordo pieno, barra di 4px.",
+      "html": "<div class=\"ds-notice\" role=\"alert\">Il pagamento non è andato a buon fine. <a class=\"ds-notice__btn\" href=\"#\">RIPROVA</a></div>",
+      "css": ".ds-notice { font-family: 'Muli', sans-serif; font-size: .95rem; color: #A51616; background: rgba(200,30,30,.18); border: 1px solid #C81E1E; border-left-width: 4px; border-radius: var(--lvdt-radius-md, 10px); padding: 14px 18px; display: flex; gap: 16px; align-items: center; justify-content: space-between; } .ds-notice__btn { font-size: .9rem; text-transform: uppercase; text-decoration: none; color: #A51616; border: 1px solid #A51616; border-radius: var(--lvdt-radius-sm, 3px); padding: .55rem 1.25rem .65rem; } .ds-notice__btn:hover { background: #A51616; color: #fff; } .ds-notice__btn:focus-visible { outline: 2px solid #A51616; outline-offset: 2px; } .ds-notice__btn:active { background: #790000; color: #fff; }"
+    },
+    {
+      "name": "Badge di stato",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Pillola di stato della riga ordine.",
+      "html": "<span class=\"ds-badge\"><span class=\"ds-badge__dot\"></span>Prenotazione confermata</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'Muli', sans-serif; font-size: .85rem; color: #14663D; background: rgba(34,160,100,.1); border: 1px solid #22A064; border-radius: 20px; padding: 4px 12px; } .ds-badge__dot { width: 8px; height: 8px; border-radius: 50%; background: #22A064; } .ds-badge:hover { background: rgba(34,160,100,.14); } .ds-badge:focus-visible { outline: 2px solid #22A064; outline-offset: 2px; } .ds-badge:active { background: rgba(34,160,100,.18); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dal mare alla montagna",
+    "overview": "Il sito è un viaggio fra tre luoghi: le terme storiche di Genova Acquasanta, la SPA di Champoluc sotto il Monte Rosa,\nil centro termale di Saint-Vincent. La stella polare è la frase che apre la home: ogni pagina deve far sentire la\ndistanza fra mare e montagna e insieme il fatto che è **un solo marchio**, con un biglietto che vale in più posti. Il\npaesaggio fa il lavoro grosso: foto grandi, a tutta larghezza, con il titolo in serif bianco sopra.\n\nL'atmosfera è **luminosa e rassicurante**. Luminosa: molto bianco, molta aria fra i blocchi, il blu e il turchese\ndell'acqua come soli colori pieni. Rassicurante: si capisce sempre cosa si compra, dove vale e quanto costa, con un\nsolo pulsante d'azione per blocco, nello stesso blu ovunque. Il sito si rivolge a famiglie e coppie, non a un\npubblico di lusso: l'eleganza viene dal serif dei titoli, non da ornamenti.\n\nLa profondità va verso il **piatto** (deciso il 2026-12-11): le card di oggi hanno un alone d'ombra, il lavoro nuovo\nsepara i blocchi con il fondo grigio chiaro e le linee sottili, non con le ombre.",
+    "keyCharacteristics": [
+      "Titoli e paragrafi d'apertura in Amiri, un serif classico; tutto il resto in Muli.",
+      "Foto di paesaggio e di acqua a tutta larghezza, con il titolo sopra.",
+      "Fasce di colore a tutta larghezza: blu per i punti di forza, turchese per la chiusura prima del footer.",
+      "Un solo colore d'azione, il Blu Terme, su pulsanti pieni in maiuscolo.",
+      "Card con la foto in alto e il testo centrato."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Ogni azione principale è Blu Terme, e in un blocco ce n'è una sola. Il turchese non è mai un colore d'azione, e nessun altro colore pieno entra nei pulsanti.",
+        "section": "colors"
+      },
+      {
+        "name": "The Derived Tint Rule",
+        "body": "Le tinte di fondo degli stati si ricavano dal colore pieno con `tint()` di `scss/_colors.scss`, a tre intensità: 0.06 per i riquadri dentro la pagina, 0.10 per i badge, 0.18 per i notice. Mai una tripletta `rgba()` scritta a mano.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks Rule",
+        "body": "Amiri parla: titoli, aperture, inviti. Muli informa: testo, prezzi, pulsanti, menu, campi. Mai Amiri in un pulsante o in un form; mai Muli per H1–H4.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Forward Rule",
+        "body": "Un componente nuovo non ha ombra. Si separa dal fondo con il Fondo Grigio (#F1F1F1) o con le linee del tema (`$line-soft` 0.10, `$line` 0.12, `$line-strong` 0.15 di Grigio Testo). Non si aggiunge l'alone dove oggi non c'è.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Three Radii Rule",
+        "body": "Fuori da Elementor un angolo arrotondato è sempre una delle tre taglie del tema, scelta per ruolo. Un valore scritto a mano (5px, 8px, 14px) è un errore.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do usare Blu Terme (#0074A0) per ogni azione principale, una per blocco.",
+      "Do mettere i titoli in Amiri e tutto il resto in Muli, con i pesi e le taglie della gerarchia sopra.",
+      "Do aprire le pagine con una foto vera dei luoghi a tutta larghezza e il titolo bianco sopra.",
+      "Do separare i blocchi nuovi con il Fondo Grigio (#F1F1F1) o le linee 0.10/0.12/0.15 di Grigio Testo.",
+      "Do prendere i raggi dalla scala del tema (3, 10, 12px) e i colori di stato da `scss/_colors.scss`.",
+      "Do lasciare che gli stili impostati nell'editor Elementor vincano sul CSS del tema: specificità minima, niente `!important`.",
+      "Do tenere le informazioni pratiche piccole e discrete, sotto il prodotto."
+    ],
+    "donts": [
+      "Don't usare il turchese (#42ACB8) per pulsanti o link: è solo il fondo della fascia di chiusura.",
+      "Don't aggiungere ombre a componenti nuovi né estendere l'alone `0 0 10px rgba(0,0,0,0.15)` oltre le card che lo hanno già.",
+      "Don't usare Playfair Display o Open Sans sul sito: nel Figma sostituiscono Amiri e Muli, che sono i font veri.",
+      "Don't introdurre un secondo colore d'azione o gradienti: il gradiente animato PowerPack (#F6AD1F, #F7496A, #565AD8) nei dati Elementor è un valore predefinito, non un colore del sito.",
+      "Don't scrivere a mano raggi, `rgba()` o colori di stato in un modulo del tema.",
+      "Don't far puntare un \"Prenota\" o il link d'invito a un coupon."
+    ]
+  }
+}
