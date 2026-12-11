@@ -26,6 +26,11 @@ jobs:
     # trova piu' le classi che src/ usa, il deploy si ferma qui.
     - name: 📦 vendor/ del plugin
       working-directory: wp-content/plugins/plugin-custom-skianet
+      env:
+        # Senza, Composer prende la versione da git e scrive il numero del commit in
+        # vendor/composer/installed.php, che cambierebbe a ogni deploy. Questo e' il
+        # valore che usa quando non c'e' git: lo stesso del vendor/ caricato a mano.
+        COMPOSER_ROOT_VERSION: '1.0.0+no-version-set'
       run: |
         composer install --no-dev --optimize-autoloader --no-scripts --no-interaction --no-progress
         php ../../../.github/verifica-vendor.php
