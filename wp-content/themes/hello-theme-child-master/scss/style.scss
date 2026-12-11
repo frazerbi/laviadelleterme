@@ -4,7 +4,7 @@ Theme URI: https://laviadelleterme.it/
 Description: Tema figlio di Hello Elementor per La Via delle Terme: personalizzazioni WooCommerce (checkout, order-pay, thank-you, account) e integrazione con il sistema di prenotazione TermeGest.
 Author: Francesco Zerbinato
 Template: hello-elementor
-Version: 2.2.6
+Version: 2.2.7
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -19,6 +19,7 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 @use 'breakpoints' as bp;
 @use 'sass:meta';
 @use 'fonts' as f;
+@use 'colors' as c;
 
 /* ============================================================
    Foglio principale del tema: solo regole realmente globali.
@@ -144,6 +145,56 @@ button.woocommerce-Button:hover {
   color: var( --lvdt-button-bg ) !important;
   background-color: var( --lvdt-button-color ) !important;
   border-color: var( --lvdt-button-bg ) !important;
+}
+
+/* ============================================================
+   Focus da tastiera
+   ============================================================
+   Hello Elementor (reset.css) disegna già un anello attorno agli
+   elementi raggiunti con Tab: contorno nero di 2px staccato di 2px,
+   con un alone bianco di 4px sotto. Sul sito però arrivava male:
+
+   - .elementor a { box-shadow: none } di Elementor toglie l'alone,
+     quindi su un pulsante blu restava un nero quasi attaccato al
+     bordo;
+   - i pulsanti Elementor hanno transition: all .3s, e l'anello
+     "volava dentro" partendo dal contorno predefinito del browser
+     (3px nel colore del testo, cioè bianco sui pulsanti blu).
+
+   Qui si rifà lo stesso anello nel blu del marchio scurito
+   (c.$focus-ring, vedi _colors.scss per i contrasti) e si rimette
+   l'alone. Il selettore è quello di Hello con body davanti: (0,1,2)
+   batte i suoi (0,1,1) e .elementor a (0,1,1), restando sotto le
+   regole per elemento dell'editor Elementor.
+
+   Contro l'animazione: colore, spessore e distacco stanno già sullo
+   stato a riposo di link e pulsanti (con contorno "none" non
+   disegnano nulla), così al focus cambia solo outline-style, che non
+   si anima. Non sui campi input: il campo nascosto da cui Stripe
+   copia lo stile dei campi carta riporterebbe il contorno
+   nell'iframe. */
+
+:root,
+body {
+  --lvdt-focus-color: #{c.$focus-ring};
+}
+
+body a,
+body button {
+  outline-color: var( --lvdt-focus-color );
+  outline-width: 2px;
+  outline-offset: 2px;
+}
+
+body [tabindex]:not([tabindex="-1"]):focus-visible,
+body a:focus-visible,
+body button:focus-visible,
+body input:focus-visible,
+body select:focus-visible,
+body textarea:focus-visible {
+  outline: 2px solid var( --lvdt-focus-color );
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #fff;
 }
 
 /* Queste due regole valgono di fatto solo su "Aggiungi metodo di pagamento" nell'area

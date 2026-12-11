@@ -50,6 +50,16 @@ $amber-text: #7a4100;
 $green: #22a064;
 $green-text: #14663d;
 
+// ---- Focus da tastiera ----
+// Anello attorno a link, pulsanti e campi quando li si raggiunge con Tab (style.scss).
+// È il Blu Terme (#0074a0) scurito: il blu del marchio puro sparirebbe sulla fascia blu
+// (1:1) e quasi sul turchese (2:1). Con l'alone bianco di 4px che gli sta sotto, l'indicatore
+// supera il 3:1 WCAG su tutti e tre i fondi del sito:
+//   bianco      anello 10,9:1
+//   blu #0074a0 alone bianco 5,2:1
+//   turchese #42acb8  anello 4,1:1
+$focus-ring: #004161;
+
 // Opacità delle tinte, dalla più leggera alla più carica.
 $tint-box: 0.06;    // riquadri d'avviso dentro la pagina (CTA thank-you, termini non accettati)
 $tint-badge: 0.1;   // pillole di stato

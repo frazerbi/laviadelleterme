@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T17:01:24+00:00",
+  "generatedAt": "2026-12-11T17:14:44+00:00",
   "title": "Design System: La Via delle Terme",
   "extensions": {
     "colorMeta": {
@@ -18,6 +18,11 @@
           "#a1d6f5",
           "#caf6ff"
         ]
+      },
+      "blu-profondo": {
+        "role": "primary",
+        "displayName": "Blu Profondo",
+        "canonical": "#004161"
       },
       "turchese-ligure": {
         "role": "secondary",
@@ -197,7 +202,7 @@
       "refersTo": "button-primary",
       "description": "L'unica azione principale di un blocco.",
       "html": "<a class=\"ds-btn\" href=\"#\">SCOPRI</a>",
-      "css": ".ds-btn { display: inline-block; font-family: 'Muli', sans-serif; font-size: 1.3rem; line-height: 1.3rem; font-weight: 400; text-transform: uppercase; text-decoration: none; color: #fff; background: var(--lvdt-button-bg, #0074A0); border: 1px solid var(--lvdt-button-bg, #0074A0); border-radius: var(--lvdt-radius-sm, 3px); padding: 0.9rem 2rem 1.1rem; transition: background-color .2s, color .2s; } .ds-btn:hover { background: #fff; color: var(--lvdt-button-bg, #0074A0); } .ds-btn:focus-visible { outline: 2px solid #0074A0; outline-offset: 2px; } .ds-btn:active { background: #005d84; color: #fff; }"
+      "css": ".ds-btn { display: inline-block; font-family: 'Muli', sans-serif; font-size: 1.3rem; line-height: 1.3rem; font-weight: 400; text-transform: uppercase; text-decoration: none; color: #fff; background: var(--lvdt-button-bg, #0074A0); border: 1px solid var(--lvdt-button-bg, #0074A0); border-radius: var(--lvdt-radius-sm, 3px); padding: 0.9rem 2rem 1.1rem; transition: background-color .2s, color .2s; } .ds-btn:hover { background: #fff; color: var(--lvdt-button-bg, #0074A0); } .ds-btn:focus-visible { background: #fff; color: var(--lvdt-button-bg, #0074A0); outline: 2px solid var(--lvdt-focus-color, #004161); outline-offset: 2px; box-shadow: 0 0 0 4px #fff; } .ds-btn:active { background: #005d84; color: #fff; }"
     },
     {
       "name": "Pulsante su fascia turchese",
@@ -205,14 +210,14 @@
       "refersTo": "button-on-band",
       "description": "Azione secondaria sulla fascia di chiusura.",
       "html": "<div class=\"ds-band-teal\"><a class=\"ds-btn-band\" href=\"#\">SCOPRI LE DATE</a></div>",
-      "css": ".ds-band-teal { background: #42ACB8; padding: 32px; text-align: center; } .ds-btn-band { display: inline-block; font-family: 'Muli', sans-serif; font-size: 1rem; text-transform: uppercase; text-decoration: none; color: #42ACB8; background: #fff; border: 1px solid #fff; padding: 0.6rem 1.5rem; } .ds-btn-band:hover { background: transparent; color: #fff; } .ds-btn-band:focus-visible { outline: 2px solid #fff; outline-offset: 2px; } .ds-btn-band:active { opacity: .85; }"
+      "css": ".ds-band-teal { background: #42ACB8; padding: 32px; text-align: center; } .ds-btn-band { display: inline-block; font-family: 'Muli', sans-serif; font-size: 1rem; text-transform: uppercase; text-decoration: none; color: #42ACB8; background: #fff; border: 1px solid #fff; padding: 0.6rem 1.5rem; } .ds-btn-band:hover { background: transparent; color: #fff; } .ds-btn-band:focus-visible { background: transparent; color: #fff; outline: 2px solid var(--lvdt-focus-color, #004161); outline-offset: 2px; box-shadow: 0 0 0 4px #fff; } .ds-btn-band:active { opacity: .85; }"
     },
     {
       "name": "Link d'invito",
       "kind": "custom",
       "description": "Il link \"> Prenota\" in Amiri che porta sempre al form di prenotazione.",
       "html": "<a class=\"ds-invite\" href=\"#\">&gt; Prenota la tua giornata di benessere</a>",
-      "css": ".ds-invite { font-family: 'Amiri', Georgia, serif; font-size: 1.8rem; color: #0074A0; text-decoration: underline; text-underline-offset: 4px; } .ds-invite:hover { color: #005d84; } .ds-invite:focus-visible { outline: 2px solid #0074A0; outline-offset: 4px; } .ds-invite:active { color: #004161; }"
+      "css": ".ds-invite { font-family: 'Amiri', Georgia, serif; font-size: 1.8rem; color: #0074A0; text-decoration: underline; text-underline-offset: 4px; } .ds-invite:hover { color: #005d84; } .ds-invite:focus-visible { outline: 2px solid var(--lvdt-focus-color, #004161); outline-offset: 2px; box-shadow: 0 0 0 4px #fff; } .ds-invite:active { color: #004161; }"
     },
     {
       "name": "Card destinazione",
@@ -220,7 +225,7 @@
       "refersTo": "card",
       "description": "Foto in alto, titolo Amiri, testo breve e pulsante.",
       "html": "<article class=\"ds-card\"><div class=\"ds-card__img\"></div><h3 class=\"ds-card__title\">Terme di Genova</h3><p class=\"ds-card__text\">Terme storiche dell’800 all’interno del contesto di Genova Acquasanta.</p><a class=\"ds-card__btn\" href=\"#\">SCOPRI</a></article>",
-      "css": ".ds-card { width: 320px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.15); text-align: center; padding-bottom: 32px; font-family: 'Muli', sans-serif; color: #424242; } .ds-card__img { height: 200px; background: linear-gradient(#64a8cd, #1a7ba6); } .ds-card__title { font-family: 'Amiri', Georgia, serif; font-weight: 600; font-size: 2.2rem; margin: 24px 16px 12px; } .ds-card__text { font-size: 1rem; line-height: 1.3; margin: 0 24px 24px; } .ds-card__btn { display: inline-block; font-size: 1rem; text-transform: uppercase; text-decoration: none; color: #fff; background: #0074A0; border: 1px solid #0074A0; padding: .7rem 1.6rem .8rem; } .ds-card__btn:hover { background: #fff; color: #0074A0; } .ds-card__btn:focus-visible { outline: 2px solid #0074A0; outline-offset: 2px; } .ds-card__btn:active { background: #005d84; color: #fff; }"
+      "css": ".ds-card { width: 320px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.15); text-align: center; padding-bottom: 32px; font-family: 'Muli', sans-serif; color: #424242; } .ds-card__img { height: 200px; background: linear-gradient(#64a8cd, #1a7ba6); } .ds-card__title { font-family: 'Amiri', Georgia, serif; font-weight: 600; font-size: 2.2rem; margin: 24px 16px 12px; } .ds-card__text { font-size: 1rem; line-height: 1.3; margin: 0 24px 24px; } .ds-card__btn { display: inline-block; font-size: 1rem; text-transform: uppercase; text-decoration: none; color: #fff; background: #0074A0; border: 1px solid #0074A0; padding: .7rem 1.6rem .8rem; } .ds-card__btn:hover { background: #fff; color: #0074A0; } .ds-card__btn:focus-visible { background: #fff; color: #0074A0; outline: 2px solid var(--lvdt-focus-color, #004161); outline-offset: 2px; box-shadow: 0 0 0 4px #fff; } .ds-card__btn:active { background: #005d84; color: #fff; }"
     },
     {
       "name": "Fascia dei punti di forza",
@@ -235,7 +240,7 @@
       "refersTo": "input-field",
       "description": "Campo dei form di checkout: grigio, senza bordo, angoli vivi.",
       "html": "<label class=\"ds-field\"><span>Nome</span><input type=\"text\" placeholder=\"Mario\"></label>",
-      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Muli', sans-serif; color: #424242; font-size: 1rem; } .ds-field input { font: inherit; font-size: 16px; color: #424242; background: #F1F1F1; border: 0; border-radius: 0; padding: 16px; } .ds-field input:hover { background: #eaeaea; } .ds-field input:focus-visible { outline: 2px solid #0074A0; outline-offset: 0; } .ds-field input:active { background: #e6e6e6; }"
+      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Muli', sans-serif; color: #424242; font-size: 1rem; } .ds-field input { font: inherit; font-size: 16px; color: #424242; background: #F1F1F1; border: 0; border-radius: 0; padding: 16px; } .ds-field input:hover { background: #eaeaea; } .ds-field input:focus-visible { outline: 2px solid var(--lvdt-focus-color, #004161); outline-offset: 2px; box-shadow: 0 0 0 4px #fff; } .ds-field input:active { background: #e6e6e6; }"
     },
     {
       "name": "Notice di errore",
@@ -267,7 +272,7 @@
     "rules": [
       {
         "name": "The One Blue Rule",
-        "body": "Ogni azione principale è Blu Terme, e in un blocco ce n'è una sola. Il turchese non è mai un colore d'azione, e nessun altro colore pieno entra nei pulsanti.",
+        "body": "Ogni azione principale è Blu Terme, e in un blocco ce n'è una sola. Il turchese non è mai un colore d'azione, e nessun altro colore pieno entra nei pulsanti. Il Blu Profondo esiste solo come anello di focus.",
         "section": "colors"
       },
       {
@@ -298,7 +303,8 @@
       "Do separare i blocchi nuovi con il Fondo Grigio (#F1F1F1) o le linee 0.10/0.12/0.15 di Grigio Testo.",
       "Do prendere i raggi dalla scala del tema (3, 10, 12px) e i colori di stato da `scss/_colors.scss`.",
       "Do lasciare che gli stili impostati nell'editor Elementor vincano sul CSS del tema: specificità minima, niente `!important`.",
-      "Do tenere le informazioni pratiche piccole e discrete, sotto il prodotto."
+      "Do tenere le informazioni pratiche piccole e discrete, sotto il prodotto.",
+      "Do lasciare il colore del testo dei pulsanti Elementor al kit: un colore \"Normale\" impostato sul widget vince anche sul focus, e al focus il testo bianco finisce sul fondo bianco dell'hover."
     ],
     "donts": [
       "Don't usare il turchese (#42ACB8) per pulsanti o link: è solo il fondo della fascia di chiusura.",

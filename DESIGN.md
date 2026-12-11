@@ -3,6 +3,7 @@ name: La Via delle Terme
 description: Tre SPA, un marchio: dal mare della Liguria alle Alpi della Valle d'Aosta.
 colors:
   blu-terme: "#0074A0"
+  blu-profondo: "#004161"
   turchese-ligure: "#42ACB8"
   grigio-testo: "#424242"
   grigio-tenue: "#7A7A7A"
@@ -60,6 +61,9 @@ components:
   button-primary-hover:
     backgroundColor: "{colors.bianco}"
     textColor: "{colors.blu-terme}"
+  button-primary-focus:
+    backgroundColor: "{colors.bianco}"
+    textColor: "{colors.blu-terme}"
   button-on-band:
     backgroundColor: "{colors.bianco}"
     textColor: "{colors.turchese-ligure}"
@@ -112,6 +116,8 @@ Una palette d'acqua: un blu profondo per l'azione, un turchese per il mare, il r
 - **Blu Terme** (#0074A0): il colore del marchio e l'unico colore d'azione. Pulsanti pieni, link, voce di menu
   attiva, pulsante PROMO, fascia dei punti di forza. Nel kit Elementor è sia il globale "Principale" sia "Blu"
   (`--e-global-color-57f91e2`); nel tema arriva come `--lvdt-button-bg`.
+- **Blu Profondo** (#004161): il Blu Terme scurito, solo per l'anello del focus da tastiera
+  (`--lvdt-focus-color`, `c.$focus-ring`). Non è un colore d'azione né di testo.
 
 ### Secondary
 - **Turchese Ligure** (#42ACB8): il mare della Liguria accanto al blu della montagna. Solo come fondo della fascia di
@@ -130,7 +136,7 @@ Tre colori di stato, ciascuno in due versioni: piena per bordi, pallini e tinte;
 - **Verde** (#22A064) e **Verde Testo** (#14663D): conferma, prenotazione confermata.
 
 **The One Blue Rule.** Ogni azione principale è Blu Terme, e in un blocco ce n'è una sola. Il turchese non è mai un
-colore d'azione, e nessun altro colore pieno entra nei pulsanti.
+colore d'azione, e nessun altro colore pieno entra nei pulsanti. Il Blu Profondo esiste solo come anello di focus.
 
 **The Derived Tint Rule.** Le tinte di fondo degli stati si ricavano dal colore pieno con `tint()` di
 `scss/_colors.scss`, a tre intensità: 0.06 per i riquadri dentro la pagina, 0.10 per i badge, 0.18 per i notice. Mai
@@ -205,7 +211,10 @@ Pieni, in maiuscolo, sicuri: il pulsante è sempre la cosa più chiara del blocc
 - **Su fascia turchese**: fondo bianco, testo Turchese Ligure, più piccolo ("SCOPRI LE DATE").
 - **Dentro un notice**: contorno nel colore del notice, fondo trasparente; hover pieno nel colore con testo bianco.
 - **PROMO nel menu**: piccolo, pieno blu, raggio 3px, hover invertito.
-- Il focus da tastiera oggi non ha uno stile del tema: usa quello del browser.
+- **Focus da tastiera** (link, pulsanti e campi): anello Blu Profondo di 2px staccato di 2px, con un alone bianco
+  di 4px fra elemento e anello (`style.scss`, dal 2026-12-11). Si vede su tutti e tre i fondi: su bianco l'anello
+  ha 10,9:1, sulla fascia blu l'alone 5,2:1, sulla fascia turchese l'anello 4,1:1. Sui pulsanti Elementor il
+  focus prende anche i colori dell'hover, come vuole il kit.
 
 ### Link d'invito
 Il segno più riconoscibile del sito: "> Prenota la tua giornata di benessere", in Amiri, con il ">" davanti. In blu
@@ -249,6 +258,8 @@ hamburger a destra, menu a tutto schermo.
 - **Do** lasciare che gli stili impostati nell'editor Elementor vincano sul CSS del tema: specificità minima, niente
   `!important`.
 - **Do** tenere le informazioni pratiche piccole e discrete, sotto il prodotto.
+- **Do** lasciare il colore del testo dei pulsanti Elementor al kit: un colore "Normale" impostato sul widget vince
+  anche sul focus, e al focus il testo bianco finisce sul fondo bianco dell'hover.
 
 ### Don't:
 - **Don't** usare il turchese (#42ACB8) per pulsanti o link: è solo il fondo della fascia di chiusura.

@@ -716,6 +716,22 @@ simply the `sm` step. Deliberately **outside** the scale are shapes rather than 
 such: the `20px` pills (`.booking-status`, `.product-quantity`, `.wc-item-meta li`, `.codici-count`) and the `50%`
 circle of `.booking-status__dot`.
 
+**Keyboard focus ring (since 2026-12-11, `scss/style.scss`).** Hello Elementor's `reset.css` already draws a focus
+ring (2px black outline, 2px offset, 4px white `box-shadow` halo), but on this site it arrived broken: Elementor's
+`.elementor a { box-shadow: none }` strips the halo, and Elementor buttons' `transition: all .3s` made the ring
+animate in from the browser default (3px in the text colour — white on the blue buttons, so for 0.3s nothing was
+visible). The theme redraws the same ring in **`--lvdt-focus-color` (`c.$focus-ring`, `#004161`, a dark Blu Terme)**
+with the halo restored, on Hello's own selector list prefixed with `body` — (0,1,2), one step above Hello and
+`.elementor a`. Pure `#0074A0` would vanish on the blue band (1:1); the dark blue + white halo clears 3:1 on white,
+blue and turquoise (contrasts in `_colors.scss`). To stop the animation, colour, width and offset are also set on
+`a`/`button` **at rest** (with `outline-style: none` they draw nothing), so focus only flips the style, which doesn't
+interpolate. **Not on inputs at rest**: Stripe copies the hidden sampler input's `outline` into the card iframe.
+**Known, not fixed in CSS:** on Elementor form buttons whose widget sets an explicit "Normal" text colour (the
+registration forms: templates 93082, 67328, 66809, global widget 91270, Checkout 960; and the availability form
+92477), keyboard focus shows white text on white — the kit's `button:focus` colours (white bg, blue text) lose to the
+widget's per-element rest colour, and Elementor emits a per-element rule only for `:hover`. Mouse hover is fine. Fix
+in the editor by clearing that text colour so the kit governs; no generic CSS can know each form's hover colours.
+
 **The shared button rules are a default, not the last word — never `!important` them.** Everything the site's own
 Elementor widgets are styled with must be able to win, because the user styles the checkout button from the Elementor
 editor and that emits per-element rules like
@@ -943,14 +959,17 @@ I componenti stanno nella sezione `Mobile` di `Componenti`:
 - Le icone Lucide `Icona/menu`, `chiudi`, `carrello`, `utente`, `chevron-giu`, `chevron-su`, `meno`, `piu`,
   `cestino` e `telefono`.
 
-La tipografia mobile è negli stili `Mobile/…`, documentati in `Fondamenta` → `Testi mobile`. Usa ancora le famiglie del
-Figma (Playfair Display e Open Sans), da riallineare ad Amiri e Muli (vedi sotto). Il testo resta a 16px, il minimo per evitare lo zoom di iOS sui campi.
+La tipografia mobile è negli stili `Mobile/…`, documentati in `Fondamenta` → `Testi mobile`. Usa Amiri e
+Mulish come il desktop (vedi sotto). Il testo resta a 16px, il minimo per evitare lo zoom di iOS sui campi.
 
 **Il font: valgono Amiri + Muli (deciso il 2026-12-11).** Il sito usa due famiglie, entrambe dal kit Elementor:
 **Amiri** (serif) per H1–H4, il globale "Testo Grande" e i link d'invito, **Muli** per testo, pulsanti, menu e H5–H6
 (`scss/_fonts.scss` dichiara solo Muli perché il tema stampa solo testo e pulsanti). Il Figma usa Playfair Display e
-Open Sans, cioè la stessa struttura serif + sans con altre famiglie: è il Figma che va riallineato, non il sito.
-Fino a quella data qui c'era scritto che il sito usa "Muli" e basta. La tipografia completa è in `DESIGN.md`.
+Open Sans, cioè la stessa struttura serif + sans con altre famiglie. **Riallineato lo stesso giorno**: i 21 stili di
+testo, i testi con il font impostato a mano (anche negli override delle istanze) e i campioni di `Fondamenta` sono
+passati a Amiri e **Mulish**. Mulish è Muli rinominato da Google Fonts nel 2020: in Figma Muli non esiste. Pesi
+invariati; Amiri ha solo Regular e Bold, e Playfair era usato solo Regular. Fino a quella data qui c'era scritto
+che il sito usa "Muli" e basta. La tipografia completa è in `DESIGN.md`.
 
 ### Assets Pipeline (plugin-custom-skianet)
 
