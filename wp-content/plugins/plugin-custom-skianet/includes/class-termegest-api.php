@@ -81,7 +81,7 @@ class TermeGest_API {
             );
         }
 
-        return ['status' => true, 'message' => 'SIMULATO (ambiente locale): nessuna chiamata a TermeGest'];
+        return ['status' => true, 'message' => 'SIMULATO (ambiente di prova): nessuna chiamata a TermeGest'];
     }
 
     /**

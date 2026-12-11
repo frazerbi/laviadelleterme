@@ -73,7 +73,15 @@ echo "   DB: ~/$2/db-$ORA.sql.gz ($(du -h "$B/db-$ORA.sql.gz" | cut -f1))"
 ls -1t "$B"/db-*.sql.gz | tail -n +4 | xargs -r rm -f
 # Opzioni proprie di staging2, rimesse dopo l'import. Il file si aggiorna solo
 # se l'opzione c'e': dopo un riallineamento fallito a meta' resta l'ultima buona.
-for o in woocommerce_stripe_settings woocommerce_satispay_settings wp_mail_smtp; do
+# WP Mail SMTP: si salvano TUTTE le sue opzioni (il dump le toglie tutte).
+# wp_mail_smtp_mail_key e' la chiave con cui cifra la password dentro
+# wp_mail_smtp, e wp_mail_smtp_migration_version dice quali migrazioni ha gia'
+# fatto. Al primo riallineamento (2026-12-11) si rimetteva solo wp_mail_smtp:
+# il plugin ha creato una chiave nuova, ha rifatto le migrazioni e ha cifrato
+# di nuovo la password gia' cifrata. Ogni email falliva con "SMTP Error: Could
+# not authenticate".
+SMTP=$(wp --skip-plugins --skip-themes option list --search='wp_mail_smtp*' --field=option_name)
+for o in woocommerce_stripe_settings woocommerce_satispay_settings $SMTP; do
 	if V=$(wp --skip-plugins --skip-themes option get "$o" --format=json 2>/dev/null) && [ -n "$V" ]; then
 		printf '%s' "$V" > "$B/opzioni/$o.json"
 		echo "   opzione salvata: $o"
