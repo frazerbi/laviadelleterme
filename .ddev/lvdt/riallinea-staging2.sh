@@ -175,11 +175,11 @@ wp --skip-plugins --skip-themes eval '$s = get_option( "woocommerce_stripe_setti
 
 echo "   registro email completo"
 # WP Mail SMTP resta acceso e spedisce davvero (all'indirizzo di chi ordina). Il
-# registro salva anche testo e allegati: in admin (WP Mail SMTP -> Email Log) si
-# leggono le email come le riceve il cliente, PDF del coupon compreso. Solo qui:
-# su staging2 non ci sono clienti veri. Senza plugin caricati, cosi' nessun hook
-# di WP Mail SMTP tocca la password.
-wp --skip-plugins --skip-themes eval '$o = get_option( "wp_mail_smtp" ); if ( is_array( $o ) ) { $o["logs"]["enabled"] = true; $o["logs"]["log_email_content"] = true; $o["logs"]["save_attachments"] = true; update_option( "wp_mail_smtp", $o ); }'
+# registro salva anche il testo: in admin (WP Mail SMTP -> Email Log) si leggono
+# le email come le riceve il cliente. Gli allegati no (deciso il 2026-12-11).
+# Solo qui: su staging2 non ci sono clienti veri. Senza plugin caricati, cosi'
+# nessun hook di WP Mail SMTP tocca la password.
+wp --skip-plugins --skip-themes eval '$o = get_option( "wp_mail_smtp" ); if ( is_array( $o ) ) { $o["logs"]["enabled"] = true; $o["logs"]["log_email_content"] = true; $o["logs"]["save_attachments"] = false; update_option( "wp_mail_smtp", $o ); }'
 
 echo "   TermeGest simulato"
 wp config set SKIANET_TERMEGEST_SIMULATO true --raw --type=constant --quiet
@@ -214,14 +214,6 @@ wp rewrite flush --quiet
 wp elementor flush-css --quiet 2>/dev/null || true
 wp cache flush --quiet
 wp sg purge 2>/dev/null || true
-echo "   tabelle degli allegati di WP Mail SMTP"
-# Il registro salva gli allegati in due tabelle sue, che in produzione non
-# esistono (li' il salvataggio e' spento) e quindi non arrivano col dump. Le crea
-# la migrazione del plugin, che pero' guarda la versione registrata in
-# un'opzione: quella rimessa da staging2 dice gia' "fatto". Si cancella e si
-# rilancia, con i plugin caricati.
-wp --skip-plugins --skip-themes option delete wp_mail_smtp_logs_attachments_db_version --quiet 2>/dev/null || true
-wp eval '( new \WPMailSMTP\Pro\Emails\Logs\Attachments\Migration() )->init();' 2>/dev/null || echo "   migrazione allegati fallita: il registro non salvera' i PDF" >&2
 echo "   disponibilita' (letture vere da TermeGest)"
 wp cron event run termegest_check_availability --quiet || echo "   cron di disponibilita' fallito: il calendario restera' chiuso" >&2
 echo "   staff:"
