@@ -391,6 +391,20 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
 
 **Why this structure**: the theme has no single template-heavy surface to override, just a handful of independent WooCommerce page customizations — grouping each by feature (rather than by file type) makes it obvious what touches what, and mirrors `plugin-custom-skianet`'s one-class-per-responsibility pattern. Keeping the enqueue *inside* the module is the point: a feature whose CSS is loaded from somewhere else is only half a module. Cross-cutting things get a home of their own (`style.css` for the `--lvdt-*` variables, `features/global/`, `features/booking-status/` for the badge shared by two pages) rather than being forced into the "nearest" page.
 
+**ACF Local JSON (`acf-json/`, dal 2026-12-11).** I gruppi di campi ACF e i post type creati con ACF stanno come
+JSON in `wp-content/themes/hello-theme-child-master/acf-json/`. Non c'e' codice: ACF (Pro 6.8) usa da solo
+`get_stylesheet_directory() . '/acf-json'` come cartella di salvataggio e di caricamento, quindi la crea il tema
+figlio. Oggi i file sono tre: `group_612ca096863f4` "Fiere ed Eventi", `group_62aae5de33032` "Info Ingressi" (dove sta
+`condizioni_vendita_pdf`) e `post_type_67694fa130cf2` "Fiere ed Eventi". Li ha scritti in locale lo scrittore di ACF
+(`ACF_Local_JSON::update_field_group()` / `update_internal_post_type()`), con la stessa data di modifica che hanno nel
+DB di produzione, per questo ACF non propone nessuna sincronizzazione. **Quando il file c'e', ACF legge la
+definizione dal file e non dal DB.** La regola, decisa dall'utente il 2026-12-11: **i campi si creano e si modificano
+dall'admin in locale (DDEV), mai in produzione.** In locale il sito legge i file del repo, quindi salvare un gruppo
+scrive direttamente nel repo. Poi commit, push (staging2), bottone (produzione), e su staging2 e in produzione ACF →
+Gruppi di campi → "Sincronizzazione disponibile" → Sincronizza, che porta la modifica anche nel DB. Una modifica fatta
+in produzione resterebbe solo nel file del server: il deploy successivo (rsync `--checksum`) la sovrascrive con la
+versione del repo, e da li' ACF legge.
+
 **`woocommerce/` is reserved — do not add feature folders there.** WooCommerce resolves theme template overrides by exact path (e.g. `woocommerce/checkout/thankyou.php` is the real order-received template, `woocommerce/checkout/form-pay.php` the real order-pay template, `woocommerce/myaccount/*.php` the real My Account templates — note: no hyphen). This theme's own `checkout/`, `order-pay/`, `my-account/` modules live under `features/` specifically to avoid colliding with those reserved paths; a file placed at, say, `woocommerce/checkout/thankyou.php` would silently replace WooCommerce's real template with whatever this repo put there (these modules contain only hooked PHP, not full markup), breaking the page. Only actual template overrides belong under `woocommerce/`.
 
 **Global function naming**: loose (non-class) functions in the theme are prefixed `laviadelleterme_` to avoid collisions in the global namespace (WordPress/plugins share one global function table).

@@ -54,6 +54,12 @@ inc/ contiene il codice trasversale, che non appartiene a nessuna pagina:
                                     richiesta
 * inc/performance-optimization.php  disattiva Gutenberg, emoji, oEmbed, XML-RPC, commenti
 
+acf-json/ contiene i gruppi di campi ACF (e il post type "Fiere ed Eventi") come file
+JSON: ACF li scrive da solo quando si salva un gruppo dall'admin, e li legge da qui
+invece che dal database. I campi si creano e si modificano SOLO in locale (DDEV), poi
+commit e deploy: una modifica fatta in produzione resta solo nel file del server e il
+deploy successivo la annulla.
+
 Alla radice, oltre a functions.php:
 
 * style.css                  solo regole realmente globali (header, pulsanti
