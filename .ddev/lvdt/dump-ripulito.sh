@@ -84,7 +84,11 @@ POSTS_WHERE="post_type NOT IN ('shop_order','shop_order_refund','shop_order_plac
 POSTMETA_WHERE="post_id IN (SELECT ID FROM ${P}posts WHERE ${POSTS_WHERE}) AND meta_key NOT IN ('_elementor_element_cache')"
 
 # wp_options: via transient e cache (contengono dati di sessione e utenti), log
-# di sicurezza, e le chiavi dei servizi esterni. Le chiavi live di Stripe invece
+# di sicurezza, e le chiavi dei servizi esterni. Di WP Mail SMTP si tolgono solo
+# credenziali (wp_mail_smtp), chiave di cifratura e ultimi errori: le altre sue
+# opzioni registrano a che versione sono le sue tabelle, che arrivano col dump.
+# Toglierle tutte gli faceva rifare le migrazioni su tabelle gia' aggiornate
+# ("Duplicate key name 'message_id'" su staging2, 2026-12-11). Le chiavi live di Stripe invece
 # restano (servono le impostazioni, che contengono anche le chiavi test) e
 # vengono oscurate dal filtro perl in fondo.
 OPZIONI_ESCLUSE="'nextend_social_login','woocommerce_satispay_settings',
@@ -94,14 +98,15 @@ OPZIONI_ESCLUSE="'nextend_social_login','woocommerce_satispay_settings',
 	'elementor_pro_mailerlite_api_key','elementor_pro_recaptcha_v3_secret_key',
 	'elementor_one_client_secret','elementor_safe_mode_token',
 	'siteground_optimizer_file_cache_secret',
-	'sg_security_unsuccessful_login','um_cached_users_queue'"
+	'sg_security_unsuccessful_login','um_cached_users_queue',
+	'wp_mail_smtp','wp_mail_smtp_mail_key','wp_mail_smtp_debug'"
 OPZIONI_ESCLUSE_LIKE=(
 	'\_transient\_%' '\_site\_transient\_%'
 	'um\_cache\_userdata\_%'
 	'wc\_facebook\_%' 'facebook\_%'
 	'wc\_google\_analytics\_pro\_%'
 	'wcstripe\_cache\_live\_%' 'wc\_stripe\_transaction\_lock\_%'
-	'nsl\_%' 'wp\_mail\_smtp%'
+	'nsl\_%'
 	'acui\_%'
 )
 OPTIONS_WHERE="option_name NOT IN (${OPZIONI_ESCLUSE})"

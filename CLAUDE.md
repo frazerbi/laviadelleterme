@@ -1190,11 +1190,13 @@ Cosa fa:
 1. Si ferma se staging2 non ha ancora il plugin con `SKIANET_TERMEGEST_SIMULATO`: il codice arriva col push.
 2. Salva il DB di staging2 in `~/backup-staging2/db-<data>.sql.gz` sul server (se ne tengono tre). Salva anche, in
    `~/backup-staging2/opzioni/`, le opzioni proprie di staging2: `woocommerce_stripe_settings` (in modalita'
-   test), `woocommerce_satispay_settings` (staging2 ha un activation code suo) e **tutte le `wp_mail_smtp*`**. Il dump
-   le toglie tutte, e vanno rimesse insieme: `wp_mail_smtp_mail_key` e' la chiave che cifra la password dentro
-   `wp_mail_smtp`, e `wp_mail_smtp_migration_version` dice quali migrazioni sono gia' fatte. Al primo giro
-   (2026-12-11) si rimetteva solo `wp_mail_smtp`: il plugin ha creato una chiave nuova, ha rifatto le migrazioni e ha
-   cifrato di nuovo la password gia' cifrata, e ogni email falliva con "SMTP Error: Could not authenticate".
+   test), `woocommerce_satispay_settings` (staging2 ha un activation code suo), e di WP Mail SMTP **`wp_mail_smtp`
+   (credenziali) e `wp_mail_smtp_mail_key` (la chiave che cifra la password), sempre insieme**. Le altre opzioni
+   `wp_mail_smtp*` registrano a che versione sono le tabelle del plugin e arrivano dal dump insieme alle tabelle:
+   **non vanno ne' tolte ne' rimesse da staging2**. Al primo giro (2026-12-11) il dump le toglieva tutte e lo script
+   rimetteva solo `wp_mail_smtp`. Il plugin ha creato una chiave nuova, e le email fallivano con "SMTP Error: Could not
+   authenticate". Poi ha rifatto le migrazioni su tabelle gia' aggiornate, e si fermava alla 12 con "Duplicate key name
+   'message_id'" a ogni pagina dell'admin.
 3. Copia i file dalla produzione, sul server stesso. Copia core, plugin e temi cartella per cartella con `--delete`,
    tranne il nostro plugin e il tema figlio. Poi mu-plugin, traduzioni e `uploads`, con gli stessi filtri della copia
    locale. Infine cancella da `uploads` di staging2 i file personali rimasti dalla copia completa: avatar, log, form,
