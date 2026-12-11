@@ -173,6 +173,14 @@ done
 # Rete di sicurezza se la copia di Stripe mancasse: mai in modalita' live qui.
 wp --skip-plugins --skip-themes eval '$s = get_option( "woocommerce_stripe_settings" ); if ( is_array( $s ) && "yes" !== ( $s["testmode"] ?? "" ) ) { $s["testmode"] = "yes"; update_option( "woocommerce_stripe_settings", $s ); echo "     Stripe messo in modalita test\n"; }'
 
+echo "   registro email completo"
+# WP Mail SMTP resta acceso e spedisce davvero (all'indirizzo di chi ordina). Il
+# registro salva anche testo e allegati: in admin (WP Mail SMTP -> Email Log) si
+# leggono le email come le riceve il cliente, PDF del coupon compreso. Solo qui:
+# su staging2 non ci sono clienti veri. Senza plugin caricati, cosi' nessun hook
+# di WP Mail SMTP tocca la password.
+wp --skip-plugins --skip-themes eval '$o = get_option( "wp_mail_smtp" ); if ( is_array( $o ) ) { $o["logs"]["enabled"] = true; $o["logs"]["log_email_content"] = true; $o["logs"]["save_attachments"] = true; update_option( "wp_mail_smtp", $o ); }'
+
 echo "   TermeGest simulato"
 wp config set SKIANET_TERMEGEST_SIMULATO true --raw --type=constant --quiet
 
