@@ -53,9 +53,13 @@ durata, kit, piatto light, giorni, Splash & Spa Tamaro — sta solo nelle condiz
 
 ## Punti aperti
 
-- **Gold Ticket vs mezza giornata**: stesso prezzo (49/59), il Gold aggiunge Tamaro e ha solo un'esclusione
-  natalizia più lunga (21 dic–11 gen invece di 24 dic–6 gen). Così la mezza giornata semplice non ha quasi motivo
-  di esistere: va deciso se resta, sparisce o cambia prezzo.
+- ~~**Gold Ticket vs mezza giornata**~~ — deciso il 2026-12-11: **restano tutti e due, allo stesso prezzo**, e la
+  pagina spiega che la differenza sostanziale è la **destinazione in più** (Splash & Spa Tamaro, Svizzera). Il periodo
+  escluso più lungo del Gold resta scritto nella nota piccola in fondo alla card, ma non è l'argomento. In Figma:
+  sottotitolo della mezza giornata "Nelle nostre 3 SPA in Italia", del Gold "Mezza giornata, anche in Svizzera" con
+  nota prezzo "come la mezza giornata"; nella proposta di pagina prodotto, sotto "cosa include", il link piccolo
+  `Link Gold` (`4077:1263`) "Allo stesso prezzo c'è anche il Gold Ticket, valido pure a Splash & Spa Tamaro, in
+  Svizzera ›".
 - Descrizioni brevi mancanti per Massaggio, Private SPA, Private SPA con massaggio di coppia, Hotel + ingresso
   (nel mockup sono segnaposto `[…]`).
 - **Implementazione**: l'interruttore dei giorni non si fa con il widget prodotti di Elementor. Ipotesi: shortcode in
@@ -142,3 +146,136 @@ per nascondere i blocchi vuoti. Il codice resta solo dove Elementor non arriva:
 - il selettore dei giorni nello shop (tre stati, prezzi presi da WooCommerce).
 Da fare alla ripresa: elenco dei campi da creare (nomi, tipi, dove), da concordare con l'utente; verificare i nomi
 dei campi già letti dall'accordion ("Come prenotarsi", "Condizioni di vendita").
+
+## Verifica sul DB locale (2026-12-11)
+
+Letto con DDEV da una copia della produzione:
+- **Campi ACF che esistono già**: gruppo "Info Ingressi" (`acf-json/group_62aae5de33032.json`, su tutti i prodotti),
+  tre aree di testo: `condizione_di_vendita`, `come_prenotarsi`, `condizioni_vendita_pdf`. Le prime due sono le
+  schede dell'accordion del template 175; la terza va solo nel PDF del coupon. Tutte compilate, tranne il 1604.
+- **Template prodotto 175**: titolo, prezzo, aggiungi al carrello, un widget **`dce-rawphp`** (Dynamic Content for
+  Elementor) che stampa la descrizione breve solo sui prodotti semplici, e l'accordion. DCE ha anche le condizioni
+  di visibilità sui campi, utili per nascondere i blocchi vuoti.
+- **Attributi delle variazioni**: `pa_tipologia-ingressi` (14, 228, 1615, 1629), `pa_ingresso-alle-terme` (1608,
+  1906), `pa_tipo-di-private` (391, 1638), `pa_tipo-di-biglietto` (1242). ACF non mette campi sulle variazioni, ma
+  sui termini degli attributi sì.
+- **La mezza giornata non può uscire dal catalogo**: 225 e 229 sono le variazioni che il form di prenotazione vende
+  (categorie `p1` e `p2` in `Booking_Redirect`). Può uscire solo dall'offerta regalo.
+- Gold: oltre al Tamaro cambia anche il periodo escluso, 21 dic–11 gen contro 24 dic–6 gen della mezza giornata.
+
+## Decisioni sulla pagina prodotto coupon e sui campi (2026-12-11)
+
+Prese con l'utente, una alla volta:
+1. La proposta di pagina prodotto in Figma (`4054:558`) è la base del nuovo template 175.
+2. Si tengono tutti i blocchi: varianti come card (l'unico che richiede codice), cosa include + Quando vale, Come
+   funziona il regalo, condizioni in righe + "Non è un regalo?". I prodotti correlati sono quelli di WooCommerce.
+3. I campi nuovi vanno nel gruppo esistente **"Info Ingressi"**.
+4. I dati che cambiano con la variante stanno **solo sul prodotto**, non sui termini degli attributi.
+5. Il Tamaro ha un campo suo, `destinazione_extra`.
+6. `come_prenotarsi` resta finché il template nuovo non è online, poi si toglie.
+
+**Elenco dei campi — superato, vedi "Modello finale" in fondo** (gruppo "Info Ingressi", posizione Prodotto; li crea l'utente dall'admin in locale). Nessuno
+di questi nomi è già usato come meta dei prodotti (controllato sul DB locale).
+
+| Campo | Tipo | Note |
+|---|---|---|
+| `persone` | Numero, predefinito 1, minimo 1 | Etichetta "1 ingresso a persona" / "valido per 2 persone" |
+| `giorni` | Testo | "Dal lunedì al venerdì, esclusi prefestivi e festivi" |
+| `periodo_escluso` | Testo | Vuoto = riga nascosta |
+| `alternativa_feste` | Link alla pagina, solo Prodotti, può essere vuoto | Link "Per le feste c'è…" (27370) |
+| `strutture` | Testo | "Genova, Saint-Vincent e Champoluc" |
+| `destinazione_extra` | Testo | Solo sui due Gold: "Splash & Spa Tamaro, in Svizzera". Pieno → ✓ sul Gold e ✗ sulle altre card della fila, riga in evidenza nella pagina |
+| `prenotazione` | Selezione, predefinito `online` | `online` Online su TermeGest · `centralino` Telefono, centralino · `struttura` Telefono, struttura di Saint-Vincent · `email` Email alle strutture ricettive · `ritiro` Ritiro alla SPA. Cambia il passo 2 di "Come funziona"; "Non è un regalo?" solo con `online` |
+| `annullamento` | Testo | Vuoto = riga nascosta. 48 ore per gli ingressi, 72 per gli hotel |
+| `voci_extra` | Area di testo, una voce per riga | ✓ aggiuntivi minori (tisane, pernottamento…) |
+| `durata` | Testo | Prodotto semplice, oppure variante mezza giornata dei variabili |
+| `kit` | Selezione `incluso` / `escluso`, può essere vuoto | Vuoto = riga non mostrata (es. Private SPA) |
+| `piatto` | Come `kit` | |
+| `durata_giornata_intera` | Testo | Solo variabili, variante giornaliera |
+| `kit_giornata_intera` | Come `kit` | Solo variabili |
+| `piatto_giornata_intera` | Come `kit` | Solo variabili |
+
+Le tre "giornata intera" stanno nello stesso gruppo, dopo un campo **Scheda** (Tab) "Giornata intera (solo prodotti
+variabili)". Il codice delle card le usa quando lo slug della variante contiene `giornaliero`: vale per
+`pa_tipologia-ingressi` e per `pa_ingresso-alle-terme` (`mezza-giornata-4h` / `giornaliero`). Sulla Private SPA le
+varianti cambiano solo per la vasca, detta già dal nome: bastano i campi base. I campi si compilano prodotto per
+prodotto, promo compresi (1615, 1629, 1906, 1638…).
+
+Restano esistenti: `condizione_di_vendita` (testo dietro "Leggi le condizioni complete"), `condizioni_vendita_pdf`
+(PDF del coupon), `come_prenotarsi` (fino al go-live).
+
+Lavoro di contenuto collegato: la descrizione breve dei prodotti semplici, che oggi contiene tutto e viene stampata
+dal widget `dce-rawphp`, va accorciata a una o due righe; quella dei variabili, vuota, va scritta.
+
+## Semplificazione dei campi (2026-12-11, sostituisce l'elenco sopra; a sua volta superata dal "Modello finale")
+
+Su richiesta dell'utente, per avere meno campi da gestire:
+- **`durata`/`kit`/`piatto` e le copie `_giornata_intera` → nessun campo.** La formula si ricava dall'attributo
+  **`pa_tipologia-ingressi`** ("Tipo di Ingresso"): sui variabili dalla variante scelta, sui semplici da un
+  attributo normale (non per variazioni) da aggiungere: Gold 120150/120140 solo "Mezza Giornata" (oggi hanno entrambi
+  i termini), natalizi 27370/27378 "Mezza Giornata", serali 109134/109182/124174 un termine nuovo **"Serale"**. Il
+  codice riconosce gli slug `mezza-giornata`, `giornaliero`, `serale`; i testi delle tre formule ("4 ore", kit,
+  piatto light) stanno una volta sola nel codice. Gli hotel usano `pa_ingresso-alle-terme`: niente elenco ✓/✗.
+  Nessun codice del plugin o del tema usa oggi l'attributo (controllato).
+- `giorni` + `periodo_escluso` → **`quando_vale`**.
+- Tolti `persone`, `alternativa_feste` (link fisso nel template, nascosto con DCE sui due natalizi), `annullamento`
+  (si ricava da `prenotazione`), `voci_extra` (le dice la descrizione breve).
+- **`condizione_di_vendita` + `condizioni_vendita_pdf` → un campo nuovo `condizioni_vendita`**, usato dal PDF e
+  mostrato **per intero** nella pagina prodotto (deciso dall'utente). In Figma il blocco "Condizioni in breve" con le
+  righe è diventato "Condizioni di vendita" con il testo completo (`4084:1261`, esempio sul 14). Le due versioni di
+  oggi si somigliano dal 60 al 100%; la base è quella del PDF, più completa, integrata con quello che c'è solo in
+  quella del sito (da guardare soprattutto su massaggi, Private SPA, Proroghe, Pura Acqua).
+- `come_prenotarsi` → si ricava da `prenotazione` (i suoi 9 testi corrispondono uno a uno ai canali); si toglie al
+  go-live. A `prenotazione` si aggiunge `nessuna` (Proroghe: nasconde "Come funziona").
+
+**Campi finali del gruppo "Info Ingressi"** (5):
+
+| Campo | Tipo | Note |
+|---|---|---|
+| `condizioni_vendita` | Area di testo, nuove righe: nessuna formattazione (come i campi attuali, che contengono HTML) | Testo completo: pagina prodotto e PDF |
+| `quando_vale` | Area di testo | Box "Quando vale", card dello shop |
+| `strutture` | Testo, predefinito "Genova, Saint-Vincent e Champoluc" | Da compilare solo dove è diverso |
+| `destinazione_extra` | Testo | Solo i due Gold |
+| `prenotazione` | Selezione, predefinito `online` | `online` · `centralino` · `struttura` · `email` · `ritiro` · `nessuna` |
+
+**Passaggio da `condizioni_vendita_pdf` a `condizioni_vendita`** (il PDF non deve mai restare senza testo):
+1. L'utente crea `condizioni_vendita` in locale; commit del JSON.
+2. Codice: `Booking_Nonbooking_Email::create_pdf()` legge `condizioni_vendita` e, se vuoto, ancora
+   `condizioni_vendita_pdf`. Deploy.
+3. Produzione: si copia il testo del PDF nel campo nuovo (`wp eval`, solo dove il nuovo è vuoto) e poi lo si
+   rivede prodotto per prodotto. L'accordion del template 175 passa a leggere il campo nuovo.
+4. Quando tutti i prodotti hanno il campo nuovo: via il ripiego dal codice, via i due campi vecchi dal gruppo.
+
+## Modello finale dei dati (2026-12-11)
+
+Ultima riduzione, decisa con l'utente: tolti anche `quando_vale`, `strutture` e `destinazione_extra`.
+
+**Campi ACF nel gruppo "Info Ingressi": 2.**
+
+| Campo | Tipo | Uso |
+|---|---|---|
+| `condizioni_vendita` | Area di testo, nuove righe: nessuna formattazione | Testo completo, mostrato per intero nella pagina prodotto e nel PDF del coupon |
+| `prenotazione` | Selezione, predefinito `online`: `online` · `centralino` · `struttura` · `email` · `ritiro` · `nessuna` | Passo 2 di "Come funziona"; "Non è un regalo?" solo con `online`; `nessuna` (Proroghe) nasconde "Come funziona" |
+
+`come_prenotarsi` resta finché il template nuovo non è online; `condizione_di_vendita` e `condizioni_vendita_pdf`
+spariscono dopo il passaggio descritto sopra.
+
+**Dati presi da WooCommerce, senza campi:**
+- **Attributo "Tipo di Ingresso" (`pa_tipologia-ingressi`)**, quattro valori: `mezza-giornata`, `giornaliero`,
+  `serale` (nuovo), `gold` (nuovo). Sui variabili 14, 228, 1615, 1629 viene dalla variante scelta; sui semplici si
+  aggiunge come attributo normale (non per variazioni): Gold 120150/120140 → Gold (oggi hanno mezza giornata e
+  giornaliero insieme), natalizi 27370/27378 → Mezza Giornata, serali 109134/109182/124174 → Serale.
+  Il codice ha le quattro formule, scritte una volta sola: mezza giornata (4 ore, senza kit né piatto), serale (ultime
+  3 ore, senza kit né piatto), giornata intera (tutto il giorno, kit e piatto light), Gold (come la mezza giornata, più
+  Splash & Spa Tamaro in Svizzera). Da lì: card delle varianti, elenco ✓/✗, riga "Valido a Genova, Saint-Vincent e
+  Champoluc", ✓/✗ del Tamaro nello shop. Senza l'attributo (Private SPA, hotel, massaggio, Mega Bonus) l'elenco
+  non compare. Gli slug sono la chiave: rinominarne uno fa sparire l'elenco senza errori.
+- **Descrizione breve = quando vale**, una o due righe ("Dal lunedì al venerdì, esclusi prefestivi e festivi. Non
+  vale dal 24 dicembre al 6 gennaio."). Nella pagina prodotto sta sotto il titolo, nello shop fa da nota della card.
+  Va riscritta su tutti i prodotti dello shop (oggi sui semplici contiene tutto, sui variabili è vuota).
+- **Fissi nel template**: il link "Per le feste c'è l'ingresso Festività natalizie ›" (nascosto con DCE su 27370 e
+  124174), l'etichetta "1 ingresso a persona" (solo con l'attributo), il link al Gold sotto l'elenco (solo sulla mezza
+  giornata).
+
+In Figma (`4054:558`): il box "Quando vale" è stato tolto; sotto il titolo c'è la descrizione breve con la frase sui
+giorni, e subito sotto il link alle festività natalizie.
