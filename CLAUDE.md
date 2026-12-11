@@ -181,7 +181,7 @@ per …" is success, "ATTENZIONE: n/n codici NON sincronizzati" carries TermeGes
 unrecognised code block), and "ERRORE: Nessun codice per … - setVenduto non inviato" means WC License Delivery gave the
 item nothing.
 
-**"Sincronizzati" means only that no SOAP fault came back — open bug, being diagnosed.** `TermeGest_API::set_venduto()`
+**"Sincronizzati" means only that no SOAP fault came back — open bug, waiting for TermeGest's answer.** `TermeGest_API::set_venduto()`
 returns `status => true` for any answer without an exception. `SetVendutoResult` is a free string, though, and neither
 the service pages (`setinfo.asmx`) nor the WSDL say which value means "sold": the WSDL has no `documentation` at all,
 checked 2026-12-10. If TermeGest refused a code with a text answer instead of a fault, it would be counted as sold, and
@@ -189,8 +189,15 @@ on a booking line `setPrenotazione` would go out anyway. **Guessing the success 
 guess would turn every real sale into an error and stop all bookings in production.
 
 Since 2026-12-10 the success notes end with " - risposta TermeGest: "…" ×n", and the same line goes to the WooCommerce
-log `termegest-setvenduto`. Behaviour is unchanged. Once a few real orders show the success value, the check belongs in
-`set_venduto()` (status = the answer is that value) and the diagnostic can go.
+log `termegest-setvenduto`. Behaviour is unchanged.
+
+**What the real orders show (2026-12-11):** 57 production notes since 2026-12-10, every one of them in the form
+`codice: … - prezzo: … - nome: … (email) - AGGIORNATI: 1`, and no "NON sincronizzati". So "AGGIORNATI: 1" is
+the success value, but **no refusal has ever been seen**, so nobody knows what one looks like (a fault? "AGGIORNATI: 0"?
+another text?). **The user asked TermeGest's developers directly** on 2026-12-11, about the success and failure answers,
+a code sent twice, and how stable the format is. **Don't add the check to `set_venduto()` until they answer.** Then
+status becomes "the answer matches the success value", and the diagnostic can go. The notes hold the customer's name
+and email: when querying them, print only the tail of the answer, never whole rows.
 
 ### Out-of-stock codes must not crash the checkout
 
@@ -262,6 +269,11 @@ $next_date    = new DateTime('first day of next month', $wp_timezone);
 counts each response only on its own days — and only on days inside the calendar (a January queried whole in November
 lands in the JSON only up to the 6th). Until 2026-11-12 the whole of December and January was checked with `pm`
 alone, so 1–23 December and 7–31 January were opened or closed by a category the form rejects on those days.
+
+**The scheduler runs in production** (checked 2026-12-11: next run in the future, `DISABLE_WP_CRON` not defined). In
+August 2026 the event was found stuck on a date eight months back, so WP-Cron never reached it. If availability
+stops updating, `wp cron event list` is the first check. On staging2 the availability check is launched by
+`riallinea-staging2.sh`.
 
 **Triggering manually** (for debug/test):
 ```bash
@@ -983,6 +995,15 @@ break): it fails. The `vendor/` that rsync then uploads is the workspace one, so
 of the switch a fresh build was byte-identical to the one on both servers (3,313 files), so the first deploy changed
 nothing in it. **Don't upload `vendor/` by hand any more**: the next deploy would overwrite it anyway. Without
 `--delete`, files of a package dropped from the lock stay on the server: remove them by hand.
+**`COMPOSER_ROOT_VERSION: '1.0.0+no-version-set'`** is set on the build step on purpose. Inside a git checkout Composer
+takes the root package's version from git and writes the commit hash into `vendor/composer/installed.php`. That file
+would then differ on every commit, and production's dry run would list it every time. The value is the one Composer uses
+when there is no git, i.e. the one the hand-built `vendor/` had: with it the CI build is byte-identical to the
+servers'. Checked on 2026-12-11:
+- staging2 got the CI-built `vendor/` (commits 126e7e9 + 5240925), with only Composer's 13 generated files actually
+  rewritten;
+- production's dry run on 5240925 found **nothing to upload**: plugin, theme and `vendor/` were already identical to
+  `main`, so no real upload was needed.
 
 Dev-only packages (must NOT be deployed): `rector/`, `driftingly/`, `laravel/` (pint), `phpstan/`, `roave/`.
 (`veewee/` is **not** one of them: it is a runtime dependency of `php-soap/*`.)
