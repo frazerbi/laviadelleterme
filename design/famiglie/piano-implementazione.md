@@ -208,6 +208,16 @@ In Elementor, più `scss/`, a mano sul sito.
 - [ ] Due righe della stessa prenotazione nel carrello: ognuna tiene i suoi bambini (le meta sono per riga).
 - [ ] Bambini a 0 dopo averne messi 2: nessuna meta e nessuna nota.
 
+## Dubbi aperti (al 2026-12-14)
+
+- **Il pulsante "PRENOTA UN MERCOLEDÌ" del banner.** Dovrebbe aprire il form con la struttura già scelta e solo i
+  mercoledì abilitati (`?struttura=…&promo=famiglia`). Il form però non accetta ancora `?struttura=`: serve il
+  lavoro sulla pagina Prenota, che non è fatto. Da decidere:
+  - **(a)** si fa prima, o insieme, il pezzo del form che legge `?struttura=` e `promo=famiglia`, così il banner
+    funziona del tutto dal primo giorno;
+  - **(b)** il banner esce subito e porta al form normale, con il testo che invita a scegliere un mercoledì dalle
+    15:00. Il link si aggiorna quando arriva il lavoro sulla pagina Prenota.
+
 ## Fuori da questo lavoro
 
 - Il form che accetta `?struttura=` e la pagina `/prenota/` nuova: progetto Prenota, in CLAUDE.md.
