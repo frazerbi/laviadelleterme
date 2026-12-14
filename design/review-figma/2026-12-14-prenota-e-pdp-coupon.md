@@ -85,4 +85,4 @@ regalo · 1 ingresso a persona", il link "‹ Tutti i coupon regalo" e "Potrebbe
 
 ## Prossimo passo
 
-Review dello shop ("Regala – proposta" `4058:735` e "altre scelte di giorni" `4058:1145`), in una chat nuova.
+Review dello shop: fatta, in `2026-12-14-shop-regala.md`.
