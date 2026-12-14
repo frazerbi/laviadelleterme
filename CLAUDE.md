@@ -854,9 +854,14 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
 **I componenti seguono le parti del sito:**
 - Pulsanti: `Button` e `Button_Dark`, con l'etichetta nella proprieta' `Text`. `Button` ha anche lo stato
   `Disabled`.
-- Form: `Campo di testo` e `Checkbox` (casella da 20px). `Campo di testo` ha la proprietà `Stile`: `Bordato`,
-  `Checkout` (grigio pieno senza bordo, alto 56, testo a 16px, come il widget Checkout di Elementor) e `Su grigio`
-  (bianco, per i campi carta nel riquadro grigio, come `#wc-stripe-hidden-style-input`).
+- Form: `Campo di testo` e `Checkbox` (casella da 20px). `Campo di testo` ha **uno stile solo** dal 2026-12-14:
+  fondo bianco (`sfondo/pagina`), bordo 1px `bordo/tenue` (#8C8C8C, 3,4:1 sul bianco, sopra la soglia WCAG 3:1 dei
+  controlli), raggio `raggio/sm`, alto 56, testo a 16px. La proprietà `Stato` ha i valori Default, Compilato, Focus
+  (bordo 2px `bordo/brand`) ed Errore (bordo 2px `stato/errore`). Prima c'era la proprietà `Stile`, con tre valori:
+  `Bordato` (bordo `#424242`, alto 46), `Checkout` (grigio pieno `#F1F1F1` senza bordo, come il widget Checkout di
+  Elementor) e `Su grigio` (per i campi carta). L'utente ha scelto il bordo sottile fra quattro proposte (frame
+  "Proposta input – confronto" sotto la fila della pagina `Carrello, checkout e account`). Il bordo **non** usa
+  `bordo/campo` (#424242), che resta su checkbox, voci di menu, pulsanti social e stepper.
 - Card: `Card prodotto` (Regala, Promozioni, "Completa la tua esperienza") e `Card destinazione` (blocco Destinazioni).
 - `Hero di pagina`: la testata delle pagine interne.
 - `Notice` (Successo, Errore, Info), disegnato come `wc-notices.css` dal 2026-12-14: tinta 0,18, bordo pieno con la
@@ -886,6 +891,11 @@ istanze di questi componenti.
   `Mobile` ci sono Checkout, Login e registrazione, Il mio account e Mini carrello vuoto.
 - Le modifiche al codice che servono sono elencate in fondo alla review: orario nel carrello, "Fascia ID" nascosto,
   messaggio visibile per i wallet bloccati, ecc.
+- I campi sono bianchi con il bordo sottile (vedi `Campo di testo` sopra). Il sito è ancora grigio. Per portarlo
+  sul sito vanno cambiati:
+  - lo stile dei campi nel widget Checkout di Elementor (pagina 960) e nei form di login e account;
+  - l'input campione di Stripe in `scss/features/checkout/stripe-upe-appearance.scss`, aggiungendo il bordo;
+  - il bordo `#ddd` di `booking-form.css` nel plugin.
 
 **Prenotazione** (rifatta il 2026-12-09 sul sito vero, poi ridisegnata lo stesso giorno: **il Figma qui e' avanti
 rispetto al sito**). La pagina `Prenota` ha quattro schermate in fila:
@@ -941,7 +951,7 @@ la stessa sequenza:
      Sotto "Extra e noleggi" in due colonne di `Riga tabella` e, a Genova e Monterosa, la striscia grigia "Promo
      famiglia" con il link "Prenota un mercoledì ›". La versione mobile di Genova ha ancora le vecchie tabelle
 6. barra `Prenota`: pulsante "PRENOTA A …" e una riga con chiusure ed età minima
-7. "Come raggiungerci", con indirizzo, form di contatto (etichette visibili, campi grigi) e mappa (un segnaposto)
+7. "Come raggiungerci", con indirizzo, form di contatto (etichette visibili, campi bianchi con bordo) e mappa (un segnaposto)
 
 Saint-Vincent ha in più "Le nostre SPA private", dopo la fascia blu, con due `Card esperienza` come nello shop. Il
 blocco foto e testo "SPA Private", che ripeteva la sezione, è stato tolto. Come nelle altre pagine, il contenuto sta
