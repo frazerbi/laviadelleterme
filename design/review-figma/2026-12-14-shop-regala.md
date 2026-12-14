@@ -34,9 +34,9 @@ già un coupon?" è discreto come chiede il principio 5. Nessuna ombra sulle car
    - la nota da 13px a 14px, come proposto per lo stile `Nota` su Prenota.
 
 3. **Mezza giornata e Gold stanno ai due capi della fila.** Sono i due biglietti da confrontare (stesso prezzo, una
-   destinazione in più), ma stanno nella colonna 1 e nella 4. "Gold per ultimo" è una decisione aperta. Proposta:
-   ordinare per durata e prezzo, **Serale (39) · Mezza giornata (49) · Gold (49) · Giornata intera (79)**. Mezza e
-   Gold diventano vicine, e "Il più completo" chiude la fila a destra, dove lo sguardo si ferma.
+   destinazione in più), ma stanno nella colonna 1 e nella 4. Proposta: ordinare per durata e prezzo, **Serale (39) ·
+   Mezza giornata (49) · Gold (49) · Giornata intera (79)**.
+   **Respinta dall'utente il 2026-12-14: il Gold resta per ultimo.**
 
 ## Altri punti
 
@@ -63,8 +63,8 @@ già un coupon?" è discreto come chiede il principio 5. Nessuna ombra sulle car
   periodo. **Da verificare** sulle schede 27370 e 124174 prima di scriverlo. La riga ✓ "Valido dal lunedì alla
   domenica" è un "quando vale", non una cosa inclusa: va nella nota, e l'elenco resta di tre righe come nelle altre
   scelte.
-- **Opzione natalizia sempre visibile** (decisione aperta): consiglio di tenerla. Un coupon dura 6 mesi, quindi chi lo
-  compra da fine giugno in poi può usarlo a Natale, e la scelta gli serve tutto l'anno.
+- **Opzione natalizia sempre visibile**: avevo consigliato di tenerla tutto l'anno (il coupon dura 6 mesi).
+  **Deciso dall'utente il 2026-12-14: si mostra da fine novembre.**
 - **"Gold Ticket"** in "Tutti i giorni" è il prodotto "Gold Ticket – Weekend too": carrello, email e PDF mostreranno
   quel nome. Va bene se la card lo dice almeno nel sottotitolo.
 - **La fascia "Prenota direttamente" è alta 464px** per via dei 6 passi a destra. È il tipo di "come funziona" in
@@ -117,7 +117,8 @@ già un coupon?" è discreto come chiede il principio 5. Nessuna ombra sulle car
 ### Mobile
 Non c'è la schermata. Il selettore è largo 589px con tre opzioni affiancate: a 390px non ci sta. Proposta: tre
 pulsanti in colonna, oppure "Lun–Ven / Tutti i giorni / Natale" più corti su una riga. Quattro card in colonna fanno
-una fila lunga: con l'ordine della priorità 3, mezza giornata e Gold restano vicine anche lì.
+una fila lunga, e con il Gold per ultimo il confronto con la mezza giornata è lontano: su mobile il sottotitolo
+"Mezza giornata, anche in Svizzera" e il prezzo "come la mezza giornata" devono bastare da soli.
 
 ## Prossimo passo
 

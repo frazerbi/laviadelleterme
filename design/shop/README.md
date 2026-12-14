@@ -44,8 +44,8 @@ durata, kit, piatto light, giorni, Splash & Spa Tamaro — sta solo nelle condiz
    Serale, Giornata intera, Gold Ticket. Ogni card: durata, ✓/✗ per kit, piatto light e Tamaro, periodo escluso
    (con il rimando a "Festività natalizie" per 24 dic–6 gen). La terza opzione mostra solo i due biglietti
    natalizi, gli unici validi dal 24 dicembre al 6 gennaio (il 25 le SPA sono chiuse): **27370** Mezza giornata
-   4 ore Festività Natalizie, € 65, e **124174** Serale da 3 ore Festività Natalizie, € 45. Da decidere se
-   l'opzione si vede tutto l'anno o solo nel periodo di vendita.
+   4 ore Festività Natalizie, € 65, e **124174** Serale da 3 ore Festività Natalizie, € 45. Deciso il
+   2026-12-14: l'opzione si vede da fine novembre.
 3. Fascia blu "Sai già quando venire? Prenota direttamente" → `/prenota/` (form di prenotazione, 4 passi).
 4. SPA private & massaggi.
 5. Pacchetti e buoni valore (Hotel + ingresso, Mega Bonus).
@@ -116,7 +116,9 @@ periodo escluso) dovrebbero venire da campi ACF o dalla descrizione breve, non d
 Fonte: `proposta-shop.html`, la versione mandata al cliente (testi, ordine delle card, foto). Differenze volute
 rispetto alla bozza, dall'analisi sopra: la fascia "Prenota direttamente" ha i 6 passi del form; nel box "Hai già un
 coupon?" c'è la colonna "Massaggi, Private SPA e pacchetti si prenotano per telefono o email"; il Mega Bonus riporta le date escluse.
-Restano come nella bozza (decisioni aperte): Gold per ultimo, opzione natalizia sempre visibile, nome "Gold Ticket".
+Restano come nella bozza: Gold per ultimo (confermato il 2026-12-14) e nome "Gold Ticket" (decisione aperta).
+L'opzione "Festività natalizie" del selettore si mostra **da fine novembre** (deciso il 2026-12-14; data esatta da
+fissare), non tutto l'anno.
 Componenti nuovi nella sezione `Regala` di Componenti: `Card ingresso` (Evidenza = Nessuna/Oro/Completo/Natale),
 `Selettore giorni`, `Card esperienza` (Layout = Verticale/Orizzontale). Font del Figma (Playfair/Open Sans), non
 Amiri/Mulish della bozza. Oro, rosso Natale e gli azzurri della fascia sono ancora valori fissi, non variabili.
