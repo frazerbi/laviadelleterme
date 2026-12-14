@@ -120,6 +120,8 @@ Il 2026-12-14 sono state applicate le priorità 1 e 2 della review (`design/revi
 il link "Prenota direttamente" sotto l'intestazione, il rimando alle festività una volta sola sotto il selettore, e
 la nota delle card ridotta alla descrizione breve a 14px. Poi anche gli altri punti, tranne quelli elencati come
 "non applicati" nella review. **Da confermare col cliente**: la riga ✓ "Accesso alle piscine e ai percorsi SPA".
+Lo stesso giorno sono stati applicati anche i punti della review sulla pagina prodotto coupon (`4054:558`), con la
+variante "Giornata intera" in un frame nuovo (`4104:1292`).
 Restano come nella bozza: Gold per ultimo (confermato il 2026-12-14) e nome "Gold Ticket" (decisione aperta).
 L'opzione "Festività natalizie" del selettore si mostra **da fine novembre** (deciso il 2026-12-14; data esatta da
 fissare), non tutto l'anno.

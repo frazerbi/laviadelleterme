@@ -83,6 +83,27 @@ regalo · 1 ingresso a persona", il link "‹ Tutti i coupon regalo" e "Potrebbe
   diversi: va bene se coincidono con lo shop, basta deciderlo una volta.
 - Mobile: non c'è la schermata. Le due opzioni affiancate a 390px vanno in colonna.
 
+### Applicati al Figma il 2026-12-14
+
+Sul frame `4054:558`, dopo la review dello shop:
+- sotto il link alle festività, la riga "Sai già quando venire? Prenota direttamente ›" (`4104:1291`), nello stesso
+  stile piccolo. Il riquadro "Non è un regalo?" in fondo resta;
+- link Gold: "Solo mezza giornata? Allo stesso prezzo il Gold Ticket vale anche a Splash & Spa Tamaro, in
+  Svizzera ›";
+- elenco: "4 ore di accesso alle piscine e ai percorsi SPA" (allineato alla riga ✓ dello shop, **da confermare col
+  cliente**) e "Valido a Genova, Monterosa SPA (Champoluc) e Saint-Vincent";
+- prezzi nel formato WooCommerce ("€49,00", "€79,00"), come nello shop;
+- "Come funziona il regalo" con due passi: il terzo ("Ha 6 mesi di tempo") è tolto, i 6 mesi e la proroga restano
+  nelle rassicurazioni e nelle condizioni. Con lui sparisce anche l'icona del calendario con la X;
+- "Quanti coupon" al posto di "N. coupon:", campo largo 64px (controllo 160px invece di 292);
+- rassicurazioni in colonna;
+- frame nuovo `Regala – pagina prodotto – proposta, Giornata intera` (`4104:1292`), accanto: lo stesso blocco con
+  "Giornata intera" scelta, prezzo €79,00, quattro ✓ e senza link Gold. Nel codice l'elenco va legato alla variante,
+  non scritto fisso nel template.
+
+Non applicati: i due linguaggi delle card (correlate e `Card struttura – prenota`), da decidere una volta per tutto il
+sito; la schermata mobile.
+
 ## Prossimo passo
 
 Review dello shop: fatta, in `2026-12-14-shop-regala.md`.
