@@ -340,3 +340,41 @@ Chiesto dall'utente: la porta del coupon sale subito sotto le tre card e si vede
   - il link "Scegli il coupon regalo ›" diventa il pulsante pieno "SCEGLI IL COUPON" verso `/shop/` (su mobile a
     tutta larghezza). È l'unico pulsante del riquadro, e dà alla seconda porta lo stesso peso dei PRENOTA.
 
+## "Orari e tariffe" diventa "Orari e prezzi" (2026-12-14)
+
+L'utente non era convinto della sezione e ha chiesto un controllo. Cosa non funzionava:
+- ripeteva i prezzi delle card con nomi e formato diversi ("Ingresso Lun-Ven (4 ore kit escluso) · €49,00" contro
+  "Mezza giornata · € 49");
+- 22 righe dello stesso peso, con ingressi, extra e noleggi mescolati e le informazioni chiuse fra parentesi;
+- la tabella dei bambini ripeteva le cinque etichette degli adulti, con un terzo titolo a 36px;
+- "Promo famiglia" stava sotto gli orari, con il testo centrato e un pulsante blu in più;
+- sette righe di orari per quattro fasce, un rimando a "**" che non c'era, il martedì chiuso detto due volte e il
+  telefono ripetuto;
+- le due colonne (480 e 720px) non si allineavano.
+
+**Applicato lo stesso giorno** sulle tre pagine desktop:
+- nuovo componente **`Riga prezzi`** (`4136:820`, sezione `Strutture`), con le varianti Intestazione, Gruppo e Riga e
+  le proprietà `Etichetta`, `Dettaglio`, `Valore 1–3`;
+- la sezione si chiama "Orari e prezzi" e ha un solo H1. I sottotitoli "Orari", "Prezzi degli ingressi" ed "Extra e
+  noleggi" sono in `Card/Titolo piccolo`;
+- **Orari**, a sinistra in 360px:
+  - le righe sono raggruppate per fascia. Genova: lun, mer, gio · mar chiuso · ven e sab 9–23* · dom. Monterosa:
+    lun–gio · ven–dom. Saint-Vincent: lun–gio · ven e sab 9–23* · dom;
+  - una nota sola: "*" spiegato, la chiusura stagionale per Monterosa, il telefono una volta;
+  - sotto, l'età minima in grassetto;
+- **Prezzi degli ingressi**, a destra:
+  - una tabella con le colonne Lun – ven, Sab, dom e festivi, 24 dic – 6 gen;
+  - Mezza giornata (4 ore) e Serale (ultime 3 ore), ciascuna con Adulti e Bambini fino a 13 anni;
+  - i prezzi scritti come sulle card, "€ 49";
+  - da 10 + 5 righe si passa a 4 righe di prezzi;
+- **Extra e noleggi**: Giornata intera (All Inclusive) + € 30 e AperiTerme € 12 (non a Monterosa) a sinistra; i
+  tre noleggi a destra. La nota del kit è diventata una frase;
+- **Promo famiglia** (Genova, Monterosa): una striscia grigia allineata a sinistra con l'icona famiglia, senza
+  pulsante né telefono, e il link "Prenota un mercoledì ›" al form con la struttura già scelta;
+- tolta la frase "Per info aggiuntive sulla modalità di prenotazione utilizzare il form qui sotto": il form è
+  comunque la sezione successiva.
+
+**Restano da fare o da confermare**: la versione mobile di Genova ha ancora le vecchie tabelle. La nota "Bambini:
+prenotazione obbligatoria e pagamento in struttura" è riportata com'è, in attesa del cliente. Il prezzo dei bambini
+per la giornata intera non c'è nelle tariffe.
+

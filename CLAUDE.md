@@ -916,8 +916,12 @@ la stessa sequenza:
      tre le strutture. Ha sostituito le due card "Coupon Ingressi" con la forchetta di prezzo
 3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra e un link "Scopri di più ›"
 4. fascia blu con tre `Punto di forza`. Le chiusure non ci stanno più: c'è "Prenoti e paghi online"
-5. Orari e Tariffe, fatte di `Riga tabella` (ora con una riga di separazione). Il `Box promo` sta sotto gli orari
-   (solo Genova e Monterosa); a Saint-Vincent al suo posto c'è l'età minima in grassetto
+5. "Orari e prezzi" (rifatta il 2026-12-14), un solo H1 e due colonne:
+   - a sinistra (360px) gli orari raggruppati per fascia in `Riga tabella`, una nota e l'età minima in grassetto;
+   - a destra "Prezzi degli ingressi", una tabella di `Riga prezzi` (varianti Intestazione, Gruppo, Riga): Mezza
+     giornata e Serale, adulti e bambini fino a 13 anni, colonne Lun – ven · Sab, dom e festivi · 24 dic – 6 gen.
+     Sotto "Extra e noleggi" in due colonne di `Riga tabella` e, a Genova e Monterosa, la striscia grigia "Promo
+     famiglia" con il link "Prenota un mercoledì ›". La versione mobile di Genova ha ancora le vecchie tabelle
 6. barra `Prenota`: pulsante "PRENOTA A …" e una riga con chiusure ed età minima
 7. "Come raggiungerci", con indirizzo, form di contatto (etichette visibili, campi grigi) e mappa (un segnaposto)
 
