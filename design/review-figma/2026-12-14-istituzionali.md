@@ -243,8 +243,8 @@ del regalo sia in Home subito sotto la testata: un secondo pulsante nell'header 
 ## Applicati al Figma il 2026-12-14 (solo Home desktop)
 
 Su richiesta dell'utente ("applica tutte le modifiche", poi "fermati alla fine della home"). Chi siamo è stato
-applicato dopo, nella sezione seguente. **Contatti e la Home mobile non sono ancora stati toccati**: restano le
-proposte sopra.
+applicato dopo, nella sezione seguente, e Contatti in quella dopo ancora. **La Home mobile non è ancora stata
+toccata**: restano le proposte sopra.
 
 **Componenti nuovi** (pagina `Componenti`):
 - **`Porta`** (`4158:2870`, sezione `Sezioni`): `Tipo = Prenota / Regala` × `Formato = Desktop / Mobile`. Fondo
@@ -253,7 +253,7 @@ proposte sopra.
   blocco di testo, che cresce: affiancate in FILL, le due porte hanno i pulsanti alla stessa altezza.
 - **`Scheda contatto struttura`** (`4158:2871`, sezione `Strutture`): mappa, nome, indirizzo, telefono, chiusure ed età,
   "Orari e prezzi ›" e "Prenota a … ›". Proprietà `Nome`, `Indirizzo`, `Telefono`, `Info`, `Mappa`, `Link prenota`.
-  Pronta per la pagina Contatti, non ancora usata.
+  Usata nella pagina Contatti (vedi sotto).
 
 **Componenti modificati** (valgono ovunque sono usati):
 - `Card destinazione`: titolo in `Card/Titolo` (Amiri Bold 27) invece di `H1`, quindi più piccolo di "Destinazioni".
@@ -311,10 +311,38 @@ spazio 120, figli centrati), footer.
 - "Negli ultimi dieci anni abbiamo ridato vita a centri benessere…";
 - "Nel futuro ci aspettano nuove aperture in Italia": o si dice dove, o si toglie.
 
+## Applicati al Figma il 2026-12-14 (Contatti desktop)
+
+**Contatti** (`37:269`, prima "Orari e contatti"), ora in auto-layout come Home e Chi siamo: Menù, testata,
+`Contenuto` (`4166:487`, una copia di quello di Chi siamo: padding 80, spazio 120), footer.
+- Frame e testata (`Hero Contatti`, `Layout=Centrato`) si chiamano "Contatti", come la voce del menu. Sull'istanza
+  il padding in alto è a 0, come su Chi siamo, perché il menu ora sta sopra la testata.
+- In testa, **"Scrivici o chiamaci"** (`4166:565`): a sinistra titolo, una riga d'introduzione e "Tel. +39 02 4507
+  4560", con un'azione URL `tel:`; a destra il form di contatto copiato da "Come raggiungerci" delle pagine
+  struttura (etichette visibili, campi bianchi con il bordo, privacy, INVIA), senza il nome e l'indirizzo della
+  struttura.
+- Poi **"Le nostre strutture"** (`4166:597`): tre istanze di `Scheda contatto struttura`, affiancate a 40px, con
+  mappa (segnaposto con l'indirizzo giusto), indirizzo, telefono, chiusure ed età minima presi dalle card
+  `Destinazioni`. Sulle istanze sono stati aggiunti i link, che il componente non ha:
+  - "Orari e prezzi ›" → `/<pagina struttura>/#orari-e-prezzi`. L'ancora sul sito non esiste ancora: va messa sulla
+    sezione "Orari e prezzi" delle pagine struttura in Elementor;
+  - "Prenota a … ›" → `/prenota/prenota-e-acquista/?struttura=…`, lo stesso indirizzo dei link delle card
+    `Destinazioni`, così il prototipo ha una sola forma.
+- Tolti il blocco "Le nostre location" con le tre mappe di Genova e la riga "Richiedi ulteriori informazioni
+  scrivendoci a terme@gmail.com".
+- **Orari e prezzi vecchi**: le tre tabelle (Orari, Tariffe, Tariffe bambini) non sono state cancellate né
+  riallineate. Sono in fondo alla pagina, dopo il footer, nel frame **nascosto** "Orari e prezzi – vecchi, in attesa
+  di conferma del cliente" (`4166:484`), con le posizioni relative di prima. Il PRENOTA che sta lì dentro ora va a
+  `/prenota/` con un'azione URL, non più al frame `51:590`.
+
 ## Punti ancora aperti
 
 - **Chi siamo**: i tre testi qui sopra, da far confermare al cliente; la foto vera al posto di quella d'archivio;
   la versione mobile, che non esiste.
 - **Home**: titolo della testata su tre righe; pulsanti SCOPRI delle card non allineati quando le descrizioni hanno
   lunghezze diverse (vedi sopra); le domande per il cliente in "Da verificare col cliente prima di applicare".
-- **Contatti** e **Home mobile**: ancora da applicare.
+- **Contatti**: decidere col cliente se tenere orari e prezzi anche qui. Se sì, rifarli nel formato `Riga prezzi`
+  delle pagine struttura partendo dal frame nascosto, con i numeri del sito; se no, cancellare il frame. Sul sito:
+  l'ancora `#orari-e-prezzi` sulle pagine struttura, i refusi "infomazioni" e "usando e questo form" in Elementor.
+  La versione mobile non esiste.
+- **Home mobile**: ancora da applicare.
