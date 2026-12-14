@@ -242,8 +242,9 @@ del regalo sia in Home subito sotto la testata: un secondo pulsante nell'header 
 
 ## Applicati al Figma il 2026-12-14 (solo Home desktop)
 
-Su richiesta dell'utente ("applica tutte le modifiche", poi "fermati alla fine della home"). **Chi siamo, Contatti e
-la Home mobile non sono ancora stati toccati**: restano le proposte sopra.
+Su richiesta dell'utente ("applica tutte le modifiche", poi "fermati alla fine della home"). Chi siamo è stato
+applicato dopo, nella sezione seguente. **Contatti e la Home mobile non sono ancora stati toccati**: restano le
+proposte sopra.
 
 **Componenti nuovi** (pagina `Componenti`):
 - **`Porta`** (`4158:2870`, sezione `Sezioni`): `Tipo = Prenota / Regala` × `Formato = Desktop / Mobile`. Fondo
@@ -284,3 +285,36 @@ spazio 120, newsletter, footer); tolti i rettangoli nascosti "Nuovo" e "Vecchio"
 **Restano aperti sulla Home desktop**: il titolo va su tre righe ("ora." da sola), perché il blocco dei testi della
 variante `Struttura` è largo 800px; i pulsanti SCOPRI delle card non stanno alla stessa altezza quando le descrizioni
 hanno lunghezze diverse (succede anche nella pagina elenco).
+
+## Applicati al Figma il 2026-12-14 (Chi siamo desktop)
+
+**Chi siamo** (`15:66`), ora in auto-layout come la Home: Menù, testata, `Contenuto` (`4164:450`, padding 80 e
+spazio 120, figli centrati), footer.
+- La testata resta `Layout=Centrato`. Il menu adesso sta sopra di lei, non più sovrapposto, quindi sull'istanza il
+  padding in alto è a 0 invece di 68: il titolo resta centrato sulla foto. La pagina è più alta di 68px.
+- I due blocchi foto e testo sono quelli di prima, solo rinominati ("Blocco – Gruppo italiano del wellness",
+  "Blocco – Legame con il territorio"). Fra un blocco e l'altro ora ci sono 120px invece di circa 100.
+- Titolo "Gruppo italiano del wellness": corretto "welness", tolta la maiuscola a "Italiano".
+- "ad una delle destinazioni" → "a una delle destinazioni".
+- In fondo al primo paragrafo, una riga nuova: "Il Gold Ticket vale anche a Splash & Spa Tamaro, in Svizzera."
+- Nei due paragrafi tolti i doppi spazi rimasti dal copia e incolla ("che  include", "SPA  Monterosa", …).
+- La foto d'archivio del primo blocco è rimasta. Il livello si chiama "Foto d'archivio – DA SOSTITUIRE con una foto
+  vera" e ha un'annotazione Figma con la proposta (le tre strutture, o la sala di Genova Acquasanta).
+- `Destinazioni` è l'istanza di prima, già aggiornata con la Home, adesso a tutta larghezza dentro i 1280px.
+- In fondo, dopo le destinazioni, `Due porte` (`4164:451`): una copia del blocco della Home, con le due istanze
+  Desktop di `Porta`. È l'azione che mancava. Nota per chi lo copia ancora: appena incollate, le due `Porta` erano
+  alte 80px, perché il loro `Testo` in FILL verticale dentro una riga in HUG non ha un'altezza da cui partire.
+  Rimettere `Testo` e `Porta` in HUG e poi di nuovo in FILL le riporta a 372px con i pulsanti allineati.
+
+**Non toccati, da confermare col cliente** (restano nel testo come sono):
+- "il primo gruppo italiano del wellness";
+- "Negli ultimi dieci anni abbiamo ridato vita a centri benessere…";
+- "Nel futuro ci aspettano nuove aperture in Italia": o si dice dove, o si toglie.
+
+## Punti ancora aperti
+
+- **Chi siamo**: i tre testi qui sopra, da far confermare al cliente; la foto vera al posto di quella d'archivio;
+  la versione mobile, che non esiste.
+- **Home**: titolo della testata su tre righe; pulsanti SCOPRI delle card non allineati quando le descrizioni hanno
+  lunghezze diverse (vedi sopra); le domande per il cliente in "Da verificare col cliente prima di applicare".
+- **Contatti** e **Home mobile**: ancora da applicare.
