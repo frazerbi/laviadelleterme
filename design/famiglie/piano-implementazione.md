@@ -40,8 +40,9 @@ La tariffa dei bambini segue la categoria della fascia, la stessa che sceglie il
 | `v3` | serale | 25,00 € |
 | `v4` | serale 24/12–6/1 | 39,00 € |
 
-Da confermare col cliente prima del codice: `p3` e `p4` (59,50 / 72) vengono dalla tabella che ha dato lui, ma sul
-sito i bambini non hanno il giornaliero.
+Confermato dall'utente il 2026-12-14: tutte queste tariffe valgono normalmente, con qualunque ingresso e orario.
+Solo la **Promo Famiglia** è legata al biglietto `p1` da 4 ore, perché si entra dalle 15:00 e il giornaliero non può
+partire a quell'ora. Con giornaliero, serale o weekend i bambini pagano la loro tariffa in struttura.
 
 ## Una cosa da sistemare prima: la categoria arriva dal browser
 
