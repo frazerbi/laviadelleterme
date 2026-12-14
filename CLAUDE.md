@@ -899,21 +899,34 @@ I mockup del 2024 (calendario a settimane e overlay "Completa la tua esperienza"
 - quelli del nuovo design: `Card struttura – prenota`, `Struttura scelta`, `Passo prenotazione` (stati Attivo,
   Completato e Prossimo), `Stepper prenotazione`, `Info pratica` e le icone `Icona/*` (tracciati Lucide).
 
-**Pagine struttura** (rifatte il 2026-12-09 su `/terme-di-genova/`, `/monterosa-spa/`, `/terme-di-saint-vincent/`).
-Le tre pagine del sito sono la stessa pagina Elementor con contenuti diversi, e i tre frame hanno la stessa sequenza:
-1. testata con foto e titolo (`Hero di pagina`)
-2. introduzione e link "> Prenota la tua giornata di benessere"
-3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra
-4. "Coupon Ingressi" con due `Card prodotto`
-5. fascia blu con tre `Punto di forza`
-6. Orari e Tariffe, fatte di `Riga tabella`, con il `Box promo` (solo Genova e Monterosa)
-7. "Come raggiungerci", con indirizzo, form di contatto e mappa (un segnaposto grigio)
+**Pagine struttura** (rifatte il 2026-12-09 su `/terme-di-genova/`, `/monterosa-spa/`, `/terme-di-saint-vincent/`;
+ridisegnate il 2026-12-14 dopo la review `design/review-figma/2026-12-14-strutture.md`: **qui il Figma è avanti
+rispetto al sito**). Le tre pagine del sito sono la stessa pagina Elementor con contenuti diversi, e i tre frame hanno
+la stessa sequenza:
+1. testata (`Hero di pagina`) con il nome della struttura, il luogo come sottotitolo e il pulsante "PRENOTA A …"
+2. introduzione e link "> Prenota la tua giornata a …"
+3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra e un link "Scopri di più ›"
+4. `Box regala un ingresso`: il coupon vale in tutte e tre le strutture, link allo shop. Ha sostituito le due card
+   "Coupon Ingressi" con la forchetta di prezzo
+5. fascia blu con tre `Punto di forza`. Le chiusure non ci stanno più: c'è "Prenoti e paghi online"
+6. Orari e Tariffe, fatte di `Riga tabella` (ora con una riga di separazione). Il `Box promo` sta sotto gli orari
+   (solo Genova e Monterosa); a Saint-Vincent al suo posto c'è l'età minima in grassetto
+7. barra `Prenota`: pulsante "PRENOTA A …" e una riga con chiusure ed età minima
+8. "Come raggiungerci", con indirizzo, form di contatto (etichette visibili, campi grigi) e mappa (un segnaposto)
 
-Saint-Vincent ha in più "Le nostre SPA private", con due card, dopo la fascia blu. Come nelle altre pagine, il
-contenuto sta in 1280px, con 80px di margine per lato (`spazio/80`). Solo testata e footer vanno a tutta larghezza.
-Anche la fascia blu sta nei 1280px, mentre sul sito va da bordo a bordo. I quattro componenti nuovi stanno
-nella sezione `Strutture` di `Componenti`. Le foto sono quelle del sito, caricate in Figma. Testi, prezzi e orari
-sono quelli del sito al 2026-12-09: se cambiano lì, nel Figma vanno aggiornati a mano.
+Saint-Vincent ha in più "Le nostre SPA private", dopo la fascia blu, con due `Card esperienza` come nello shop. Il
+blocco foto e testo "SPA Private", che ripeteva la sezione, è stato tolto. Come nelle altre pagine, il contenuto sta
+in 1280px, con 80px di margine per lato (`spazio/80`). Solo testata e footer vanno a tutta larghezza. Anche la fascia
+blu sta nei 1280px, mentre sul sito va da bordo a bordo. I componenti stanno nella sezione `Strutture` di
+`Componenti`. Le foto sono quelle del sito, caricate in Figma. Orari e prezzi sono quelli del sito al 2026-12-09: se
+cambiano lì, nel Figma vanno aggiornati a mano. La pagina elenco `Strutture` apre con "Tre SPA, un solo biglietto…" e
+le `Card destinazione` mostrano luogo, chiusure, età minima e "Prenota a … ›" (proprietà nascoste di default, quindi
+la home non cambia).
+
+**I link del prototipo verso altre pagine non si possono fare**: Figma accetta un NAVIGATE solo verso un frame della
+stessa pagina. I link Prenota, Shop e Disponibilità (menu, pagine struttura, box regala) sono quindi azioni URL verso
+gli indirizzi veri del sito. Quelli del form usano `?struttura=…`, che il sito ancora non gestisce. I vecchi link del
+menu verso Chi siamo, Strutture e Orari risalgono a quando era tutto in `Page 1`.
 
 **Il menu è quello del sito** dal 2026-12-09. Il componente `Menù` ha:
 - a sinistra Chi siamo, Strutture e Contatti;

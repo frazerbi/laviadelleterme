@@ -1,7 +1,7 @@
 # Review del Figma, 2026-12-14: pagine Strutture
 
 Critica fatta con `/design:design-critique` sulla copia del Figma (`FlyQDNT8ssNCelec1vBdvk`), pagina `Strutture`. Il
-metro sono PRODUCT.md e DESIGN.md. **Sono proposte, nessuna è stata applicata al Figma.** Le decisioni già prese non
+metro sono PRODUCT.md e DESIGN.md. **Applicate al Figma lo stesso giorno**: vedi la sezione in fondo. Le decisioni già prese non
 sono rimesse in discussione: la pagina elenco resta anche se sul sito non esiste, il contenuto sta in 1280px (fascia
 blu compresa), il Gold resta per ultimo nello shop, l'opzione natalizia si vede da fine novembre.
 
@@ -218,3 +218,67 @@ versione mobile.
 
 Da verificare col cliente prima di applicare: come si prenotano e si pagano i bambini, come si ottiene la promo
 famiglia, i prezzi online del serale, i testi al tu.
+
+## Applicati al Figma il 2026-12-14
+
+Su richiesta dell'utente ("applica tutte le modifiche").
+
+**Componenti** (pagina `Componenti`):
+- `Hero di pagina`: un velo nero al 35% sotto il titolo, **su tutte le testate del sito**, e due elementi nuovi
+  spenti di default, `Sottotitolo` e `Pulsante` (proprietà `Mostra sottotitolo`, `Mostra pulsante`). Le altre
+  pagine cambiano solo per il velo.
+- `Card destinazione`: `Dettagli` (riga del luogo + riga con chiusure ed età) e `Link prenota`, spenti di default.
+  La home non cambia.
+- `Card struttura – prenota`: il testo degli orari è diventato la proprietà `Orari` e va a capo da solo; il prezzo
+  resta su una riga.
+- `Blocco foto e testo` e `Blocco foto e testo mobile`: al posto del pulsante pieno "SCOPRI DI PIÙ" c'è un link
+  "Scopri di più ›" (proprietà `Testo link`).
+- `Riga tabella`: una riga di separazione in `bordo/leggero`, su tutte le tabelle (anche Orari e contatti).
+- `Box promo`: raggio `raggio/lg`.
+- Stile `Nota`: da 12/24 a 14/21, **ovunque sia usato** (note delle tariffe, privacy, "Si apre su termegest.it").
+- Nuovo `Box regala un ingresso` (`4114:1936`, sezione `Strutture`), varianti Orizzontale (1280) e Verticale (358).
+- `Menù`: SHOP, PRENOTA e DISPONIBILITÀ portano agli indirizzi veri (`/shop/`, `/prenota/`, termegest.it).
+
+**Prototipo**: Figma non permette link verso frame di altre pagine, quindi tutti i "Prenota" sono azioni URL verso
+`/prenota/prenota-e-acquista/?struttura=terme-genova` (`monterosa-spa`, `terme-saint-vincent`). Il parametro sul sito
+non esiste ancora.
+
+**Pagine struttura** (desktop, tutte e tre):
+- testata con nome, luogo e "PRENOTA A GENOVA / A MONTEROSA SPA / A SAINT-VINCENT";
+- Genova: la frase della vecchia testata è entrata nell'introduzione, al posto del primo paragrafo che diceva la
+  stessa cosa. Monterosa: la frase del "regalo perfetto" è tolta;
+- link d'invito "> Prenota la tua giornata a …", sottolineati anche sulla fascia;
+- "Coupon Ingressi" sostituito da `Box regala un ingresso`;
+- fascia: "Prenoti e paghi online" al posto di "Chiuso il Martedì", "Apertura Stagionale" ed "Entra quando vuoi". A
+  Saint-Vincent "Benvenute famiglie – dai 10 anni" è diventato "Un coupon, tre strutture";
+- titoli "Orari", "Tariffe", senza i due punti né "LVDT"; prezzi "€49,00"; note in stile `Nota`; `Box promo` sotto
+  gli orari, col titolo "Promo famiglia";
+- barra `Prenota` dopo le tariffe, con "Chiuso il martedì · ingresso dai 5 anni", "Chiusure stagionali: vedi gli
+  orari · ingresso da 1 anno", "Nessuna chiusura settimanale · ingresso dai 10 anni";
+- nomi: "Terme di Genova", "Monterosa SPA", "Terme di Saint-Vincent" nei testi e nelle note; "pH 11,49"; refuso del
+  form corretto;
+- form contatti con etichette visibili e campi grigi senza bordo (override sulle istanze: `Campo di testo` non è
+  cambiato, perché è usato anche nella newsletter e dentro i metodi di pagamento);
+- Saint-Vincent: tolto il blocco "SPA Private"; le card delle SPA private sono `Card esperienza` con "SCEGLI", come
+  nello shop; sotto gli orari, in grassetto, "Ingresso dai 10 anni, con un documento d'identità.".
+
+**Pagina elenco**: "Centri Benessere" sostituito dalla riga "Tre SPA, un solo biglietto…"; card con luogo, chiusure,
+età e "Prenota a … ›"; testo di Monterosa senza "regalo" e con il nome giusto. Per Saint-Vincent la riga dice "Aperta
+7 giorni su 7 · dai 10 anni" (nessuna chiusura settimanale; il 25 dicembre resta chiuso come tutte).
+
+**Prenota** (desktop e mobile): sulle card struttura "Tutti i giorni" è diventato il dato vero e "Ingressi da €49"
+è diventato "Da €39,00".
+
+**Mobile – Terme di Genova**: sottotitolo col luogo, introduzione come sul desktop, pulsanti "Prenota a Genova" con
+il link, box regala (Verticale), "Prenoti e paghi online" sulla fascia, "Orari", prezzi, "Promo famiglia", etichette
+del form.
+
+**Non applicati**, perché aspettano il cliente o non sono lavoro di Figma:
+- la nota sui bambini ("Prenotazione obbligatoria e pagamento in struttura") resta com'è finché non si sa come si
+  prenotano e pagano;
+- la promo famiglia: il pulsante "SCOPRI GLI INGRESSI" e i "3-13 anni" di Monterosa;
+- i testi al tu (oggi ancora al voi in vari punti);
+- "Da €39,00" vale se il serale si prenota online: da confermare;
+- i nomi brevi nel footer (Genova, Monterosa, Saint-Vincent), lasciati come colonne del footer;
+- un solo H1 per pagina e i testi alternativi delle foto: si fanno in Elementor e in WordPress;
+- Monterosa, Saint-Vincent ed elenco in versione mobile, che non esistono ancora.
