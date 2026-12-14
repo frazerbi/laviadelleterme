@@ -1016,6 +1016,8 @@ Il frame descrive i dati che seguono l'ordine:
   dell'ordine;
 - **checkout**: nessuna casella in più. Quando c'è la promo, la frase dei termini cita anche le sue condizioni.
 
+Il piano per il codice è in `design/famiglie/piano-implementazione.md`: si riprende dopo l'approvazione del cliente.
+
 Confermato dall'utente lo stesso giorno: il sito **non** manda email alle strutture, ci pensa TermeGest se serve; il
 campo `Note` di TermeGest ha limiti alti, quindi la nota non va accorciata.
 
