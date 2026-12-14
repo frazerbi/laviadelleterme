@@ -237,7 +237,7 @@ del regalo sia in Home subito sotto la testata: un secondo pulsante nell'header 
 - se vuole una newsletter in Home anche per chi non è registrato. Servirebbe un form che salva il consenso e lo manda
   a MailUp, oggi non c'è;
 - se gli ingressi sono davvero contingentati ("Tranquillità garantita");
-- se tenere orari e prezzi anche nella pagina Contatti;
+- ~~se tenere orari e prezzi anche nella pagina Contatti~~: no, deciso dall'utente il 2026-12-14;
 - una foto con mare e montagna, o delle tre strutture, per la testata della Home.
 
 ## Applicati al Figma il 2026-12-14 (solo Home desktop)
@@ -330,10 +330,9 @@ spazio 120, figli centrati), footer.
     `Destinazioni`, così il prototipo ha una sola forma.
 - Tolti il blocco "Le nostre location" con le tre mappe di Genova e la riga "Richiedi ulteriori informazioni
   scrivendoci a terme@gmail.com".
-- **Orari e prezzi vecchi**: le tre tabelle (Orari, Tariffe, Tariffe bambini) non sono state cancellate né
-  riallineate. Sono in fondo alla pagina, dopo il footer, nel frame **nascosto** "Orari e prezzi – vecchi, in attesa
-  di conferma del cliente" (`4166:484`), con le posizioni relative di prima. Il PRENOTA che sta lì dentro ora va a
-  `/prenota/` con un'azione URL, non più al frame `51:590`.
+- **Orari e prezzi tolti** (deciso dall'utente il 2026-12-14): le tre tabelle (Orari, Tariffe, Tariffe bambini) e il
+  loro PRENOTA sono state cancellate. Orari e prezzi stanno solo nella sezione "Orari e prezzi" delle pagine
+  struttura, dove portano i link delle schede.
 
 ## Punti ancora aperti
 
@@ -341,8 +340,9 @@ spazio 120, figli centrati), footer.
   la versione mobile, che non esiste.
 - **Home**: titolo della testata su tre righe; pulsanti SCOPRI delle card non allineati quando le descrizioni hanno
   lunghezze diverse (vedi sopra); le domande per il cliente in "Da verificare col cliente prima di applicare".
-- **Contatti**: decidere col cliente se tenere orari e prezzi anche qui. Se sì, rifarli nel formato `Riga prezzi`
-  delle pagine struttura partendo dal frame nascosto, con i numeri del sito; se no, cancellare il frame. Sul sito:
-  l'ancora `#orari-e-prezzi` sulle pagine struttura, i refusi "infomazioni" e "usando e questo form" in Elementor.
-  La versione mobile non esiste.
+- **Contatti**: sul sito vanno aggiunte l'ancora `#orari-e-prezzi` sulle pagine struttura e corretti due refusi in
+  Elementor. Il primo è "Richiedi infomazioni", il titolo della pagina Contatti (472). Il secondo è "Scrivici usando
+  e questo form", nel testo del form: si trova in Contatti, nelle tre pagine struttura (759, 790, 791), nei tre
+  Centri Massaggi (1418, 1505, 1536), in Cure Inalatorie (1447, privata) e in Splash & Spa (120091). Nel Figma il
+  testo è già giusto. La versione mobile non esiste.
 - **Home mobile**: ancora da applicare.
