@@ -856,8 +856,22 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
   `Disabled`.
 - Form: `Campo di testo` e `Checkbox` (casella da 20px). `Campo di testo` ha **uno stile solo** dal 2026-12-14:
   fondo bianco (`sfondo/pagina`), bordo 1px `bordo/tenue` (#8C8C8C, 3,4:1 sul bianco, sopra la soglia WCAG 3:1 dei
-  controlli), raggio `raggio/sm`, alto 56, testo a 16px. La proprietà `Stato` ha i valori Default, Compilato, Focus
-  (bordo 2px `bordo/brand`) ed Errore (bordo 2px `stato/errore`). Prima c'era la proprietà `Stile`, con tre valori:
+  controlli), raggio `raggio/sm`, alto 56, testo a 16px. La proprietà `Stato` ha sei valori:
+  - Default;
+  - Hover: bordo `bordo/campo`;
+  - Focus: bordo 2px `bordo/brand` e cursore;
+  - Compilato;
+  - Errore: bordo 2px `stato/errore`;
+  - Disabilitato: `sfondo/tenue`, `bordo/leggero` e testo secondario.
+
+  `Campo con etichetta` dal 2026-12-14 è un set con `Messaggio` = Nessuno / Aiuto / Errore. Il messaggio sta sotto il
+  campo e il testo si cambia con le proprietà `Testo aiuto` / `Testo errore`. I 36 mockup sono su Nessuno. La nota
+  "Note – stati del campo" nella sezione Form spiega gli stati. Spiega anche quelli lasciati fuori apposta:
+  - il campo valido verde (`.woocommerce-validated`), da neutralizzare;
+  - l'autocompilazione azzurra di Chrome, da riportare al bianco;
+  - la sola lettura.
+
+  Prima c'era la proprietà `Stile`, con tre valori:
   `Bordato` (bordo `#424242`, alto 46), `Checkout` (grigio pieno `#F1F1F1` senza bordo, come il widget Checkout di
   Elementor) e `Su grigio` (per i campi carta). L'utente ha scelto il bordo sottile fra quattro proposte (frame
   "Proposta input – confronto" sotto la fila della pagina `Carrello, checkout e account`). Il bordo **non** usa
