@@ -854,10 +854,14 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
 **I componenti seguono le parti del sito:**
 - Pulsanti: `Button` e `Button_Dark`, con l'etichetta nella proprieta' `Text`. `Button` ha anche lo stato
   `Disabled`.
-- Form: `Campo di testo` e `Checkbox`.
+- Form: `Campo di testo` e `Checkbox` (casella da 20px). `Campo di testo` ha la proprietà `Stile`: `Bordato`,
+  `Checkout` (grigio pieno senza bordo, alto 56, testo a 16px, come il widget Checkout di Elementor) e `Su grigio`
+  (bianco, per i campi carta nel riquadro grigio, come `#wc-stripe-hidden-style-input`).
 - Card: `Card prodotto` (Regala, Promozioni, "Completa la tua esperienza") e `Card destinazione` (blocco Destinazioni).
 - `Hero di pagina`: la testata delle pagine interne.
-- `Notice` (Successo, Errore, Info), con gli stessi colori di `wc-notices.css`.
+- `Notice` (Successo, Errore, Info), disegnato come `wc-notices.css` dal 2026-12-14: tinta 0,18, bordo pieno con la
+  barra di 4px, niente icona, pulsante contornato nel colore del tipo. Va a capo da solo: su mobile il pulsante
+  scende sotto il testo.
 - `Riepilogo carrello`: il riquadro "Totale carrello".
 - Menu, footer, newsletter e il blocco Destinazioni, che erano gia' componenti.
 - `Mini carrello`, nella sezione Navigazione accanto al `Menù`: il pannello laterale del Menu Cart
@@ -868,6 +872,20 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
 
 I mockup Checkout, Il mio account e Login e registrazione (e l'esempio del mini carrello) sono composti in auto-layout con
 istanze di questi componenti.
+
+**Carrello, checkout e account** (rivisti il 2026-12-14 dopo la review
+`design/review-figma/2026-12-14-carrello-checkout-account.md`: **qui il Figma è avanti rispetto al sito**).
+- La riga prenotazione ha la quantità fissa e i dati Struttura / Data / Orario / Persone. Quella del coupon ha il
+  selettore − / +. I prezzi sono quelli veri (Mezza giornata €59,00, massaggio €75,00).
+- `testo/secondario` è `#6b6b6b` (primitivo `grigio/600`), non più `#8c8c8c` che non passava il contrasto.
+- Le tinte di stato sono variabili: `sfondo/…-badge` (0,1) e `sfondo/…-notice` (0,18).
+- `Pulsante wallet` è un set `Stato` = Attivo / Bloccato. Il checkout con prenotazione mostra i wallet bloccati con
+  la riga che rimanda alla dichiarazione di idoneità. `Checkout – soli coupon, carta salvata` è la variante senza
+  dichiarazione.
+- Ci sono in più `Carrello – vuoto`, `Il mio account – Dettaglio ordine` e `– Dettagli account`. Sulla pagina
+  `Mobile` ci sono Checkout, Login e registrazione, Il mio account e Mini carrello vuoto.
+- Le modifiche al codice che servono sono elencate in fondo alla review: orario nel carrello, "Fascia ID" nascosto,
+  messaggio visibile per i wallet bloccati, ecc.
 
 **Prenotazione** (rifatta il 2026-12-09 sul sito vero, poi ridisegnata lo stesso giorno: **il Figma qui e' avanti
 rispetto al sito**). La pagina `Prenota` ha quattro schermate in fila:

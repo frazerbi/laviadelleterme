@@ -1,7 +1,7 @@
 # Review del Figma, 2026-12-14: carrello, checkout e account
 
 Critica fatta con `/design:design-critique` sulla copia del Figma (`FlyQDNT8ssNCelec1vBdvk`). Il metro sono PRODUCT.md
-e DESIGN.md. **Sono proposte, nessuna è stata applicata al Figma.** Non rimetto in discussione le decisioni prese
+e DESIGN.md. **Applicate al Figma lo stesso giorno**: vedi la sezione in fondo. Il codice non è stato toccato. Non rimetto in discussione le decisioni prese
 nelle review di oggi: "SCEGLI" su tutte le card dello shop, `Card esperienza` per Private SPA e massaggi, Gold per
 ultimo, "Persone" come proposta di nome unico (ancora da decidere), stile `Nota` a 14px.
 
@@ -261,3 +261,66 @@ il titolo delle righe prenotazione si cambia con un filtro.
 
 Da verificare col cliente: il testo della privacy nella registrazione, "PAGA E PRENOTA" al posto di "EFFETTUA
 ORDINE".
+
+## Applicati al Figma il 2026-12-14
+
+Su richiesta dell'utente ("applica tutte le modifiche"). **Solo il Figma: il codice del plugin e del tema non è stato
+toccato**, le modifiche che servono sono elencate in fondo.
+
+**Variabili**
+- `testo/secondario` punta al nuovo primitivo `grigio/600` `#6b6b6b` (era `#8c8c8c`, 3,36:1): **cambia ovunque**.
+- Tinte di stato come nel codice: `sfondo/successo|attenzione|errore-badge` (0,1, come `.booking-status`) e
+  `-notice` (0,18, come `wc-notices.css`), più `sfondo/brand-tenue` `#f2f8fa` per il metodo di pagamento scelto e il
+  riquadro newsletter.
+
+**Componenti**
+- `Notice`: tinta 0,18, bordo pieno del colore di stato con la barra di 4px a sinistra, `raggio/md`, niente icona,
+  testo nel colore di stato, pulsante contornato nello stesso colore. Va a capo da solo: sotto i 240px di messaggio il
+  pulsante scende sotto il testo (serve sul mobile).
+- `Badge stato`: tinta 0,1 al posto del pieno chiaro.
+- `Checkbox`: casella da 20px.
+- `Campo di testo`: nuova proprietà `Stile` — `Bordato` (com'era), `Checkout` (grigio pieno senza bordo, padding 16,
+  alto 56, testo a 16px, come il widget Checkout di Elementor) e `Su grigio` (bianco, per i campi carta nel riquadro
+  grigio, come `#wc-stripe-hidden-style-input`). `Campo con etichetta` usa `Checkout`.
+- `Metodo di pagamento`: scelto = `sfondo/brand-tenue` con bordo blu; campi carta su `sfondo/grigio` con `raggio/lg`.
+- `Pulsante wallet`: ora è un set con `Stato` = Attivo / Bloccato (opacità 0,4, come
+  `output_express_payment_blocker_js`).
+- `Mini carrello`: titolo "Il tuo carrello (2)" in Amiri, "Subtotale" senza due punti, niente ombra, "PROCEDI AL
+  PAGAMENTO", voce con i dati della prenotazione e "2 × €59,00". `Voce mini carrello`: × con area di 44px.
+- `Voce carrello mobile`: cestino con area di 44px; la variante Prenotazione dice "Per cambiare persone o data,
+  elimina e prenota di nuovo." `Selettore quantità` Fisso: solo testo, senza riquadro.
+- `Riepilogo carrello`, card del login: niente ombra (regola del piatto), `sfondo/grigio`, `bordo/leggero`.
+- `Riga ordine`: "VISUALIZZA" come `Button_Dark`. `Voce menu account`: `sfondo/grigio` e `bordo/leggero`.
+
+**Schermate desktop**
+- `Carrello` rifatto in auto-layout: notice di aggiunta, riga prenotazione (quantità fissa, Struttura / Data / Orario
+  / Persone) e riga coupon (− / +), "‹ Continua con gli acquisti", riepilogo a 440px, "Completa la tua esperienza"
+  con `Card esperienza`. Prezzi veri: Mezza giornata €59,00 × 2 + massaggio €75,00 = €193,00.
+- Nuovo `Carrello – vuoto`, con PRENOTA e REGALA UN COUPON.
+- `Checkout`: campi in stile `Checkout`, suggerimento coupon sotto il notice, riquadro newsletter azzurro con la barra
+  a sinistra, riepilogo con il vocabolario della prenotazione, wallet bloccati con la riga "Per pagare con Apple Pay o
+  Google Pay conferma prima la dichiarazione di idoneità ↓", dichiarazione su grigio.
+- Nuovo `Checkout – soli coupon, carta salvata`: senza dichiarazione, wallet attivi, carta salvata "Visa che termina
+  con 4242" e "Usa un nuovo metodo di pagamento".
+- `Il mio account`: badge "Coupon da prenotare", "PAGA" primario sull'ordine da pagare, totale "€193,00 per 3
+  articoli", intestazione su grigio. Nuove `Il mio account – Dettaglio ordine` e `– Dettagli account`.
+
+**Schermate mobile**
+- `Mobile – Carrello`: prezzi veri, notice con il pulsante sotto il testo, `Card esperienza` nel carosello.
+- `Mobile – Mini carrello aperto`: testi come il desktop.
+- Nuove: `Mobile – Checkout`, `Mobile – Login e registrazione`, `Mobile – Il mio account`, `Mobile – Mini carrello
+  vuoto`.
+
+**Non applicato al Figma**
+- Il logo Satispay vero (non c'è nel file).
+- Il form di registrazione ospite sulla checkout (widget globale 91270): resta com'è finché non si decide se scollegarlo.
+- Le decisioni ancora aperte: formato dei prezzi ("€49,00" o "€ 49"), nome unico delle formule, "PAGA E PRENOTA".
+
+**Da fare nel codice perché il sito somigli al Figma** (proposte, nulla è stato fatto):
+- carrello e ordine: aggiungere l'orario, nascondere "Fascia ID", "Location" → "Struttura", meta "Coupon da
+  prenotare" sulle righe senza prenotazione (`Booking_Cart_Handler::display_booking_data_in_cart()`);
+- titolo delle righe prenotazione = l'ingresso ("Mezza giornata"), con un filtro sul nome dell'articolo, se deciso;
+- wallet bloccati: una riga visibile al posto del solo `title` in `output_express_payment_blocker_js`;
+- gli stili inline del plugin nella checkout portati nel tema; il grigio `#888` della privacy e `#999` del
+  separatore wallet in `_colors.scss`, con un grigio che passi;
+- account: la colonna con il badge di stato nella lista ordini.
