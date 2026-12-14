@@ -293,8 +293,11 @@ attaccato in centro". `Hero di pagina` è diventato un set di varianti con la pr
   - alta 520px invece di 675;
   - testi e pulsante in basso a sinistra, sul margine di 80px del contenuto (`spazio/80`), come la testata mobile;
   - nome e luogo in un blocco largo 800px, a 8px l'uno dall'altro, e il pulsante 32px sotto (`spazio/32`);
-  - al posto del velo uniforme, due sfumature nere: dal basso (da 0 al 30% dell'altezza fino al 70% sul fondo) e da
-    sinistra (45% sul bordo, a zero a metà larghezza). Così la parte alta e destra della foto resta luminosa.
+  - niente velo sulla foto: solo un alone `Alone` dietro i testi, un'ellisse 980×380 in Blu Profondo (#004161) al
+    60% con sfocatura 110, ancorata in basso a sinistra. La foto resta luminosa, come vuole l'atmosfera del sito.
+    La prima prova, con due sfumature nere dal basso e da sinistra, rendeva la testata cupa ("deve trasmettere pace,
+    non essere cupa", l'utente). Il `Velo` resta nel componente, nascosto.
 
 Su Saint-Vincent il luogo cade sulla ringhiera bianca della terrazza e si legge meno che sulle altre due: sul sito va
-scelto un taglio della foto che metta in basso a sinistra una zona scura.
+scelto un taglio della foto che metta in basso a sinistra una zona più scura. In CSS l'alone è un
+`radial-gradient` in `rgba(0, 65, 97, .6)` che sfuma a trasparente, dietro il blocco dei testi.
