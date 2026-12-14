@@ -226,7 +226,7 @@ Su richiesta dell'utente ("applica tutte le modifiche").
 **Componenti** (pagina `Componenti`):
 - `Hero di pagina`: un velo nero al 35% sotto il titolo, **su tutte le testate del sito**, e due elementi nuovi
   spenti di default, `Sottotitolo` e `Pulsante` (proprietà `Mostra sottotitolo`, `Mostra pulsante`). Le altre
-  pagine cambiano solo per il velo.
+  pagine cambiano solo per il velo. **Rifatto lo stesso giorno**, vedi "Testata delle strutture, seconda versione".
 - `Card destinazione`: `Dettagli` (riga del luogo + riga con chiusure ed età) e `Link prenota`, spenti di default.
   La home non cambia.
 - `Card struttura – prenota`: il testo degli orari è diventato la proprietà `Orari` e va a capo da solo; il prezzo
@@ -282,3 +282,19 @@ del form.
 - i nomi brevi nel footer (Genova, Monterosa, Saint-Vincent), lasciati come colonne del footer;
 - un solo H1 per pagina e i testi alternativi delle foto: si fanno in Elementor e in WordPress;
 - Monterosa, Saint-Vincent ed elenco in versione mobile, che non esistono ancora.
+
+## Testata delle strutture, seconda versione (2026-12-14)
+
+La prima testata (tutto centrato, velo uniforme al 35%, alta 675px) non è piaciuta all'utente: "troppo alta" e "tutto
+attaccato in centro". `Hero di pagina` è diventato un set di varianti con la proprietà `Layout`:
+- **`Centrato`**: la testata di prima, usata da Home, Chi siamo, Orari e contatti, Promozioni ed elenco Strutture.
+  Il velo al 35% qui è spento, quindi quelle pagine tornano come prima della review.
+- **`Struttura`**, usata dalle tre pagine struttura:
+  - alta 520px invece di 675;
+  - testi e pulsante in basso a sinistra, sul margine di 80px del contenuto (`spazio/80`), come la testata mobile;
+  - nome e luogo in un blocco largo 800px, a 8px l'uno dall'altro, e il pulsante 32px sotto (`spazio/32`);
+  - al posto del velo uniforme, due sfumature nere: dal basso (da 0 al 30% dell'altezza fino al 70% sul fondo) e da
+    sinistra (45% sul bordo, a zero a metà larghezza). Così la parte alta e destra della foto resta luminosa.
+
+Su Saint-Vincent il luogo cade sulla ringhiera bianca della terrazza e si legge meno che sulle altre due: sul sito va
+scelto un taglio della foto che metta in basso a sinistra una zona scura.

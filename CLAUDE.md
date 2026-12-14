@@ -903,7 +903,9 @@ I mockup del 2024 (calendario a settimane e overlay "Completa la tua esperienza"
 ridisegnate il 2026-12-14 dopo la review `design/review-figma/2026-12-14-strutture.md`: **qui il Figma è avanti
 rispetto al sito**). Le tre pagine del sito sono la stessa pagina Elementor con contenuti diversi, e i tre frame hanno
 la stessa sequenza:
-1. testata (`Hero di pagina`) con il nome della struttura, il luogo come sottotitolo e il pulsante "PRENOTA A …"
+1. testata (`Hero di pagina`, variante `Layout=Struttura`: alta 520, testi in basso a sinistra su sfumatura) con il
+   nome della struttura, il luogo come sottotitolo e il pulsante "PRENOTA A …". Le altre pagine usano
+   `Layout=Centrato`
 2. introduzione e link "> Prenota la tua giornata a …"
 3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra e un link "Scopri di più ›"
 4. `Box regala un ingresso`: il coupon vale in tutte e tre le strutture, link allo shop. Ha sostituito le due card
