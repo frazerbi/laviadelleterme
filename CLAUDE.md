@@ -911,14 +911,15 @@ la stessa sequenza:
    - `Ingressi`: "Prenota il tuo ingresso a …", tre `Card prenota ingresso` (Mezza giornata, Giornata intera,
      Serale) con prezzo e "PRENOTA" verso il form con `?struttura=…&ingresso=4h|giornaliero|serale`. Sono
      prenotazioni in quella struttura, non coupon. € 79/89 della giornata intera sono ricavati, da confermare
+   - subito sotto le card, nella stessa sezione, `Box regala un ingresso`: fascia azzurra (`sfondo/fascia`), icona
+     su disco bianco, "Coupon da € 39 a persona" e pulsante "SCEGLI IL COUPON" allo shop. Il coupon vale in tutte e
+     tre le strutture. Ha sostituito le due card "Coupon Ingressi" con la forchetta di prezzo
 3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra e un link "Scopri di più ›"
-4. `Box regala un ingresso`: il coupon vale in tutte e tre le strutture, link allo shop. Ha sostituito le due card
-   "Coupon Ingressi" con la forchetta di prezzo
-5. fascia blu con tre `Punto di forza`. Le chiusure non ci stanno più: c'è "Prenoti e paghi online"
-6. Orari e Tariffe, fatte di `Riga tabella` (ora con una riga di separazione). Il `Box promo` sta sotto gli orari
+4. fascia blu con tre `Punto di forza`. Le chiusure non ci stanno più: c'è "Prenoti e paghi online"
+5. Orari e Tariffe, fatte di `Riga tabella` (ora con una riga di separazione). Il `Box promo` sta sotto gli orari
    (solo Genova e Monterosa); a Saint-Vincent al suo posto c'è l'età minima in grassetto
-7. barra `Prenota`: pulsante "PRENOTA A …" e una riga con chiusure ed età minima
-8. "Come raggiungerci", con indirizzo, form di contatto (etichette visibili, campi grigi) e mappa (un segnaposto)
+6. barra `Prenota`: pulsante "PRENOTA A …" e una riga con chiusure ed età minima
+7. "Come raggiungerci", con indirizzo, form di contatto (etichette visibili, campi grigi) e mappa (un segnaposto)
 
 Saint-Vincent ha in più "Le nostre SPA private", dopo la fascia blu, con due `Card esperienza` come nello shop. Il
 blocco foto e testo "SPA Private", che ripeteva la sezione, è stato tolto. Come nelle altre pagine, il contenuto sta

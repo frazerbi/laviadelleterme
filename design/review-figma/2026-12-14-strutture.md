@@ -327,3 +327,16 @@ card). Il box `Box regala un ingresso` resta come seconda porta.
 - Nella giornata intera manca il prezzo di Natale, che non si ricava dalle tariffe.
 - I nomi: qui e nello shop "Mezza giornata / Giornata intera / Serale", nel form "4 Ore / Giornaliero / Serale".
 
+## Box "Regala" sotto le card, più visibile (2026-12-14)
+
+Chiesto dall'utente: la porta del coupon sale subito sotto le tre card e si vede di più.
+- Sulle tre pagine `Box regala un ingresso` sta ora nella sezione `Ingressi`, dopo le card, invece che dopo i blocchi
+  foto e testo (circa 1.600px più in basso).
+- Il componente (entrambe le varianti, quindi anche Mobile – Terme di Genova):
+  - fondo `sfondo/fascia` (#EEF5F8, azzurro) al posto del grigio;
+  - icona del regalo su un disco bianco (72px sul desktop, 56 su mobile);
+  - titolo in H1 (Amiri 36) sul desktop;
+  - una riga di prezzo, "Coupon da € 39 a persona", in blu grassetto: è il coupon serale dello shop;
+  - il link "Scegli il coupon regalo ›" diventa il pulsante pieno "SCEGLI IL COUPON" verso `/shop/` (su mobile a
+    tutta larghezza). È l'unico pulsante del riquadro, e dà alla seconda porta lo stesso peso dei PRENOTA.
+
