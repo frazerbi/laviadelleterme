@@ -118,13 +118,15 @@ rispetto alla bozza, dall'analisi sopra: la fascia "Prenota direttamente" ha i 6
 coupon?" c'è la colonna "Massaggi, Private SPA e pacchetti si prenotano per telefono o email"; il Mega Bonus riporta le date escluse.
 Il 2026-12-14 sono state applicate le priorità 1 e 2 della review (`design/review-figma/2026-12-14-shop-regala.md`):
 il link "Prenota direttamente" sotto l'intestazione, il rimando alle festività una volta sola sotto il selettore, e
-la nota delle card ridotta alla descrizione breve a 14px.
+la nota delle card ridotta alla descrizione breve a 14px. Poi anche gli altri punti, tranne quelli elencati come
+"non applicati" nella review. **Da confermare col cliente**: la riga ✓ "Accesso alle piscine e ai percorsi SPA".
 Restano come nella bozza: Gold per ultimo (confermato il 2026-12-14) e nome "Gold Ticket" (decisione aperta).
 L'opzione "Festività natalizie" del selettore si mostra **da fine novembre** (deciso il 2026-12-14; data esatta da
 fissare), non tutto l'anno.
 Componenti nuovi nella sezione `Regala` di Componenti: `Card ingresso` (Evidenza = Nessuna/Oro/Completo/Natale),
 `Selettore giorni`, `Card esperienza` (Layout = Verticale/Orizzontale). Font del Figma (Playfair/Open Sans), non
-Amiri/Mulish della bozza. Oro, rosso Natale e gli azzurri della fascia sono ancora valori fissi, non variabili.
+Amiri/Mulish della bozza. Dal 2026-12-14 oro, rosso Natale e gli azzurri della fascia sono variabili Figma (vedi la review dello
+shop); in `_colors.scss` vanno aggiunti all'implementazione. Il rosso Natale è ora il rosso di stato.
 
 ## Verifica dei dati (2026-12-09)
 

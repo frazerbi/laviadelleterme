@@ -195,8 +195,8 @@ dove oggi non c'è.
   - medio, 10px (`--lvdt-radius-md`): messaggi e righe, cioè notice, righe di tabella, voci di elenco.
   - grande, 12px (`--lvdt-radius-lg`): contenitori, cioè riepilogo ordine, card dei dati ordine, metodi di
     pagamento, riquadro CTA.
-- **Forme fuori scala**: pillola da 20px (badge di stato, chip dei dati di prenotazione, contatore dei codici) e il
-  cerchio del pallino di stato.
+- **Forme fuori scala**: pillola da 20px (badge di stato, chip dei dati di prenotazione, contatore dei codici), la
+  pillola piena del selettore dei giorni nello shop (proposta in Figma) e il cerchio del pallino di stato.
 - Bordi: 1px pieno nel colore del pulsante; bordo pieno dello stato sui notice, con 4px a sinistra.
 
 **The Three Radii Rule.** Fuori da Elementor un angolo arrotondato è sempre una delle tre taglie del tema, scelta

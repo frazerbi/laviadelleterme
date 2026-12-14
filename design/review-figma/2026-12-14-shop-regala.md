@@ -132,6 +132,44 @@ pulsanti in colonna, oppure "Lun–Ven / Tutti i giorni / Natale" più corti su 
 una fila lunga, e con il Gold per ultimo il confronto con la mezza giornata è lontano: su mobile il sottotitolo
 "Mezza giornata, anche in Svizzera" e il prezzo "come la mezza giornata" devono bastare da soli.
 
+## Applicati al Figma il 2026-12-14 (altri punti)
+
+Componenti (pagina `Componenti`):
+- `Card ingresso`: prima riga ✓ comune "Accesso alle piscine e ai percorsi SPA" (**testo da far confermare al
+  cliente**); pulsante "SCEGLI"; stili nuovi `Card/Titolo`, `Card/Sottotitolo`, `Card/Prezzo`, `Card/Nota`; la riga del
+  prezzo va a capo, così la nota del prezzo scende sotto quando non c'è spazio. Variante Oro: fondo bianco e bordo
+  `bordo/leggero` come le altre, resta solo il badge. Variante Natale: bordo e badge nel rosso di stato
+  (`bordo/natale` → `rosso/500`), il `#9B1C1C` non c'è più.
+- `Card esperienza`: stili `Card/Titolo piccolo` e `Card/Prezzo piccolo`, chip su `sfondo/grigio`.
+- `Selettore giorni`: niente ombra; le opzioni non scelte sono testo `testo/primario` senza sottolineatura.
+- Variabili nuove (Primitivi + Colori): `sfondo/fascia` (#EEF5F8), `sfondo/chip-brand` (#E6F1F6),
+  `testo/brand-scuro` (#00577A), `sfondo/grigio` (#F1F1F1, il Fondo Grigio di DESIGN.md), `sfondo/oro` (#B8912E),
+  `testo/su-oro` (#2B2000), `sfondo/natale` (#FFF8F7), `bordo/natale`. Il crema #FFFCF4 non serve più. In
+  `_colors.scss` si aggiungono quando lo shop si implementa.
+- Stile `Sottotitolo sezione` (Mulish 17/24).
+
+Schermate:
+- intestazione: "Lo acquisti oggi: chi lo riceve sceglie data e struttura. Il regalo perfetto per chi ami.";
+- sottotitolo degli ingressi: "Per 1 persona · Genova, Monterosa SPA e Saint-Vincent · prenotazione online
+  obbligatoria"; "Quando vuoi andare?" → "In che giorni?";
+- titoli di sezione tutti con lo stile `H1` (36/52);
+- prezzi nel formato WooCommerce ("€49,00", "da €180,00");
+- "SCEGLI" su tutte le card;
+- Gold "Tutti i giorni": sottotitolo "Weekend too: mezza giornata, anche in Svizzera";
+- card natalizie: la riga "Valido dal lunedì alla domenica" è passata nella nota, l'elenco ha le stesse righe delle
+  altre (Tamaro ✗). La parola "anche" nella nota resta **da verificare**;
+- card della stessa larghezza (305px);
+- massaggio: chip "Per 1 persona", "in una delle nostre strutture"; sottotitolo "Massaggi e suite private, su
+  prenotazione";
+- fascia "Prenota direttamente": tolti i 6 passi, testo centrato e bianco, raggio `raggio/lg`; alta 296px invece di
+  384;
+- "Hai già un coupon?": fondo `sfondo/grigio`, "Si apre su termegest.it" sotto "Prenota l'ingresso";
+- didascalia della scelta natalizia: "(visibile da fine novembre)".
+
+**Non applicati**, perché non sono lavoro di Figma o aspettano una decisione: un nome solo per le formule fra shop e
+form di prenotazione; intestazione senza foto (eccezione da scrivere in DESIGN.md, se voluta); testo alternativo
+delle foto; la schermata mobile.
+
 ## Prossimo passo
 
-Applicare al Figma le proposte che l'utente accetta, poi la versione mobile dello shop e della pagina prodotto coupon.
+La versione mobile dello shop e della pagina prodotto coupon.
