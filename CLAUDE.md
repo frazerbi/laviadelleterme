@@ -977,6 +977,27 @@ cambiano lì, nel Figma vanno aggiornati a mano. La pagina elenco `Strutture` ap
 le `Card destinazione` mostrano luogo, chiusure, età minima e "Prenota a … ›" (proprietà nascoste di default, quindi
 la home non cambia).
 
+**Famiglie** (proposta del 2026-12-14, **da approvare col cliente, niente codice finché non è approvata**). Regole date
+dal cliente: età minima Champoluc 1 anno (gratis fino ai 2 compiuti), Genova 5, Saint-Vincent 10 compiuti, sempre
+compiuti il giorno dell'ingresso e con documento d'identità; tariffa bambini fino a 13 anni compiuti. **Promo
+Famiglia**: in tutte e tre le strutture, il mercoledì dalle 15:00 i bambini entrano gratis se l'adulto prenota online
+la mezza giornata a prezzo pieno (€ 49 = categoria TermeGest `p1`, variazione 225); non con biglietti scontati, non
+nei festivi, prefestivi e vacanze di Natale. Oggi online si comprano solo gli ingressi adulti e i bambini vanno nelle
+note dell'ordine (arrivano a TermeGest nel campo `Note` di `setPrenotazione`). Nel Figma:
+- pagina `Prenota`, fila a y=5300: tre schermate del form con lo STEP 5 "Chi viene?" (numero bambini, età di ognuno
+  il giorno dell'ingresso, esito): Genova di mercoledì con la promo, Monterosa di sabato con un bambino a pagamento e
+  uno sotto i 2 anni, Saint-Vincent con un bambino di 8 anni bloccato (pulsante disabilitato);
+- `Componenti`, sezione `Famiglie (proposta 2026-12-14)`: `Riga bambino` (Valida / Sotto l'età), `Avviso famiglia`
+  (Promo famiglia / Da pagare in struttura / Età non sufficiente / Documento), `Banner Promo Famiglia` (una variante
+  per struttura, foto segnaposto = hero della struttura) e le icone `Icona/documento`, `Icona/attenzione`;
+- le tre pagine struttura hanno il banner subito dopo `Ingressi`;
+- il banner ha un colore suo, **`sfondo/famiglia`** (primitivo `pesca/50`, `#FCE6DC`), per distinguere le sezioni
+  per le famiglie dall'azzurro `sfondo/fascia` di "Regala un ingresso". L'utente l'ha scelto fra cinque proposte
+  (giallo sole, pesca, verde salvia, lilla, sabbia), che restano nel frame "Proposta colore famiglie – confronto" sulla
+  pagina `Strutture`. Il tema non ha ancora questo colore: va aggiunto a `scss/_colors.scss` quando si fa il codice.
+Da verificare prima del codice: se un mercoledì festivo TermeGest manda `p2` (allora l'esclusione è automatica) e se
+i bambini devono contare nella capienza della fascia.
+
 **I link del prototipo verso altre pagine non si possono fare**: Figma accetta un NAVIGATE solo verso un frame della
 stessa pagina. I link Prenota, Shop e Disponibilità (menu, pagine struttura, box regala) sono quindi azioni URL verso
 gli indirizzi veri del sito. Quelli del form usano `?struttura=…`, che il sito ancora non gestisce. I vecchi link del
