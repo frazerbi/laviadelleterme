@@ -33,6 +33,18 @@ già un coupon?" è discreto come chiede il principio 5. Nessuna ombra sulle car
      suo periodo;
    - la nota da 13px a 14px, come proposto per lo stile `Nota` su Prenota.
 
+   **Applicate al Figma il 2026-12-14 (priorità 1 e 2):**
+   - sotto l'intestazione, il testo `Link Prenota direttamente` (`4098:1243`), nello stile del link d'invito delle
+     pagine struttura: Amiri 26/38, blu, sottolineato;
+   - il suggerimento sotto il selettore ha una seconda riga, "Dal 24 dicembre al 6 gennaio valgono i biglietti delle
+     Festività natalizie", in "Lunedì – venerdì" e in "Tutti i giorni". La scelta "Festività natalizie" non cambia;
+   - la nota delle card è la descrizione breve del modello dati. Feriali: "Dal lunedì al venerdì, esclusi prefestivi
+     e festivi. Non vale dal 24 dicembre al 6 gennaio." Tutti i giorni: "Tutti i giorni. Non vale dal 24 dicembre al
+     6 gennaio." Sul Gold il periodo, 21 dicembre – 11 gennaio, è in grassetto, che la descrizione breve di
+     WooCommerce permette;
+   - nel componente `Card ingresso` la nota è passata da 13/24 a 14/21 su tutte e quattro le varianti, quindi anche
+     sulle card natalizie.
+
 3. **Mezza giornata e Gold stanno ai due capi della fila.** Sono i due biglietti da confrontare (stesso prezzo, una
    destinazione in più), ma stanno nella colonna 1 e nella 4. Proposta: ordinare per durata e prezzo, **Serale (39) ·
    Mezza giornata (49) · Gold (49) · Giornata intera (79)**.

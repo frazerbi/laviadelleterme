@@ -116,6 +116,9 @@ periodo escluso) dovrebbero venire da campi ACF o dalla descrizione breve, non d
 Fonte: `proposta-shop.html`, la versione mandata al cliente (testi, ordine delle card, foto). Differenze volute
 rispetto alla bozza, dall'analisi sopra: la fascia "Prenota direttamente" ha i 6 passi del form; nel box "Hai già un
 coupon?" c'è la colonna "Massaggi, Private SPA e pacchetti si prenotano per telefono o email"; il Mega Bonus riporta le date escluse.
+Il 2026-12-14 sono state applicate le priorità 1 e 2 della review (`design/review-figma/2026-12-14-shop-regala.md`):
+il link "Prenota direttamente" sotto l'intestazione, il rimando alle festività una volta sola sotto il selettore, e
+la nota delle card ridotta alla descrizione breve a 14px.
 Restano come nella bozza: Gold per ultimo (confermato il 2026-12-14) e nome "Gold Ticket" (decisione aperta).
 L'opzione "Festività natalizie" del selettore si mostra **da fine novembre** (deciso il 2026-12-14; data esatta da
 fissare), non tutto l'anno.
