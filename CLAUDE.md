@@ -986,7 +986,9 @@ nei festivi, prefestivi e vacanze di Natale. Oggi online si comprano solo gli in
 note dell'ordine (arrivano a TermeGest nel campo `Note` di `setPrenotazione`). Nel Figma:
 - pagina `Prenota`, fila a y=5300: tre schermate del form con lo STEP 5 "Chi viene?" (numero bambini, età di ognuno
   il giorno dell'ingresso, esito): Genova di mercoledì con la promo, Monterosa di sabato con un bambino a pagamento e
-  uno sotto i 2 anni, Saint-Vincent con un bambino di 8 anni bloccato (pulsante disabilitato);
+  uno sotto i 2 anni, Saint-Vincent con un bambino di 8 anni bloccato (pulsante disabilitato). Accanto, due casi in
+  cui la promo non vale benché sia mercoledì: festivo (2 giugno 2027, `p2`, "€ 84,00 da pagare in struttura" e il
+  perché) e fascia prima delle 15:00 (il riquadro invita a cambiare orario per far entrare gratis i bambini);
 - `Componenti`, sezione `Famiglie (proposta 2026-12-14)`: `Riga bambino` (Valida / Sotto l'età), `Avviso famiglia`
   (Promo famiglia / Da pagare in struttura / Età non sufficiente / Documento), `Banner Promo Famiglia` (una variante
   per struttura, foto segnaposto = hero della struttura) e le icone `Icona/documento`, `Icona/attenzione`;
@@ -995,8 +997,10 @@ note dell'ordine (arrivano a TermeGest nel campo `Note` di `setPrenotazione`). N
   per le famiglie dall'azzurro `sfondo/fascia` di "Regala un ingresso". L'utente l'ha scelto fra cinque proposte
   (giallo sole, pesca, verde salvia, lilla, sabbia), che restano nel frame "Proposta colore famiglie – confronto" sulla
   pagina `Strutture`. Il tema non ha ancora questo colore: va aggiunto a `scss/_colors.scss` quando si fa il codice.
-Da verificare prima del codice: se un mercoledì festivo TermeGest manda `p2` (allora l'esclusione è automatica) e se
-i bambini devono contare nella capienza della fascia.
+Confermato dall'utente il 2026-12-14: nei festivi e prefestivi TermeGest dà alle fasce la categoria `p2` anche di
+mercoledì, quindi l'esclusione è automatica (niente calendario delle feste nel codice), e la categoria decide anche la
+tariffa dei bambini (`p1` 29,50, `p2` 42, `pm` 59, `p3` 59,50, `p4` 72, `v3` 25, `v4` 39). I bambini **non** contano
+nei posti della fascia: non entrano nel controllo di disponibilità, solo nella nota per lo staff.
 
 **I link del prototipo verso altre pagine non si possono fare**: Figma accetta un NAVIGATE solo verso un frame della
 stessa pagina. I link Prenota, Shop e Disponibilità (menu, pagine struttura, box regala) sono quindi azioni URL verso
