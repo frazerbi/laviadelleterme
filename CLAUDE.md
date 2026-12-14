@@ -181,23 +181,18 @@ per …" is success, "ATTENZIONE: n/n codici NON sincronizzati" carries TermeGes
 unrecognised code block), and "ERRORE: Nessun codice per … - setVenduto non inviato" means WC License Delivery gave the
 item nothing.
 
-**"Sincronizzati" means only that no SOAP fault came back — open bug, waiting for TermeGest's answer.** `TermeGest_API::set_venduto()`
-returns `status => true` for any answer without an exception. `SetVendutoResult` is a free string, though, and neither
-the service pages (`setinfo.asmx`) nor the WSDL say which value means "sold": the WSDL has no `documentation` at all,
-checked 2026-12-10. If TermeGest refused a code with a text answer instead of a fault, it would be counted as sold, and
-on a booking line `setPrenotazione` would go out anyway. **Guessing the success value is worse than the bug**: a wrong
-guess would turn every real sale into an error and stop all bookings in production.
-
-Since 2026-12-10 the success notes end with " - risposta TermeGest: "…" ×n", and the same line goes to the WooCommerce
-log `termegest-setvenduto`. Behaviour is unchanged.
-
-**What the real orders show (2026-12-11):** 57 production notes since 2026-12-10, every one of them in the form
-`codice: … - prezzo: … - nome: … (email) - AGGIORNATI: 1`, and no "NON sincronizzati". So "AGGIORNATI: 1" is
-the success value, but **no refusal has ever been seen**, so nobody knows what one looks like (a fault? "AGGIORNATI: 0"?
-another text?). **The user asked TermeGest's developers directly** on 2026-12-11, about the success and failure answers,
-a code sent twice, and how stable the format is. **Don't add the check to `set_venduto()` until they answer.** Then
-status becomes "the answer matches the success value", and the diagnostic can go. The notes hold the customer's name
-and email: when querying them, print only the tail of the answer, never whole rows.
+**"Sincronizzati" means TermeGest answered `AGGIORNATI: 1` (since 2026-12-14).** `SetVendutoResult` is a free
+string, and neither `setinfo.asmx` nor its WSDL documents it. TermeGest's developers gave the format on 2026-12-14
+(server side it is a `String.Format`): `codice: … - prezzo: … - nome: … (email) - AGGIORNATI: <n>`, where `n` is the
+number of rows the UPDATE marked as sold. **Only 1 is success.** 0 means the code was not found or was already sold
+(so a code sent twice comes back 0), and more than 1 is an error too. `TermeGest_API::parse_venduto_result()` applies
+this. An answer without `AGGIORNATI: <n>` also counts as a failure. Until then `set_venduto()` returned `status =>
+true` for any answer without a SOAP fault, so a refusal would have been counted as sold, and on a booking line
+`setPrenotazione` would have gone out anyway. Now a failed code lands in "ATTENZIONE … NON sincronizzati" / "Errori sync"
+with the reason and TermeGest's own answer, and its `setPrenotazione` is not sent. The 2026-12-10 diagnostic (the
+" - risposta TermeGest: …" tail on the success notes and the `termegest-setvenduto` log) was removed with it: 57
+production answers had all been `AGGIORNATI: 1`. `call_with_retry()` retries only cURL errors 5/6/7 (before sending),
+so a retry can't produce a false "already sold" 0.
 
 ### Out-of-stock codes must not crash the checkout
 

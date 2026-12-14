@@ -307,7 +307,7 @@ class TermeGest_API {
      * @param float $prezzo Prezzo
      * @param string $nome Nome cliente
      * @param string $email Email cliente
-     * @return string Risultato operazione
+     * @return array{status: bool, message: string}
      */
     public function set_venduto(string $codice, float $prezzo, string $nome, string $email): array {
         if (self::is_simulated()) {
@@ -335,12 +335,47 @@ class TermeGest_API {
                 )
             ));
 
-            return [
-                'status' => true,
-                'message' => (string) $response->getSetVendutoResult(),
-            ];
+            return self::parse_venduto_result((string) $response->getSetVendutoResult());
         } catch (Exception $exception) {
             return ['status' => false, 'message' => $exception->getMessage()];
         }
+    }
+
+    /**
+     * Interpreta la risposta di setVenduto.
+     *
+     * SetVendutoResult e' una stringa libera; il formato l'hanno dato gli
+     * sviluppatori di TermeGest il 2026-12-14 (lato loro e' uno String.Format):
+     *   "codice: … - prezzo: … - nome: … (email) - AGGIORNATI: <n>"
+     * dove n e' il numero di righe toccate dall'UPDATE che segna il codice come
+     * venduto. Solo 1 e' un successo: 0 vuol dire codice non trovato o gia'
+     * venduto, piu' di 1 e' comunque un errore. Una risposta senza
+     * "AGGIORNATI: <n>" non e' un successo: prima di questo controllo veniva
+     * contata come tale, e su una riga con prenotazione faceva partire
+     * setPrenotazione.
+     *
+     * @return array{status: bool, message: string}
+     */
+    public static function parse_venduto_result(string $result): array {
+        $result = trim($result);
+
+        if (!preg_match('/AGGIORNATI:\s*(-?\d+)\s*$/', $result, $matches)) {
+            return [
+                'status' => false,
+                'message' => 'risposta non riconosciuta: "' . ('' === $result ? '(vuota)' : mb_substr($result, 0, 200)) . '"',
+            ];
+        }
+
+        $rows = (int) $matches[1];
+
+        if (1 === $rows) {
+            return ['status' => true, 'message' => $result];
+        }
+
+        $reason = 0 === $rows
+            ? 'codice non trovato o gia\' venduto'
+            : sprintf('%d righe aggiornate invece di 1', $rows);
+
+        return ['status' => false, 'message' => $reason . ' - ' . $result];
     }
 }

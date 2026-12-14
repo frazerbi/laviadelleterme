@@ -115,14 +115,13 @@ class Booking_TermeGest_Sync {
         $price_per_code = $this->calculate_price_per_code($item, $item->get_quantity());
         
         // Invia codici
-        $results = array('venduto_success' => 0, 'venduto_error' => 0, 'venduto_messages' => array(), 'venduto_responses' => array());
+        $results = array('venduto_success' => 0, 'venduto_error' => 0, 'venduto_messages' => array());
         
         foreach ($codes as $index => $code) {
             $venduto_result = $this->send_venduto($code, $price_per_code, $customer['name'], $customer['email']);
 
             if ($venduto_result['status']) {
                 $results['venduto_success']++;
-                $results['venduto_responses'][] = $venduto_result['message'];
             } else {
                 $results['venduto_error']++;
                 $results['venduto_messages'][] = $venduto_result['message'];
@@ -163,7 +162,6 @@ class Booking_TermeGest_Sync {
             'venduto_success' => 0,
             'venduto_error' => 0,
             'venduto_messages' => array(),
-            'venduto_responses' => array(),
             'prenotazione_success' => 0,
             'prenotazione_error' => 0
         );
@@ -185,7 +183,6 @@ class Booking_TermeGest_Sync {
 
             if ($venduto_result['status']) {
                 $results['venduto_success']++;
-                $results['venduto_responses'][] = $venduto_result['message'];
                 
                 // STEP 2: setPrenotazione
                 if ($has_prenotazione_function) {
@@ -220,8 +217,9 @@ class Booking_TermeGest_Sync {
      */
     private function send_venduto($code, $price, $customer_name, $customer_email) {
         try {
-            // set_venduto ritorna array{status, message}: in caso di eccezione SOAP
-            // status e' false e message contiene l'errore TermeGest.
+            // set_venduto ritorna array{status, message}: status e' true solo se
+            // TermeGest risponde "AGGIORNATI: 1" (TermeGest_API::parse_venduto_result());
+            // altrimenti message contiene il motivo o l'errore SOAP.
             return skianet_termegest_set_venduto(
                 $code,
                 $price,
@@ -307,24 +305,6 @@ class Booking_TermeGest_Sync {
     }
 
     /**
-     * Risposte di setVenduto in forma leggibile per la nota dell'ordine:
-     * ' - risposta TermeGest: "OK" ×2, "(vuota)"'. Stringa vuota se non ce ne sono.
-     */
-    private function format_venduto_responses(array $responses): string {
-        if (empty($responses)) {
-            return '';
-        }
-
-        $parts = array();
-        foreach (array_count_values(array_map('strval', $responses)) as $response => $count) {
-            $text = '' === trim((string) $response) ? '(vuota)' : mb_substr(trim((string) $response), 0, 200);
-            $parts[] = '"' . $text . '"' . ($count > 1 ? ' ×' . $count : '');
-        }
-
-        return ' - risposta TermeGest: ' . implode(', ', array_slice($parts, 0, 5));
-    }
-
-    /**
      * Log risultati sync
      */
     private function log_sync_results($order, $item, $results, $is_booking) {
@@ -335,23 +315,6 @@ class Booking_TermeGest_Sync {
             $error_detail = ' - TermeGest: ' . implode(' | ', array_slice($messages, 0, 3));
         }
 
-        // Testo restituito da TermeGest per i setVenduto contati come riusciti.
-        // DIAGNOSTICO, dal 2026-12-10: set_venduto() da' status true a ogni
-        // risposta senza eccezione SOAP, ma SetVendutoResult e' una stringa
-        // libera e la documentazione del servizio non dice quale valore
-        // significa "venduto". Finche' non lo si sa, un rifiuto scritto come
-        // testo verrebbe contato come successo (e farebbe partire
-        // setPrenotazione). Qui la risposta si registra soltanto, senza cambiare
-        // il comportamento: letto il valore di successo su ordini veri, il
-        // controllo va spostato in TermeGest_API::set_venduto().
-        $response_detail = $this->format_venduto_responses($results['venduto_responses'] ?? array());
-        if ('' !== $response_detail && function_exists('wc_get_logger')) {
-            wc_get_logger()->info(
-                sprintf('Ordine %d, %s: setVenduto%s', $order->get_id(), $item->get_name(), $response_detail),
-                array('source' => 'termegest-setvenduto')
-            );
-        }
-
         if ($is_booking) {
             // Risultati con prenotazione
             $total_venduto = $results['venduto_success'] + $results['venduto_error'];
@@ -360,11 +323,10 @@ class Booking_TermeGest_Sync {
             if ($results['venduto_success'] > 0) {
                 $order->add_order_note(
                     sprintf(
-                        'TermeGest setVenduto: %d/%d codici sincronizzati per %s%s',
+                        'TermeGest setVenduto: %d/%d codici sincronizzati per %s',
                         $results['venduto_success'],
                         $total_venduto,
-                        $item->get_name(),
-                        $response_detail
+                        $item->get_name()
                     )
                 );
             }
@@ -399,11 +361,10 @@ class Booking_TermeGest_Sync {
             if ($results['venduto_success'] > 0) {
                 $order->add_order_note(
                     sprintf(
-                        'TermeGest: %d/%d codici sincronizzati per %s%s',
+                        'TermeGest: %d/%d codici sincronizzati per %s',
                         $results['venduto_success'],
                         $total,
-                        $item->get_name(),
-                        $response_detail
+                        $item->get_name()
                     )
                 );
             }
