@@ -239,3 +239,48 @@ del regalo sia in Home subito sotto la testata: un secondo pulsante nell'header 
 - se gli ingressi sono davvero contingentati ("Tranquillità garantita");
 - se tenere orari e prezzi anche nella pagina Contatti;
 - una foto con mare e montagna, o delle tre strutture, per la testata della Home.
+
+## Applicati al Figma il 2026-12-14 (solo Home desktop)
+
+Su richiesta dell'utente ("applica tutte le modifiche", poi "fermati alla fine della home"). **Chi siamo, Contatti e
+la Home mobile non sono ancora stati toccati**: restano le proposte sopra.
+
+**Componenti nuovi** (pagina `Componenti`):
+- **`Porta`** (`4158:2870`, sezione `Sezioni`): `Tipo = Prenota / Regala` × `Formato = Desktop / Mobile`. Fondo
+  `sfondo/fascia`, raggio `raggio/lg`, icona su disco bianco (calendario / regalo), titolo, testo, prezzo in blu, un
+  pulsante. PRENOTA va a `/prenota/`, SCEGLI IL COUPON a `/shop/`. Nella variante Desktop il pulsante sta fuori dal
+  blocco di testo, che cresce: affiancate in FILL, le due porte hanno i pulsanti alla stessa altezza.
+- **`Scheda contatto struttura`** (`4158:2871`, sezione `Strutture`): mappa, nome, indirizzo, telefono, chiusure ed età,
+  "Orari e prezzi ›" e "Prenota a … ›". Proprietà `Nome`, `Indirizzo`, `Telefono`, `Info`, `Mappa`, `Link prenota`.
+  Pronta per la pagina Contatti, non ancora usata.
+
+**Componenti modificati** (valgono ovunque sono usati):
+- `Card destinazione`: titolo in `Card/Titolo` (Amiri Bold 27) invece di `H1`, quindi più piccolo di "Destinazioni".
+  Cambia anche la pagina elenco Strutture e il carosello mobile.
+- `Destinazioni`: nomi lunghi, testo di Monterosa senza "regalo perfetto", `Dettagli` e `Link prenota` accesi; SCOPRI
+  porta alla pagina della struttura, "Prenota a … ›" al form con `?struttura=`. Cambia anche Chi siamo.
+- `Footer`: ragione sociale in `Paragrafo grassetto`, le quattro colonne allineate in alto (gli indirizzi erano
+  posizionati a mano), FAQ fra i link, "© 2026 Terme Shop S.r.l. a socio unico…", "Valle d'Aosta"; footer più basso
+  (731px invece di 813). `Footer mobile`: copyright e "Valle d'Aosta".
+- `Newsletter`: titolo "Iscriviti alla newsletter: promozioni e novità", etichette bianche visibili, Nome e Cognome
+  affiancati, Email sotto a tutta larghezza, in auto-layout. `Newsletter mobile`: stesso titolo, etichette, ordine
+  Nome, Cognome, Email. Se il blocco resti in Home lo decide il cliente (vedi sopra).
+
+**Home desktop** (`1:2`), ora in auto-layout come le pagine struttura (Menù, testata, `Contenuto` con padding 80 e
+spazio 120, newsletter, footer); tolti i rettangoli nascosti "Nuovo" e "Vecchio":
+- testata `Layout=Struttura` con il sottotitolo "Tre SPA fra Liguria e Valle d'Aosta, un solo biglietto" e un a capo
+  dopo i due punti. La foto è tagliata in alto (riempimento `CROP`): restano cielo, montagne e alberi, e la ringhiera
+  esce dall'inquadratura. **Si perde la piscina**: se il cliente ha una foto con mare e montagna, o delle tre
+  strutture, va messa qui;
+- subito sotto, `Due porte`: le due istanze Desktop di `Porta`, affiancate;
+- il paragrafo d'apertura, largo 800px, Amiri 26/38 come le introduzioni delle strutture, un solo grassetto: "Ti
+  diamo il benvenuto alla Via delle Terme: dalle Alpi della Valle d'Aosta al mare della Liguria, tre centri benessere
+  con un solo biglietto. Ambienti pensati per le famiglie e per chi cerca un weekend di relax in coppia." Tolto "il
+  primo gruppo del wellness italiano";
+- la fascia è la stessa delle strutture, con tre `Punto di forza`: "Un coupon, tre strutture", "Prenoti e paghi
+  online", "Tranquillità garantita". Il link d'invito è un'azione URL verso `/prenota/`;
+- `Destinazioni` dentro i 1280px.
+
+**Restano aperti sulla Home desktop**: il titolo va su tre righe ("ora." da sola), perché il blocco dei testi della
+variante `Struttura` è largo 800px; i pulsanti SCOPRI delle card non stanno alla stessa altezza quando le descrizioni
+hanno lunghezze diverse (succede anche nella pagina elenco).
