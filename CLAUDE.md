@@ -878,6 +878,12 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
   scende sotto il testo.
 - `Riepilogo carrello`: il riquadro "Totale carrello".
 - Menu, footer, newsletter e il blocco Destinazioni, che erano gia' componenti.
+- `Newsletter` e `Newsletter mobile` (dal 2026-12-14, review `design/review-figma/2026-12-14-newsletter.md`):
+  set con `Stato` = Default / Invio / Errore / Errore servizio / Conferma inviata / Già iscritto, fondo
+  `sfondo/grigio`, pulsante blu, Nome e Cognome facoltativi affiancati anche su mobile + Email, casella con il testo di
+  `LAVIADELLETERME_NEWSLETTER_TESTO`. **Sul sito il form non esiste ancora**: deciso che chi non ha un account si
+  iscrive su MailUp con double opt-in (`confirm=1` solo per questo form), perché il sito non ha dove salvare il suo
+  consenso.
 - `Mini carrello`, nella sezione Navigazione accanto al `Menù`: il pannello laterale del Menu Cart
   (`features/global/mini-cart.css`). Accanto c'e' l'esempio "mini carrello aperto sopra una pagina", con il velo.
 - Sezione `Account e checkout`: `Badge stato` (come `.booking-status`), `Voce menu account`, `Campo con etichetta`,
