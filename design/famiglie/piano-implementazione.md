@@ -218,6 +218,15 @@ In Elementor, più `scss/`, a mano sul sito.
   - **(b)** il banner esce subito e porta al form normale, con il testo che invita a scegliere un mercoledì dalle
     15:00. Il link si aggiorna quando arriva il lavoro sulla pagina Prenota.
 
+## Da rivedere (segnato il 2026-12-14 per il 2026-12-15)
+
+- **La pagina prodotto che si apre dopo il form di prenotazione**, sia normale (Figma `Prenotazione – pagina
+  prodotto`) sia con la Promo Famiglia (`Famiglie – pagina prodotto con Promo Famiglia`). Mancano il **testo
+  descrittivo del prodotto** e le **condizioni di vendita** del biglietto: oggi ci sono solo frase, prezzo, riepilogo
+  e pulsante. Va ridisegnata nel Figma prima di toccare `Booking_Redirect`. Probabile fonte dei testi: descrizione
+  breve del prodotto e ACF `condizioni_vendita_pdf`, già decisi per la PDP coupon (vedi memoria "Bozza layout
+  pagina shop").
+
 ## Fuori da questo lavoro
 
 - Il form che accetta `?struttura=` e la pagina `/prenota/` nuova: progetto Prenota, in CLAUDE.md.
