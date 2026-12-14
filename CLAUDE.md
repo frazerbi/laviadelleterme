@@ -963,8 +963,8 @@ la stessa sequenza:
    - a sinistra (360px) gli orari raggruppati per fascia in `Riga tabella`, una nota e l'età minima in grassetto;
    - a destra "Prezzi degli ingressi", una tabella di `Riga prezzi` (varianti Intestazione, Gruppo, Riga): Mezza
      giornata e Serale, adulti e bambini fino a 13 anni, colonne Lun – ven · Sab, dom e festivi · 24 dic – 6 gen.
-     Sotto "Extra e noleggi" in due colonne di `Riga tabella` e, a Genova e Monterosa, la striscia grigia "Promo
-     famiglia" con il link "Prenota un mercoledì ›". La versione mobile di Genova ha ancora le vecchie tabelle
+     Sotto "Extra e noleggi" in due colonne di `Riga tabella` e, in tutte e tre le strutture (Saint-Vincent dal
+     2026-12-14), la striscia grigia "Promo famiglia" con il link "Prenota un mercoledì ›". La versione mobile di Genova ha ancora le vecchie tabelle
 6. barra `Prenota`: pulsante "PRENOTA A …" e una riga con chiusure ed età minima
 7. "Come raggiungerci", con indirizzo, form di contatto (etichette visibili, campi bianchi con bordo) e mappa (un segnaposto)
 
@@ -992,11 +992,33 @@ note dell'ordine (arrivano a TermeGest nel campo `Note` di `setPrenotazione`). N
 - `Componenti`, sezione `Famiglie (proposta 2026-12-14)`: `Riga bambino` (Valida / Sotto l'età), `Avviso famiglia`
   (Promo famiglia / Da pagare in struttura / Età non sufficiente / Documento), `Banner Promo Famiglia` (una variante
   per struttura, foto segnaposto = hero della struttura) e le icone `Icona/documento`, `Icona/attenzione`;
-- le tre pagine struttura hanno il banner subito dopo `Ingressi`;
+- le tre pagine struttura hanno il banner subito dopo `Ingressi`, con quattro condizioni (mercoledì dalle 15:00 senza
+  festivi; non con coupon regalo, Gold Ticket o altre promo; età minima della struttura; documento). Lo stesso giorno
+  le pagine sono state allineate al banner: età "compiuti" ovunque, Monterosa "gratis fino a 2 anni" (la striscia
+  Promo famiglia diceva "dai 3 anni"), nota prezzi "i bambini si indicano nel modulo di prenotazione e pagano in
+  struttura". Le schermate adulti di `Prenota` hanno lo STEP 5 "Chi viene?" con Bambini a 0;
 - il banner ha un colore suo, **`sfondo/famiglia`** (primitivo `pesca/50`, `#FCE6DC`), per distinguere le sezioni
   per le famiglie dall'azzurro `sfondo/fascia` di "Regala un ingresso". L'utente l'ha scelto fra cinque proposte
   (giallo sole, pesca, verde salvia, lilla, sabbia), che restano nel frame "Proposta colore famiglie – confronto" sulla
   pagina `Strutture`. Il tema non ha ancora questo colore: va aggiunto a `scss/_colors.scss` quando si fa il codice.
+**La promo segue l'ordine fino in fondo** (deciso il 2026-12-14; "bambini" sempre al plurale, nessun limite di un
+bambino per adulto). Nel Figma:
+- `Condizioni Promo Famiglia`, componente nella sezione Famiglie: il testo delle condizioni, uguale ovunque;
+- `Prenota` → "Famiglie – pagina prodotto con Promo Famiglia" (riepilogo con adulti, bambini e condizioni);
+- `Carrello, checkout e account` → "Carrello – prenotazione con Promo Famiglia" e il frame "Promo Famiglia: cosa
+  arriva a chi" (x=14400).
+
+Il frame descrive i dati che seguono l'ordine:
+- **cliente**: email di conferma con la riga Bambini, le condizioni e l'avviso documento;
+- **struttura**: nota fissa nel campo `Note` di `setPrenotazione` su **ogni** codice adulto, per esempio
+  `PROMO FAMIGLIA – 2 BAMBINI GRATIS (6, 9 anni) – … – ordine #…`, con la nota del cliente in coda;
+- **staff**: meta sulla riga d'ordine (bambini, età, promo, versione delle condizioni) e una nota privata
+  dell'ordine;
+- **checkout**: nessuna casella in più. Quando c'è la promo, la frase dei termini cita anche le sue condizioni.
+
+Confermato dall'utente lo stesso giorno: il sito **non** manda email alle strutture, ci pensa TermeGest se serve; il
+campo `Note` di TermeGest ha limiti alti, quindi la nota non va accorciata.
+
 Confermato dall'utente il 2026-12-14: nei festivi e prefestivi TermeGest dà alle fasce la categoria `p2` anche di
 mercoledì, quindi l'esclusione è automatica (niente calendario delle feste nel codice), e la categoria decide anche la
 tariffa dei bambini (`p1` 29,50, `p2` 42, `pm` 59, `p3` 59,50, `p4` 72, `v3` 25, `v4` 39). I bambini **non** contano
