@@ -908,6 +908,9 @@ la stessa sequenza:
    nome della struttura, il luogo come sottotitolo e il pulsante "PRENOTA A …". Le altre pagine usano
    `Layout=Centrato`
 2. introduzione e link "> Prenota la tua giornata a …"
+   - `Ingressi`: "Prenota il tuo ingresso a …", tre `Card prenota ingresso` (Mezza giornata, Giornata intera,
+     Serale) con prezzo e "PRENOTA" verso il form con `?struttura=…&ingresso=4h|giornaliero|serale`. Sono
+     prenotazioni in quella struttura, non coupon. € 79/89 della giornata intera sono ricavati, da confermare
 3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra e un link "Scopri di più ›"
 4. `Box regala un ingresso`: il coupon vale in tutte e tre le strutture, link allo shop. Ha sostituito le due card
    "Coupon Ingressi" con la forchetta di prezzo

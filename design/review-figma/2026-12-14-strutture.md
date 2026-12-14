@@ -301,3 +301,29 @@ attaccato in centro". `Hero di pagina` è diventato un set di varianti con la pr
 Su Saint-Vincent il luogo cade sulla ringhiera bianca della terrazza e si legge meno che sulle altre due: sul sito va
 scelto un taglio della foto che metta in basso a sinistra una zona più scura. In CSS l'alone è un
 `radial-gradient` in `rgba(0, 65, 97, .6)` che sfuma a trasparente, dietro il blocco dei testi.
+
+## Sezione "Prenota il tuo ingresso" (2026-12-14)
+
+Chiesta dall'utente: alla pagina della struttura mancavano i biglietti principali da comprare direttamente. Scelta
+dall'utente fra tre strade: **prenotazione in quella struttura** (non coupon dallo shop, non le due cose nella stessa
+card). Il box `Box regala un ingresso` resta come seconda porta.
+
+- Nuovo componente **`Card prenota ingresso`** (`4124:1421`, sezione `Strutture` di `Componenti`), con la stessa forma
+  di `Card ingresso` dello shop: nome, sottotitolo, prezzo con nota, durata, tre righe ✓/✗ (istanze esposte), una
+  nota e "PRENOTA". Proprietà `Nome`, `Sottotitolo`, `Prezzo`, `Nota prezzo`, `Durata`, `Nota`.
+- Sezione `Ingressi` subito dopo l'introduzione, sulle tre pagine: "Prenota il tuo ingresso a …", "Prezzi a persona.
+  Scegli l'ingresso, poi il giorno e l'orario.", tre card alte uguali:
+  - **Mezza giornata**, € 49 dal lunedì al venerdì, 4 ore. Nota: sabato, domenica e festivi € 59; dal 24 dicembre al
+    6 gennaio € 65;
+  - **Giornata intera**, € 79 dal lunedì al venerdì, "Tutto il giorno" ("Fino alle 18" a Saint-Vincent), kit e piatto
+    light compresi. Nota: mezza giornata + supplemento All Inclusive (€ 30), sabato, domenica e festivi € 89;
+  - **Serale**, € 39 tutti i giorni, 3 ore. Nota: dal 24 dicembre al 6 gennaio € 45.
+- "PRENOTA" porta a `/prenota/prenota-e-acquista/?struttura=…&ingresso=4h|giornaliero|serale`, le chiavi di
+  `Booking_Handler::$ticket_types`. Il form oggi non legge né `struttura` né `ingresso`.
+
+**Da confermare col cliente:**
+- **€ 79 e € 89 della giornata intera sono ricavati**, non letti: € 49/59 + il supplemento All Inclusive di € 30
+  delle tariffe. Il prezzo vero lo decide la categoria TermeGest (p3/p4) del giorno.
+- Nella giornata intera manca il prezzo di Natale, che non si ricava dalle tariffe.
+- I nomi: qui e nello shop "Mezza giornata / Giornata intera / Serale", nel form "4 Ore / Giornaliero / Serale".
+
