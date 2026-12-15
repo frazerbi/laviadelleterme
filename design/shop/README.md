@@ -395,7 +395,9 @@ gli spazi di "Prenota e acquista". Contenitore "Intestazione": padding 104/88 (m
 **Richieste del cliente** (2026-12-15), fatte sul sito e nel Figma:
 - "Pernottamento", non "Hotel": la card è "Pernottamento + ingresso alle terme", come il titolo del prodotto. L'indirizzo
   resta `/shop/hotel-ingressi-terme-2-persone/`;
-- ✓ e ✗ bianche su un disco verde o rosso (22px, 20 su mobile), tutto da CSS: nei widget restano le stesse icone.
+- ✓ e ✗ bianche su un disco verde o rosso, tutto da CSS: nei widget restano le stesse icone. I dischi erano da 22px e
+  nei colori di stato; lo stesso giorno l'utente li ha alleggeriti: 16px, verde `#4A9672` (`c.$included`) e rosso `#C45A5A`
+  (`c.$excluded`). Nel Figma il confronto fra le sei versioni è il frame `4227:1675`, pagina `Regala`.
 
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto

@@ -170,23 +170,23 @@
   line-height: 24px;
 }
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon {
-  flex: 0 0 22px;
+  flex: 0 0 16px;
   justify-content: center;
-  padding-top: 1px;
+  padding-top: 4px;
 }
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon svg {
   box-sizing: border-box;
-  width: 22px;
-  height: 22px;
-  padding: 5px;
+  width: 16px;
+  height: 16px;
+  padding: 4px;
   border-radius: 50%;
   fill: #fff;
 }
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon .e-fas-check {
-  background-color: c.$green;
+  background-color: c.$included;
 }
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon .e-fas-times {
-  background-color: c.$red;
+  background-color: c.$excluded;
 }
 
 .card-ingresso .card-ingresso__nota {
@@ -441,12 +441,7 @@
     line-height: 20px;
   }
   .card-ingresso .card-ingresso__voci .elementor-icon-list-icon {
-    flex-basis: 20px;
-    padding-top: 0;
-  }
-  .card-ingresso .card-ingresso__voci .elementor-icon-list-icon svg {
-    width: 20px;
-    height: 20px;
+    padding-top: 2px;
   }
 
   .card-esperienza .card-esperienza__foto img {
