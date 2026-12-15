@@ -11,18 +11,21 @@
    sotto le regole per-elemento (0,4,0): quello che si imposta
    nell'editor vince.
    ============================================================ */
-/* ---- Selettore dei giorni (widget Schede) ---- */
+/* ---- Selettore dei giorni (widget Schede) ----
+   Bordo e raggio sono quelli dei pulsanti del tema (1px, --lvdt-radius-sm); il padding
+   delle voci, nel widget, è quello del pulsante compatto dei notice. */
 .selettore-giorni .e-n-tabs > .e-n-tabs-heading {
   align-self: center;
   max-width: 100%;
-  padding: 6px;
+  padding: 4px;
   background-color: #fff;
-  border: 2px solid var(--lvdt-button-bg);
-  border-radius: 999px; /* pillola: forma, fuori dalla scala dei raggi */
+  border: 1px solid var(--lvdt-button-bg);
+  border-radius: var(--lvdt-radius-sm);
 }
 
 .selettore-giorni .e-n-tabs-heading .e-n-tab-title {
-  min-height: 52px;
+  min-height: 44px;
+  line-height: 24px;
 }
 
 /* Ogni etichetta ha la versione lunga e quella corta per mobile. */
@@ -33,9 +36,9 @@
 /* ---- Card ingresso ---- */
 .card-ingresso.e-con {
   --padding-top: 28px;
-  --padding-right: 24px;
-  --padding-bottom: 24px;
-  --padding-left: 24px;
+  --padding-right: 20px;
+  --padding-bottom: 20px;
+  --padding-left: 20px;
   --gap: 16px;
   --row-gap: 16px;
   --border-radius: var(--lvdt-radius-lg);
@@ -47,28 +50,33 @@
   color: #424242;
 }
 
+/* In evidenza ma non in blu: indica un'azione e la card sembrava selezionata. */
 .card-ingresso.card-ingresso--completo {
-  border: 2px solid var(--lvdt-button-bg);
+  border: 1px solid #42acb8;
+}
+
+.card-ingresso.card-ingresso--gold {
+  border: 1px solid #b8912e;
 }
 
 .card-ingresso.card-ingresso--natale {
   background-color: #fff8f7;
-  border: 2px solid #c81e1e;
+  border: 1px solid #c81e1e;
 }
 
 /* Badge a cavallo del bordo. */
 .card-ingresso .card-ingresso__badge {
   position: absolute;
   top: -14px;
-  left: 22px;
+  left: 18px;
   width: auto;
 }
 
 .card-ingresso .card-ingresso__badge .elementor-heading-title {
   padding: 5px 12px;
   border-radius: 999px;
-  background-color: var(--lvdt-button-bg);
-  color: #fff;
+  background-color: #42acb8;
+  color: #fff; /* scelto dall'utente: 2,7:1 sul turchese, 2,9:1 sull'oro */
   font-family: var(--lvdt-button-font);
   font-size: 12px;
   font-weight: 700;
@@ -79,7 +87,6 @@
 
 .card-ingresso--gold .card-ingresso__badge .elementor-heading-title {
   background-color: #b8912e;
-  color: #2b2000;
 }
 
 .card-ingresso--natale .card-ingresso__badge .elementor-heading-title {
@@ -323,7 +330,7 @@
 .card-ingresso .elementor-widget-button .elementor-button,
 .card-esperienza .elementor-widget-button .elementor-button,
 .prenota-direttamente .elementor-widget-button .elementor-button {
-  padding: 10px 27px;
+  padding: 0.55rem 1.25rem 0.65rem; /* il pulsante compatto del tema (wc-notices.scss) */
   font-size: 14px;
   line-height: 24px;
   letter-spacing: 0.1em;
@@ -382,7 +389,6 @@
 @media (max-width: 767px) {
   .selettore-giorni .e-n-tabs > .e-n-tabs-heading {
     align-self: stretch;
-    padding: 4px;
   }
   .selettore-giorni .e-n-tabs-heading .e-n-tab-title {
     flex: 1 1 0;

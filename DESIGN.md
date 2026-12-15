@@ -262,7 +262,8 @@ hamburger a destra, menu a tutto schermo.
   anche sul focus, e al focus il testo bianco finisce sul fondo bianco dell'hover.
 
 ### Don't:
-- **Don't** usare il turchese (#42ACB8) per pulsanti o link: è solo il fondo della fascia di chiusura.
+- **Don't** usare il turchese (#42ACB8) per pulsanti o link: è il fondo della fascia di chiusura e, nello shop, il bordo
+  e il badge della card "Il più completo".
 - **Don't** aggiungere ombre a componenti nuovi né estendere l'alone `0 0 10px rgba(0,0,0,0.15)` oltre le card che lo
   hanno già.
 - **Don't** usare Playfair Display o Open Sans sul sito: nel Figma sostituiscono Amiri e Muli, che sono i font veri.

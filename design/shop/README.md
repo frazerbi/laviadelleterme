@@ -330,8 +330,7 @@ negozio", esclusa la ricerca prodotti). "Shop_ita" (215) non è toccato e resta 
 pagina di prima basta togliere la condizione al nuovo.
 
 **Tutto si modifica nell'editor**: testi, card, voci ✓/✗ (widget Elenco icone), link, foto.
-- Selettore dei giorni: widget **Schede** (nidificate), una scheda per scelta. L'etichetta ha due `<span>`, `lunga` e
-  `corta` (mobile). Il CSS ID della scheda (`lun-ven`, `tutti-i-giorni`, `festivita-natalizie`) vale anche
+- Selettore dei giorni: widget **Schede** (nidificate), una scheda per scelta. L'etichetta ha due `<span>`, `lunga` e `corta` (mobile). Il CSS ID della scheda (`lun-ven`, `tutti-i-giorni`, `festivita-natalizie`) vale anche
   nell'indirizzo: `/shop/#tutti-i-giorni`.
 - Prezzi: tag dinamico **Prezzo prodotto** con l'id del prodotto o della variazione, quindi seguono WooCommerce. Il "da"
   è nel campo "Prima" del tag. Il campo Prodotto del tag cerca solo i prodotti: per le variazioni (225, 224, 229, 230,
@@ -346,6 +345,17 @@ e la stagione. Tutto ciò che nell'editor ha la classe `solo-festivita` (scheda 
 citano) si vede **dal 25 novembre al 6 gennaio**, date nelle due costanti in cima a `shop-page.php`; il 25 novembre è
 una scelta di Claude per "fine novembre", l'utente la tiene e chiede conferma al cliente. Nell'editor
 si vede sempre. I prodotti 27370 e 124174 restano **sempre pubblicati**: li vende anche il modulo di prenotazione.
+
+**Fondo azzurro largo quanto il contenuto** (2026-12-15): sta nel contenitore interno "Riquadro" (1280px, raggio 12), come
+la fascia blu sotto, e non più da bordo a bordo; su mobile resta a tutta larghezza. Provate e scartate dall'utente
+quattro alternative alla sezione (card ripulite, card con foto e Gold a parte, listino, tabella):
+https://claude.ai/artifact/KRU1JD6W1hBmJSJUYBEsoX. Il Figma ha ancora la versione di prima.
+
+**Selettore e bordi** (2026-12-15): resta il selettore del Figma, ma con i valori del tema: bordo 1px, raggio 3px
+(`--lvdt-radius-sm`) e padding del pulsante compatto (`0.55rem 1.25rem 0.65rem`, come nei notice), usato anche dai pulsanti
+"Scegli". La card "Il più completo" ha bordo e badge nel turchese del footer e il Gold Ticket ha anche il bordo oro: in blu, il colore delle azioni, sembrava selezionata. Provate e
+scartate dall'utente altre versioni: riquadri con pallino, barra a segmenti e le cinque di
+https://claude.ai/artifact/4fbZnBbmX635TVR3WuyNtE.
 
 **Testi diversi dal Figma** (chiesti dall'utente il 2026-12-15): l'apertura è la frase che era già sul sito ("I coupon
 consentono di acquistare l'ingresso…"); il sottotitolo degli ingressi nomina la Svizzera, solo con il Gold Ticket; le due
