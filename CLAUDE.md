@@ -392,7 +392,7 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   too. Details in `design/shop/README.md`.
 - `features/ui/` — componenti condivisi fra le pagine (dal 2026-12-15, tema 2.5.0), caricati su tutto il sito perché si
   attivano con una classe scritta nell'editor: `griglia-card` (colonne uguali quante sono le card, una colonna su mobile),
-  `card-struttura` (elenco, pulsante e link allineati in fondo) e `riquadro-scelta` + `--prenota` / `--regala` (l'icona è
+  `card-struttura` (bordo e angoli come le card dello shop; elenco, pulsante e link allineati in fondo) e `riquadro-scelta` + `--prenota` / `--regala` (l'icona è
   un SVG in `icone/`, messo dal CSS). In `testata.scss` c'è `testata` (2.6.0), per il contenitore con la foto in cima alla
   pagina: 300→520px (sulla home, `.home .testata`, 75vh fra 416 e 800px; 65vh su mobile), testi in basso a sinistra, velo neutro leggero (`c.$veil`, 0,6) solo dal basso, foto ammorbidita di 1,2px solo dietro ai testi (5px era troppo per l'utente) (`backdrop-filter` con maschera, sul `.e-con-inner::before`: serve la larghezza "Riquadrato") e ombra sulle lettere, pulsante bianco (dal 2.8.4: il velo blu tingeva tutta la foto, e il solo velo neutro non copriva la ringhiera). Altezza e posizione le decide la classe anche se
   l'editor dice altro; foto, colori, tipografia e padding restano all'editor. In `link-invito.scss` c'è `link-invito` (2.7.0), per il widget Pulsante "> Prenota la tua giornata…": Amiri

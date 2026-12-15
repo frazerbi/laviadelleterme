@@ -38,7 +38,7 @@
 @include bp.max(mobile) {
   .griglia-card.e-con {
     grid-auto-flow: row;
-    gap: var(--lvdt-space-48);
+    gap: var(--lvdt-space-24);
   }
 }
 
@@ -53,18 +53,24 @@
   --padding-left: 0px;
   --gap: 0;
   --row-gap: 0;
+  --border-radius: var(--lvdt-radius-lg);
+  border: 1px solid c.$line-card;
+  border-radius: var(--lvdt-radius-lg);
+  background-color: #fff;
 }
 .card-struttura .elementor-widget-image img {
   display: block;
   width: 100%;
   aspect-ratio: 20 / 13;
   object-fit: cover;
+  /* Angoli sull'immagine e non overflow: hidden, che taglierebbe l'anello di focus. */
+  border-radius: calc(var(--lvdt-radius-lg) - 1px) calc(var(--lvdt-radius-lg) - 1px) 0 0;
 }
 .card-struttura > .e-con {
   --padding-top: var(--lvdt-space-20);
-  --padding-right: var(--lvdt-space-12);
-  --padding-bottom: 0px;
-  --padding-left: var(--lvdt-space-12);
+  --padding-right: var(--lvdt-space-20);
+  --padding-bottom: var(--lvdt-space-24);
+  --padding-left: var(--lvdt-space-20);
   --gap: var(--lvdt-space-16);
   --row-gap: var(--lvdt-space-16);
   --align-items: center;
