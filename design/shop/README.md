@@ -390,7 +390,7 @@ dell'indirizzo dell'ambiente da cui si esporta. Nel repo non ci sono script di i
 
 **Testata "Più aria"** (scelta dall'utente il 2026-12-15 fra quattro, https://claude.ai/artifact/MqrXPWiMe3WgNS1nujvTYG):
 gli spazi di "Prenota e acquista". Contenitore "Intestazione": padding 104/88 (mobile 56/56), spazio fra gli elementi 28
-(mobile 20); testo con interlinea 30 (mobile 26). Nel Figma c'è ancora la testata di prima.
+(mobile 20); testo con interlinea 30 (mobile 26). Riportata anche nel Figma, desktop e mobile.
 
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
