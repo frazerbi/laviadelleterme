@@ -357,6 +357,9 @@ https://claude.ai/artifact/KRU1JD6W1hBmJSJUYBEsoX. Il Figma ha ancora la version
 scartate dall'utente altre versioni: riquadri con pallino, barra a segmenti e le cinque di
 https://claude.ai/artifact/4fbZnBbmX635TVR3WuyNtE.
 
+**Rosso natalizio** (2026-12-15): `#B0263E` (`c.$christmas`) per bordo e badge dei biglietti natalizi, al posto del rosso degli
+errori `#C81E1E`, che resta sulle ✗.
+
 **Testi diversi dal Figma** (chiesti dall'utente il 2026-12-15): l'apertura è la frase che era già sul sito ("I coupon
 consentono di acquistare l'ingresso…"); il sottotitolo degli ingressi nomina la Svizzera, solo con il Gold Ticket; le due
 Private SPA dicono "a Saint-Vincent".

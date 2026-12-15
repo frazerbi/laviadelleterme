@@ -60,8 +60,8 @@
 }
 
 .card-ingresso.card-ingresso--natale {
-  background-color: #fff8f7;
-  border: 1px solid #c81e1e;
+  background-color: #fff7f8;
+  border: 1px solid #b0263e;
 }
 
 /* Badge a cavallo del bordo. */
@@ -90,7 +90,7 @@
 }
 
 .card-ingresso--natale .card-ingresso__badge .elementor-heading-title {
-  background-color: #c81e1e;
+  background-color: #b0263e;
 }
 
 .card-ingresso .card-ingresso__nome .elementor-heading-title {
