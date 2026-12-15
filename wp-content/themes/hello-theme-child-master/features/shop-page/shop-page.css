@@ -162,7 +162,8 @@
   fill: #00577a;
 }
 
-/* Cosa include: ✓ e ✗ si riconoscono dall'icona scelta nel widget. */
+/* Cosa include: ✓ e ✗ si riconoscono dall'icona scelta nel widget. Il disco colorato è lo
+   sfondo dell'svg, il segno bianco l'icona: il padding ne decide la misura. */
 .card-ingresso .card-ingresso__voci .elementor-icon-list-item {
   align-items: flex-start;
 }
@@ -179,22 +180,26 @@
 }
 
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon {
-  flex: 0 0 18px;
+  flex: 0 0 22px;
   justify-content: center;
-  padding-top: 5px;
+  padding-top: 1px;
 }
 
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon svg {
-  width: 14px;
-  height: 14px;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  padding: 5px;
+  border-radius: 50%;
+  fill: #fff;
 }
 
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon .e-fas-check {
-  fill: #14663d;
+  background-color: #22a064;
 }
 
 .card-ingresso .card-ingresso__voci .elementor-icon-list-icon .e-fas-times {
-  fill: #c81e1e;
+  background-color: #c81e1e;
 }
 
 .card-ingresso .card-ingresso__nota {
@@ -459,7 +464,12 @@
     line-height: 20px;
   }
   .card-ingresso .card-ingresso__voci .elementor-icon-list-icon {
-    padding-top: 3px;
+    flex-basis: 20px;
+    padding-top: 0;
+  }
+  .card-ingresso .card-ingresso__voci .elementor-icon-list-icon svg {
+    width: 20px;
+    height: 20px;
   }
   .card-esperienza .card-esperienza__foto img {
     height: 160px;

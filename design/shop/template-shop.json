@@ -3393,7 +3393,7 @@
                             "settings": {
                                 "content_width": "full",
                                 "css_classes": "card-esperienza card-esperienza--orizzontale",
-                                "_title": "Hotel + ingresso alle terme",
+                                "_title": "Pernottamento + ingresso alle terme",
                                 "dce_visibility_favorites_key": "my_favorites"
                             },
                             "elements": [
@@ -3404,7 +3404,7 @@
                                         "image": {
                                             "url": "https://laviadelleterme.it/wp-content/uploads/2020/03/saint-vincent-hotel-e-terme-o-genova-appartamento-e-terme-per-2-persone-all-inclusive1.jpg",
                                             "id": 1613,
-                                            "alt": "Camera dell’hotel",
+                                            "alt": "Camera da letto",
                                             "source": "library"
                                         },
                                         "_css_classes": "card-esperienza__foto",
@@ -3439,7 +3439,7 @@
                                             "id": "cd53d4a",
                                             "elType": "widget",
                                             "settings": {
-                                                "title": "Hotel + ingresso alle terme",
+                                                "title": "Pernottamento + ingresso alle terme",
                                                 "header_size": "h3",
                                                 "_css_classes": "card-esperienza__nome",
                                                 "dce_visibility_favorites_key": "my_favorites"
@@ -3492,7 +3492,7 @@
                                                             "url": "/shop/hotel-ingressi-terme-2-persone/",
                                                             "is_external": "",
                                                             "nofollow": "",
-                                                            "custom_attributes": "aria-label|Scegli Hotel + ingresso alle terme"
+                                                            "custom_attributes": "aria-label|Scegli Pernottamento + ingresso alle terme"
                                                         },
                                                         "_css_classes": "card-esperienza__pulsante",
                                                         "dce_visibility_favorites_key": "my_favorites"

@@ -49,7 +49,7 @@ durata, kit, piatto light, giorni, Splash & Spa Tamaro — sta solo nelle condiz
    2026-12-14: l'opzione si vede da fine novembre.
 3. Fascia blu "Sai già quando venire? Prenota direttamente" → `/prenota/prenota-e-acquista/` (form di prenotazione; fino al 2026-12-15 `/prenota/`).
 4. SPA private & massaggi.
-5. Pacchetti e buoni valore (Hotel + ingresso, Mega Bonus).
+5. Pacchetti e buoni valore (Pernottamento + ingresso, Mega Bonus).
 6. "Hai già un coupon?": prenota su TermeGest + acquista una proroga.
 
 ## Punti aperti
@@ -391,6 +391,11 @@ dell'indirizzo dell'ambiente da cui si esporta. Nel repo non ci sono script di i
 **Testata "Più aria"** (scelta dall'utente il 2026-12-15 fra quattro, https://claude.ai/artifact/MqrXPWiMe3WgNS1nujvTYG):
 gli spazi di "Prenota e acquista". Contenitore "Intestazione": padding 104/88 (mobile 56/56), spazio fra gli elementi 28
 (mobile 20); testo con interlinea 30 (mobile 26). Riportata anche nel Figma, desktop e mobile.
+
+**Richieste del cliente** (2026-12-15), fatte sul sito e nel Figma:
+- "Pernottamento", non "Hotel": la card è "Pernottamento + ingresso alle terme", come il titolo del prodotto. L'indirizzo
+  resta `/shop/hotel-ingressi-terme-2-persone/`;
+- ✓ e ✗ bianche su un disco verde o rosso (22px, 20 su mobile), tutto da CSS: nei widget restano le stesse icone.
 
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
