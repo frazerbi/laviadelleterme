@@ -381,8 +381,9 @@ importa a mano (deciso il 2026-12-15):
 
 Provato in locale il 2026-12-15: la pagina importata ha lo stesso HTML di quella approvata, salvo id e percorso delle foto.
 Reimportarlo crea un secondo template, non aggiorna il primo.
-Non inserirlo dentro "Shop_ita" (215): quel template serve anche categorie e ricerca, dove il CSS della pagina shop non si
-carica (`is_shop()`), e il suo contenuto andrebbe perso. Va tenuto come template a sé.
+Su staging2 l'utente l'ha sovrascritto a "Shop_ita" (215), che ha già le condizioni giuste. Quel template serve anche
+categorie, tag e ricerca: categorie e tag ora rimandano a `/shop/` (301, in `features/shop-page/shop-page.php`), la ricerca non
+è linkata da nessuna parte. Prima di sovrascriverlo in produzione, esportare "Shop_ita" come copia.
 
 Dopo una modifica nell'editor il template va riesportato nel JSON, con `https://laviadelleterme.it` al posto
 dell'indirizzo dell'ambiente da cui si esporta. Nel repo non ci sono script di installazione: si importa sempre a mano.

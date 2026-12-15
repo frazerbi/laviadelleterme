@@ -383,7 +383,8 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   `min(420px, 90vw)`, replacing 25/45/90vw per breakpoint (25vw was 270px at 1080px).
 - `features/shop-page/` — the `/shop/` page (2026-12-15). The page itself is an **Elementor Pro template in the DB**, "Shop –
   Regala un coupon" (Product Archive, condition Shop Page), with a copy in `design/shop/template-shop.json`, imported
-  by hand from Elementor (no install script, by the user's choice); "Shop_ita" (215) still serves categories and product search. Content is edited in the editor, and
+  by hand from Elementor (no install script, by the user's choice); on staging2 the user pasted it over
+  "Shop_ita" (215) instead. Product category and tag pages (only in the sitemap, never linked) 301 to `/shop/`, from this module. Content is edited in the editor, and
   prices are the Product Price dynamic tag with a product/variation id. The module holds only the repeated cards' and
   day selector's CSS (classes `card-ingresso*`, `card-esperienza*`, `selettore-giorni`, set in the editor), the JS that
   opens a tab from a `#id` link, and the season: anything with the class `solo-festivita` is dropped server-side outside

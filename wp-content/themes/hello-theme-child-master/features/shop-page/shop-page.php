@@ -100,3 +100,14 @@ add_filter( 'elementor/frontend/builder_content_data', function ( $data ) {
 
 	return laviadelleterme_togli_festivita( $data );
 } );
+
+// Categorie e tag prodotto non sono linkati nel sito ma stanno nella sitemap: usano lo stesso
+// template della pagina shop e ne sarebbero una copia senza stile.
+add_action( 'template_redirect', function () {
+	if ( ! class_exists( 'WooCommerce' ) || ! is_product_taxonomy() || is_feed() ) {
+		return;
+	}
+
+	wp_safe_redirect( wc_get_page_permalink( 'shop' ), 301 );
+	exit;
+} );
