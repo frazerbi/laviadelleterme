@@ -1,0 +1,67 @@
+/* GENERATO da scss/features/global/header.scss — non modificare questo file:
+   si modifica il sorgente e si ricompila (cd scss && npm run build). */
+/* ============================================================
+   Header: stessi margini e stessa larghezza del contenuto
+   (--lvdt-space-page ai lati, 1280px al massimo).
+
+   Le prime e ultime voci hanno un loro padding interno (--rientro-*):
+   si toglie dal margine, così a stare in linea con la pagina è quello che
+   si vede, il testo e l'icona, e non il riquadro invisibile.
+   ============================================================ */
+.elementor-location-header > .e-con.e-parent {
+  --rientro-sx: 10px;
+  --rientro-dx: 16px;
+  --padding-left: calc(var(--lvdt-space-page) - var(--rientro-sx));
+  --padding-right: calc(var(--lvdt-space-page) - var(--rientro-dx));
+  --content-width: min(100%, calc(1280px + var(--rientro-sx) + var(--rientro-dx)));
+}
+
+@media (max-width: 1024px) {
+  .elementor-location-header > .e-con.e-parent {
+    --rientro-sx: 13px;
+  }
+}
+@media (max-width: 767px) {
+  .elementor-location-header > .e-con.e-parent {
+    --rientro-sx: 8px;
+    --rientro-dx: 0px;
+  }
+}
+/* Desktop: menu, logo, menu su una riga. Le colonne del template sono in percentuale e
+   al menu di destra non bastavano: "Promo" andava a capo sotto i 1300px. Qui ognuna è
+   larga quanto il suo contenuto. */
+@media (min-width: 1025px) {
+  .elementor-location-header > .e-parent > .e-con-inner > .e-con {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .e-con,
+  .elementor-location-header .column-menu-two > .e-con {
+    width: auto;
+    flex: 0 1 auto;
+  }
+  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .column-menu-one {
+    flex: 0 0 clamp(9.5rem, 13vw, 11rem);
+  }
+  /* Se non c'è posto (fino a circa 1230px) si stringe solo il menu di destra. */
+  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .e-con:first-child {
+    flex-shrink: 0;
+  }
+  .elementor-location-header .column-menu-two > .column-menu-three {
+    flex-shrink: 0;
+  }
+  /* Fra carrello e account lo spazio è doppio: l'icona ha anche un padding suo. */
+  .elementor-location-header .column-menu-three > .elementor-widget-icon {
+    margin-left: -1rem;
+  }
+  .elementor-location-header .column-menu-two.e-con {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+}
+/* Da qui c'è posto per due lati uguali: il logo torna al centro esatto. */
+@media (min-width: 1440px) {
+  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .e-con:not(.column-menu-one) {
+    flex: 1 0 0;
+  }
+}

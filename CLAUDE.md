@@ -337,7 +337,7 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   whose originating plugin isn't in this repo and whose page is unidentified.
 - **Site-wide modules.** Some markup is printed on many pages, or by Elementor content / third-party plugins, so there
   is no reliable conditional tag to narrow the enqueue. Those sheets are still modules, just enqueued everywhere:
-  `features/global/` (`mobile-menu.css` — mobile + off-canvas menu, `script.js`, `wc-notices.css` — all WooCommerce
+  `features/global/` (`header.css` — the header's width and side margins, same as the page content: 1280px max + `--lvdt-space-page`, menus on one line; `mobile-menu.css` — mobile + off-canvas menu, `script.js`, `wc-notices.css` — all WooCommerce
   notices, `elementor-carousel.css` — Elementor's Image Carousel widget, `mini-cart.css` — the header's Menu Cart
   widget, see below), `features/shop/` (`shop.css`: catalog, product
   page, cart), `features/promo-pages/` (PPWP password forms) and `stripe-upe-appearance.css` (the hidden sampler input
