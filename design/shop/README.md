@@ -289,7 +289,7 @@ spariscono dopo il passaggio descritto sopra.
 In Figma (`4054:558`): il box "Quando vale" è stato tolto; sotto il titolo c'è la descrizione breve con la frase sui
 giorni, e subito sotto il link alle festività natalizie.
 
-## Versione mobile dello shop (2026-12-15)
+## Versione mobile dello shop (2026-12-15, approvata dall'utente)
 
 In Figma, pagina `Mobile`, sotto la fila principale (y=4700):
 - `Mobile – Regala – proposta` (`4200:1721`): la pagina intera a 390px con la scelta "Lunedì – venerdì";
