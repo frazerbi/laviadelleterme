@@ -1,0 +1,166 @@
+/* GENERATO da scss/features/ui/card.scss — non modificare questo file:
+   si modifica il sorgente e si ricompila (cd scss && npm run build). */
+
+@use 'breakpoints' as bp;
+@use 'colors' as c;
+
+/* ============================================================
+   Card e riquadri condivisi
+   Classi da scrivere nell'editor (Avanzate → Classi CSS):
+
+     griglia-card      contenitore che affianca le card: colonne uguali
+                       quante sono le card, una sotto l'altra su mobile
+     card-struttura    card di una destinazione. Dentro: immagine, poi un
+                       contenitore con titolo, testo, elenco, pulsante, link
+     riquadro-scelta   riquadro azzurro con icona, titolo, testo, prezzo e
+                       pulsante. L'icona la mette una seconda classe:
+                       riquadro-scelta--prenota o riquadro-scelta--regala
+
+   Specificità (0,2,0)–(0,3,0): sopra i default di Elementor e del kit,
+   sotto le regole per elemento. Quello che si imposta nell'editor vince,
+   tranne larghezza e direzione delle card dentro la griglia, che qui non
+   contano più.
+   ============================================================ */
+
+/* ---- Griglia ---- */
+
+.griglia-card.e-con {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--lvdt-space-24);
+}
+.griglia-card.e-con > .e-con {
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+@include bp.max(mobile) {
+  .griglia-card.e-con {
+    grid-auto-flow: row;
+    gap: var(--lvdt-space-48);
+  }
+}
+
+/* ---- Card struttura ----
+   Elenco, pulsante e link stanno in fondo: restano allineati fra le card anche
+   quando le descrizioni hanno lunghezze diverse. */
+
+.card-struttura.e-con {
+  --padding-top: 0px;
+  --padding-right: 0px;
+  --padding-bottom: 0px;
+  --padding-left: 0px;
+  --gap: 0;
+  --row-gap: 0;
+}
+.card-struttura .elementor-widget-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 20 / 13;
+  object-fit: cover;
+}
+.card-struttura > .e-con {
+  --padding-top: var(--lvdt-space-20);
+  --padding-right: var(--lvdt-space-12);
+  --padding-bottom: 0px;
+  --padding-left: var(--lvdt-space-12);
+  --gap: var(--lvdt-space-16);
+  --row-gap: var(--lvdt-space-16);
+  --align-items: center;
+  flex-grow: 1;
+  text-align: center;
+}
+.card-struttura .elementor-widget-text-editor p:last-child {
+  margin-bottom: 0;
+}
+.card-struttura .elementor-widget-button,
+.card-struttura .elementor-widget-icon-list {
+  margin-top: auto;
+}
+.card-struttura .elementor-widget-icon-list ~ .elementor-widget-button {
+  margin-top: 0;
+}
+/* Voce in riga e non flex: se il testo va a capo l'icona resta attaccata alla prima parola. */
+.card-struttura .elementor-icon-list-items .elementor-icon-list-item {
+  display: block;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+.card-struttura .elementor-icon-list-items .elementor-icon-list-item + .elementor-icon-list-item {
+  margin-top: 0.5rem;
+}
+.card-struttura .elementor-icon-list-item .elementor-icon-list-icon,
+.card-struttura .elementor-icon-list-item .elementor-icon-list-text {
+  display: inline;
+  padding: 0;
+}
+.card-struttura .elementor-icon-list-item .elementor-icon-list-icon :is(i, svg) {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.35em;
+  vertical-align: -0.125em;
+  color: var(--lvdt-button-bg);
+  fill: var(--lvdt-button-bg);
+  font-size: 1em;
+}
+.card-struttura .elementor-icon-list-item .elementor-icon-list-text {
+  color: c.$grey;
+}
+
+/* ---- Riquadro scelta ---- */
+
+.riquadro-scelta.e-con {
+  --padding-top: clamp(1.5rem, 0.9rem + 1.9vw, 2.5rem);
+  --padding-right: clamp(1.5rem, 0.9rem + 1.9vw, 2.5rem);
+  --padding-bottom: clamp(1.5rem, 0.9rem + 1.9vw, 2.5rem);
+  --padding-left: clamp(1.5rem, 0.9rem + 1.9vw, 2.5rem);
+  --gap: var(--lvdt-space-10);
+  --row-gap: var(--lvdt-space-10);
+  --border-radius: var(--lvdt-radius-lg);
+  --align-items: flex-start;
+  border-radius: var(--lvdt-radius-lg);
+  background-color: c.$bg-band;
+}
+@include bp.max(mobile) {
+  .griglia-card.e-con:has(> .riquadro-scelta) {
+    gap: var(--lvdt-space-16);
+  }
+}
+
+/* Disco bianco con l'icona. È decorativa, il titolo dice già tutto. */
+.riquadro-scelta.riquadro-scelta--prenota::before,
+.riquadro-scelta.riquadro-scelta--regala::before {
+  content: "";
+  position: static;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 0.375rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff center / 36px no-repeat;
+}
+.riquadro-scelta.riquadro-scelta--prenota::before {
+  background-image: url("icone/calendario.svg");
+}
+.riquadro-scelta.riquadro-scelta--regala::before {
+  background-image: url("icone/regalo.svg");
+}
+
+.riquadro-scelta .elementor-widget-text-editor p:last-child {
+  margin-bottom: 0;
+}
+.riquadro-scelta .riquadro-scelta__prezzo .elementor-heading-title {
+  color: var(--lvdt-button-bg);
+  font-family: var(--lvdt-button-font);
+  font-size: var(--lvdt-text-h5);
+  font-weight: 800;
+  line-height: var(--lvdt-leading-body);
+}
+.riquadro-scelta .elementor-widget-button {
+  margin-top: auto;
+  padding-top: 0.375rem;
+}

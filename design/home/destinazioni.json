@@ -1,0 +1,432 @@
+{
+ "content": [
+  {
+   "id": "49fc30c",
+   "elType": "container",
+   "settings": {
+    "_title": "Destinazioni",
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "flex_direction": "column",
+    "flex_gap": {
+     "unit": "px",
+     "column": "32",
+     "row": "32",
+     "isLinked": true,
+     "size": 32
+    },
+    "padding": {
+     "unit": "custom",
+     "top": "var(--lvdt-space-80)",
+     "right": "var(--lvdt-space-page)",
+     "bottom": "var(--lvdt-space-80)",
+     "left": "var(--lvdt-space-page)",
+     "isLinked": false
+    }
+   },
+   "elements": [
+    {
+     "id": "e4223f5",
+     "elType": "widget",
+     "settings": {
+      "title": "Destinazioni",
+      "header_size": "h2",
+      "align": "center"
+     },
+     "elements": [],
+     "widgetType": "heading"
+    },
+    {
+     "id": "d6f5d6c",
+     "elType": "container",
+     "settings": {
+      "css_classes": "griglia-card",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "content_width": "full"
+     },
+     "elements": [
+      {
+       "id": "ae8f300",
+       "elType": "container",
+       "settings": {
+        "css_classes": "card-struttura",
+        "_title": "Terme di Genova",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "7602da9",
+         "elType": "widget",
+         "settings": {
+          "image": {
+           "url": "https://laviadelleterme.it/wp-content/uploads/2020/02/GENOVA.jpg",
+           "id": 277
+          },
+          "image_size": "full",
+          "link_to": "custom",
+          "link": {
+           "url": "/terme-di-genova/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         },
+         "elements": [],
+         "widgetType": "image"
+        },
+        {
+         "id": "95ec127",
+         "elType": "container",
+         "settings": {
+          "content_width": "full"
+         },
+         "elements": [
+          {
+           "id": "8d541f6",
+           "elType": "widget",
+           "settings": {
+            "title": "Terme di Genova",
+            "header_size": "h3",
+            "link": {
+             "url": "/terme-di-genova/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            },
+            "title_color": "#424242",
+            "__globals__": {
+             "title_color": "globals/colors?id=secondary"
+            }
+           },
+           "elements": [],
+           "widgetType": "heading"
+          },
+          {
+           "id": "4339e3c",
+           "elType": "widget",
+           "settings": {
+            "editor": "<p>Terme storiche dell’800 all’interno del meraviglioso contesto di Genova Acquasanta. Un luogo di riposo per tutta la famiglia.</p>"
+           },
+           "elements": [],
+           "widgetType": "text-editor"
+          },
+          {
+           "id": "1dc7632",
+           "elType": "widget",
+           "settings": {
+            "icon_list": [
+             {
+              "_id": "909a158",
+              "text": "Acquasanta (GE) · a due passi dal mare",
+              "selected_icon": {
+               "value": "fas fa-map-marker-alt",
+               "library": "fa-solid"
+              }
+             },
+             {
+              "_id": "bb16f29",
+              "text": "Chiuso il martedì · dai 5 anni",
+              "selected_icon": {
+               "value": "far fa-clock",
+               "library": "fa-regular"
+              }
+             }
+            ]
+           },
+           "elements": [],
+           "widgetType": "icon-list"
+          },
+          {
+           "id": "a4997b4",
+           "elType": "widget",
+           "settings": {
+            "text": "Scopri",
+            "link": {
+             "url": "/terme-di-genova/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           "elements": [],
+           "widgetType": "button"
+          },
+          {
+           "id": "78c0692",
+           "elType": "widget",
+           "settings": {
+            "editor": "<p><a href=\"/prenota/prenota-e-acquista/\">Prenota a Genova ›</a></p>"
+           },
+           "elements": [],
+           "widgetType": "text-editor"
+          }
+         ],
+         "isInner": true
+        }
+       ],
+       "isInner": true
+      },
+      {
+       "id": "1513a7e",
+       "elType": "container",
+       "settings": {
+        "css_classes": "card-struttura",
+        "_title": "Monterosa SPA",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "f218d6c",
+         "elType": "widget",
+         "settings": {
+          "image": {
+           "url": "https://laviadelleterme.it/wp-content/uploads/2020/02/MONTEROSA-TERME.jpg",
+           "id": 281
+          },
+          "image_size": "full",
+          "link_to": "custom",
+          "link": {
+           "url": "/monterosa-spa/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         },
+         "elements": [],
+         "widgetType": "image"
+        },
+        {
+         "id": "9a8be1b",
+         "elType": "container",
+         "settings": {
+          "content_width": "full"
+         },
+         "elements": [
+          {
+           "id": "402610e",
+           "elType": "widget",
+           "settings": {
+            "title": "Monterosa SPA",
+            "header_size": "h3",
+            "link": {
+             "url": "/monterosa-spa/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            },
+            "title_color": "#424242",
+            "__globals__": {
+             "title_color": "globals/colors?id=secondary"
+            }
+           },
+           "elements": [],
+           "widgetType": "heading"
+          },
+          {
+           "id": "018c549",
+           "elType": "widget",
+           "settings": {
+            "editor": "<p>Con il suo panorama mozzafiato, Monterosa SPA è il posto perfetto per una giornata di benessere per tutta la famiglia.</p>"
+           },
+           "elements": [],
+           "widgetType": "text-editor"
+          },
+          {
+           "id": "83ff557",
+           "elType": "widget",
+           "settings": {
+            "icon_list": [
+             {
+              "_id": "dea6f9e",
+              "text": "Champoluc (AO) · ai piedi del Monte Rosa",
+              "selected_icon": {
+               "value": "fas fa-map-marker-alt",
+               "library": "fa-solid"
+              }
+             },
+             {
+              "_id": "481e938",
+              "text": "Chiusure stagionali · da 1 anno",
+              "selected_icon": {
+               "value": "far fa-clock",
+               "library": "fa-regular"
+              }
+             }
+            ]
+           },
+           "elements": [],
+           "widgetType": "icon-list"
+          },
+          {
+           "id": "16da114",
+           "elType": "widget",
+           "settings": {
+            "text": "Scopri",
+            "link": {
+             "url": "/monterosa-spa/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           "elements": [],
+           "widgetType": "button"
+          },
+          {
+           "id": "1d4fa86",
+           "elType": "widget",
+           "settings": {
+            "editor": "<p><a href=\"/prenota/prenota-e-acquista/\">Prenota a Monterosa SPA ›</a></p>"
+           },
+           "elements": [],
+           "widgetType": "text-editor"
+          }
+         ],
+         "isInner": true
+        }
+       ],
+       "isInner": true
+      },
+      {
+       "id": "4fb80ab",
+       "elType": "container",
+       "settings": {
+        "css_classes": "card-struttura",
+        "_title": "Terme di Saint-Vincent",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "20606a1",
+         "elType": "widget",
+         "settings": {
+          "image": {
+           "url": "https://laviadelleterme.it/wp-content/uploads/2020/02/SAINT-VINCENT.jpg",
+           "id": 278
+          },
+          "image_size": "full",
+          "link_to": "custom",
+          "link": {
+           "url": "/terme-di-saint-vincent/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         },
+         "elements": [],
+         "widgetType": "image"
+        },
+        {
+         "id": "1d277b7",
+         "elType": "container",
+         "settings": {
+          "content_width": "full"
+         },
+         "elements": [
+          {
+           "id": "78c80b0",
+           "elType": "widget",
+           "settings": {
+            "title": "Terme di Saint-Vincent",
+            "header_size": "h3",
+            "link": {
+             "url": "/terme-di-saint-vincent/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            },
+            "title_color": "#424242",
+            "__globals__": {
+             "title_color": "globals/colors?id=secondary"
+            }
+           },
+           "elements": [],
+           "widgetType": "heading"
+          },
+          {
+           "id": "d9d2de8",
+           "elType": "widget",
+           "settings": {
+            "editor": "<p>Goditi la tranquillità del centro termale di Saint-Vincent, punto centrale della Valle d’Aosta per itinerari, viaggi e nuove esperienze.</p>"
+           },
+           "elements": [],
+           "widgetType": "text-editor"
+          },
+          {
+           "id": "1209bd2",
+           "elType": "widget",
+           "settings": {
+            "icon_list": [
+             {
+              "_id": "bf2a209",
+              "text": "Saint-Vincent (AO) · in Valle d’Aosta",
+              "selected_icon": {
+               "value": "fas fa-map-marker-alt",
+               "library": "fa-solid"
+              }
+             },
+             {
+              "_id": "0044b7f",
+              "text": "Aperta 7 giorni su 7 · dai 10 anni",
+              "selected_icon": {
+               "value": "far fa-clock",
+               "library": "fa-regular"
+              }
+             }
+            ]
+           },
+           "elements": [],
+           "widgetType": "icon-list"
+          },
+          {
+           "id": "ffd9466",
+           "elType": "widget",
+           "settings": {
+            "text": "Scopri",
+            "link": {
+             "url": "/terme-di-saint-vincent/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           "elements": [],
+           "widgetType": "button"
+          },
+          {
+           "id": "f09e20d",
+           "elType": "widget",
+           "settings": {
+            "editor": "<p><a href=\"/prenota/prenota-e-acquista/\">Prenota a Saint-Vincent ›</a></p>"
+           },
+           "elements": [],
+           "widgetType": "text-editor"
+          }
+         ],
+         "isInner": true
+        }
+       ],
+       "isInner": true
+      }
+     ],
+     "isInner": true
+    }
+   ],
+   "isInner": false
+  }
+ ],
+ "page_settings": [],
+ "version": "0.4",
+ "title": "Destinazioni",
+ "type": "container"
+}

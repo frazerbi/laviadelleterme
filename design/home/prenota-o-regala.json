@@ -1,0 +1,178 @@
+{
+ "content": [
+  {
+   "id": "33595d5",
+   "elType": "container",
+   "settings": {
+    "_title": "Prenota o regala",
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "flex_direction": "column",
+    "flex_gap": {
+     "unit": "px",
+     "column": "32",
+     "row": "32",
+     "isLinked": true,
+     "size": 32
+    },
+    "padding": {
+     "unit": "custom",
+     "top": "var(--lvdt-space-80)",
+     "right": "var(--lvdt-space-page)",
+     "bottom": "var(--lvdt-space-80)",
+     "left": "var(--lvdt-space-page)",
+     "isLinked": false
+    }
+   },
+   "elements": [
+    {
+     "id": "422985d",
+     "elType": "container",
+     "settings": {
+      "css_classes": "griglia-card",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "content_width": "full"
+     },
+     "elements": [
+      {
+       "id": "472b31f",
+       "elType": "container",
+       "settings": {
+        "css_classes": "riquadro-scelta riquadro-scelta--prenota",
+        "_title": "Prenota una giornata",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "c0bc945",
+         "elType": "widget",
+         "settings": {
+          "title": "Prenota una giornata",
+          "header_size": "h2"
+         },
+         "elements": [],
+         "widgetType": "heading"
+        },
+        {
+         "id": "b7e24a3",
+         "elType": "widget",
+         "settings": {
+          "editor": "<p>Scegli struttura, giorno e orario. Paghi online e la conferma arriva subito.</p>"
+         },
+         "elements": [],
+         "widgetType": "text-editor"
+        },
+        {
+         "id": "de69ac7",
+         "elType": "widget",
+         "settings": {
+          "title": "Prezzo",
+          "header_size": "div",
+          "_css_classes": "riquadro-scelta__prezzo",
+          "__dynamic__": {
+           "title": "[elementor-tag id=\"8904aa1\" name=\"woocommerce-product-price-tag\" settings=\"%7B%22product_id%22%3A%22109134%22%2C%22before%22%3A%22Da%20%22%2C%22after%22%3A%22%20a%20persona%22%7D\"]"
+          }
+         },
+         "elements": [],
+         "widgetType": "heading"
+        },
+        {
+         "id": "3784595",
+         "elType": "widget",
+         "settings": {
+          "text": "Prenota",
+          "link": {
+           "url": "/prenota/prenota-e-acquista/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         },
+         "elements": [],
+         "widgetType": "button"
+        }
+       ],
+       "isInner": true
+      },
+      {
+       "id": "6841f99",
+       "elType": "container",
+       "settings": {
+        "css_classes": "riquadro-scelta riquadro-scelta--regala",
+        "_title": "Regala un ingresso",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "26f1e36",
+         "elType": "widget",
+         "settings": {
+          "title": "Regala un ingresso",
+          "header_size": "h2"
+         },
+         "elements": [],
+         "widgetType": "heading"
+        },
+        {
+         "id": "37cb71f",
+         "elType": "widget",
+         "settings": {
+          "editor": "<p>Un coupon senza data, valido nelle tre strutture. Codici e PDF arrivano via email appena paghi.</p>"
+         },
+         "elements": [],
+         "widgetType": "text-editor"
+        },
+        {
+         "id": "1de49ec",
+         "elType": "widget",
+         "settings": {
+          "title": "Prezzo",
+          "header_size": "div",
+          "_css_classes": "riquadro-scelta__prezzo",
+          "__dynamic__": {
+           "title": "[elementor-tag id=\"23b6365\" name=\"woocommerce-product-price-tag\" settings=\"%7B%22product_id%22%3A%22109134%22%2C%22before%22%3A%22Coupon%20da%20%22%2C%22after%22%3A%22%20a%20persona%22%7D\"]"
+          }
+         },
+         "elements": [],
+         "widgetType": "heading"
+        },
+        {
+         "id": "00ffb42",
+         "elType": "widget",
+         "settings": {
+          "text": "Scegli il coupon",
+          "link": {
+           "url": "/shop/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         },
+         "elements": [],
+         "widgetType": "button"
+        }
+       ],
+       "isInner": true
+      }
+     ],
+     "isInner": true
+    }
+   ],
+   "isInner": false
+  }
+ ],
+ "page_settings": [],
+ "version": "0.4",
+ "title": "Prenota o regala",
+ "type": "container"
+}
