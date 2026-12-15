@@ -305,4 +305,19 @@ corta (senza "senza codici da inserire dopo"). Componenti nuovi:
 
 Nel codice è lo stesso HTML delle card desktop, disposto diversamente da CSS sotto il breakpoint mobile (767).
 Le etichette corte del selettore vanno stampate insieme a quelle lunghe, o scelte via CSS.
-Manca la versione mobile della pagina prodotto coupon.
+
+## Versione mobile della pagina prodotto coupon (2026-12-15, approvata dall'utente)
+
+In Figma, pagina `Mobile`, accanto allo shop (y=4700):
+- `Mobile – Regala – pagina prodotto – proposta` (`4205:2308`): la pagina intera con "Mezza giornata" scelta;
+- `Mobile – Regala – pagina prodotto – proposta, Giornata intera` (`4205:2585`): solo il blocco d'acquisto con
+  €79,00, quattro ✓ e senza link al Gold.
+
+Testi, prezzi e ordine sono quelli del desktop (`4054:558`, `4104:1292`). Cosa cambia a 390px:
+- foto alta 240, opzioni una sotto l'altra, "Aggiungi al carrello" a tutta larghezza sotto la quantità;
+- i link piccoli passano da 13 a 14px, con area di tocco alta 44;
+- "Non è un regalo?" sta sotto le condizioni;
+- "Potrebbero piacerti anche" è una riga di `Card prodotto mobile` che scorre in orizzontale (basta lo scroll snap
+  in CSS), così la terza card non resta sola.
+
+Nessun componente nuovo: nel codice è lo stesso HTML del desktop, disposto da CSS sotto 767.
