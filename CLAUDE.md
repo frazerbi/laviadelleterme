@@ -382,8 +382,8 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   / `--checkout-button-…`) because the editor's hover turns them white on the white panel. Width is
   `min(420px, 90vw)`, replacing 25/45/90vw per breakpoint (25vw was 270px at 1080px).
 - `features/shop-page/` — the `/shop/` page (2026-12-15). The page itself is an **Elementor Pro template in the DB**, "Shop –
-  Regala un coupon" (Product Archive, condition Shop Page), with a copy in `design/shop/template-shop.json` and an
-  installer next to it; "Shop_ita" (215) still serves categories and product search. Content is edited in the editor, and
+  Regala un coupon" (Product Archive, condition Shop Page), with a copy in `design/shop/template-shop.json`, imported
+  by hand from Elementor (no install script, by the user's choice); "Shop_ita" (215) still serves categories and product search. Content is edited in the editor, and
   prices are the Product Price dynamic tag with a product/variation id. The module holds only the repeated cards' and
   day selector's CSS (classes `card-ingresso*`, `card-esperienza*`, `selettore-giorni`, set in the editor), the JS that
   opens a tab from a `#id` link, and the season: anything with the class `solo-festivita` is dropped server-side outside

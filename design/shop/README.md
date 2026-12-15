@@ -381,16 +381,11 @@ importa a mano (deciso il 2026-12-15):
 
 Provato in locale il 2026-12-15: la pagina importata ha lo stesso HTML di quella approvata, salvo id e percorso delle foto.
 Reimportarlo crea un secondo template, non aggiorna il primo.
+Non inserirlo dentro "Shop_ita" (215): quel template serve anche categorie e ricerca, dove il CSS della pagina shop non si
+carica (`is_shop()`), e il suo contenuto andrebbe perso. Va tenuto come template a sé.
 
-In alternativa lo script, che riusa le foto già presenti, aggiorna il template se esiste e imposta le condizioni:
-
-```bash
-scp design/shop/template-shop.json design/shop/installa-template.php laviadelleterme:~/
-ssh laviadelleterme 'cd ~/www/<sito>/public_html && wp eval-file ~/installa-template.php ~/template-shop.json'
-```
-
-Se il template è stato modificato nell'editor in locale, prima va riesportato nel JSON, con `https://laviadelleterme.it` al
-posto dell'indirizzo locale. Lo script sovrascrive le modifiche fatte nell'editor di quell'ambiente.
+Dopo una modifica nell'editor il template va riesportato nel JSON, con `https://laviadelleterme.it` al posto
+dell'indirizzo dell'ambiente da cui si esporta. Nel repo non ci sono script di installazione: si importa sempre a mano.
 
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
