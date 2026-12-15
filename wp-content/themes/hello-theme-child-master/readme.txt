@@ -19,6 +19,7 @@ carica solo style.css e l'elenco dei moduli.
                             Elementor (slide di altezza uniforme e frecce a disco
                             sotto la foto), mini carrello dell'header
 * features/shop/            catalogo, scheda prodotto, carrello
+* features/shop-page/       pagina /shop/ (template Elementor): card, selettore dei giorni, stagione natalizia
 * features/promo-pages/     pagine protette da password (plugin PPWP): base
                             condivisa caricata ovunque, perché PPWP può proteggere
                             qualsiasi pagina, più gli scostamenti della sola

@@ -41,6 +41,16 @@ $line-soft: tint($grey, 0.1);
 $line: tint($grey, 0.12);
 $line-strong: tint($grey, 0.15);
 
+// ---- Fondi e card dello shop ----
+// Le stesse variabili del Figma (sfondo/…, testo/…, bordo/leggero).
+$bg-grey: #f1f1f1;       // etichette e riquadri neutri: il "Light Bg Grey" del kit Elementor
+$line-card: #ddd;        // bordo e separatori delle card
+$chip: #e6f1f6;          // pillola della durata
+$chip-text: #00577a;     // 6,9:1 su $chip
+$gold: #b8912e;          // badge del Gold Ticket
+$gold-text: #2b2000;     // 5,4:1 su $gold
+$christmas-bg: #fff8f7;  // card dei biglietti natalizi; bordo e badge sono $red
+
 $red: #c81e1e;
 $red-text: #a51616;
 

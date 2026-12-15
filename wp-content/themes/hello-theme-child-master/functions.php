@@ -66,6 +66,7 @@ add_action( 'wp_enqueue_scripts', function () {
 // Moduli. Se un foglio deve stare dopo un altro lo dichiara con $deps nel proprio
 // modulo: l'ordine di queste righe non conta.
 require_once __DIR__ . '/features/shop/shop.php';
+require_once __DIR__ . '/features/shop-page/shop-page.php';
 require_once __DIR__ . '/features/promo-pages/promo-pages.php';
 require_once __DIR__ . '/features/global/global.php';
 require_once __DIR__ . '/features/controllo-codici/controllo-codici.php';

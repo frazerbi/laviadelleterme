@@ -1,6 +1,7 @@
 # Pagina shop — proposta di layout (bozza, 2026-11-11)
 
-Mockup della nuova `/shop/`, non implementato. Esclusa dal deploy (`--exclude=design/` in `deploy.yml`).
+Mockup della nuova `/shop/`. **Implementata in locale il 2026-12-15** (vedi "Implementazione della pagina shop" in fondo);
+la pagina prodotto coupon no. Cartella esclusa dal deploy (`.github/deploy-exclude.txt`).
 
 - **Canvas vivo**: https://claude.ai/artifact/8H6PMdGdjHEaEbyNUYtSCW (privato)
 - **`shop-mockup.dc.html`**: copia del canvas a questa data. È un file del formato Design di claude.ai, non si
@@ -321,3 +322,45 @@ Testi, prezzi e ordine sono quelli del desktop (`4054:558`, `4104:1292`). Cosa c
   in CSS), così la terza card non resta sola.
 
 Nessun componente nuovo: nel codice è lo stesso HTML del desktop, disposto da CSS sotto 767.
+
+## Implementazione della pagina shop (2026-12-15, in locale)
+
+La pagina è un template Elementor Pro nuovo, **"Shop – Regala un coupon"** (tipo Archivio prodotti, condizione "Pagina
+negozio", esclusa la ricerca prodotti). "Shop_ita" (215) non è toccato e resta su categorie e ricerca: per tornare alla
+pagina di prima basta togliere la condizione al nuovo.
+
+**Tutto si modifica nell'editor**: testi, card, voci ✓/✗ (widget Elenco icone), link, foto.
+- Selettore dei giorni: widget **Schede** (nidificate), una scheda per scelta. L'etichetta ha due `<span>`, `lunga` e
+  `corta` (mobile). Il CSS ID della scheda (`lun-ven`, `tutti-i-giorni`, `festivita-natalizie`) vale anche
+  nell'indirizzo: `/shop/#tutti-i-giorni`.
+- Prezzi: tag dinamico **Prezzo prodotto** con l'id del prodotto o della variazione, quindi seguono WooCommerce. Il "da"
+  è nel campo "Prima" del tag. Il campo Prodotto del tag cerca solo i prodotti: per le variazioni (225, 224, 229, 230,
+  393, 1677) l'id è già salvato, ma dall'editor non si può sceglierne un'altra. Per una card nuova si duplica quella giusta.
+- Solo il "da € 10" della proroga è testo fisso.
+- Le card sono fatte a mano e non con il Loop Grid: mezza giornata e giornata intera sono variazioni dello stesso
+  prodotto, e durata, ✓/✗ ed etichetta non sono dati del prodotto. Per questo non servono né i termini Serale/Gold né
+  i campi ACF, che restano necessari solo per la pagina prodotto.
+
+**Nel tema** (`features/shop-page/`): il CSS delle card e del selettore, il link "Festività natalizie" che apre la scheda,
+e la stagione. Tutto ciò che nell'editor ha la classe `solo-festivita` (scheda natalizia e frasi che la
+citano) si vede **dal 25 novembre al 6 gennaio**, date nelle due costanti in cima a `shop-page.php`; il 25 novembre è
+una scelta di Claude per "fine novembre", l'utente la tiene e chiede conferma al cliente. Nell'editor
+si vede sempre. I prodotti 27370 e 124174 restano **sempre pubblicati**: li vende anche il modulo di prenotazione.
+
+**Testi diversi dal Figma** (chiesti dall'utente il 2026-12-15): l'apertura è la frase che era già sul sito ("I coupon
+consentono di acquistare l'ingresso…"); il sottotitolo degli ingressi nomina la Svizzera, solo con il Gold Ticket; le due
+Private SPA dicono "a Saint-Vincent".
+
+**Installazione su staging2 e in produzione** (prima il deploy del tema, poi il template, che sta nel DB):
+
+```bash
+scp design/shop/template-shop.json design/shop/installa-template.php laviadelleterme:~/
+ssh laviadelleterme 'cd ~/www/<sito>/public_html && wp eval-file ~/installa-template.php ~/template-shop.json'
+```
+
+Se il template è stato modificato nell'editor in locale, prima va riesportato nel JSON. Rilanciare lo script sovrascrive
+le modifiche fatte nell'editor di quell'ambiente.
+
+**Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
+Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
+il sito. Mettendo il SemiBold a 600 il grassetto torna vero, ma cambia ovunque.
