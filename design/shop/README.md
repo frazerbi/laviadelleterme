@@ -388,6 +388,10 @@ categorie, tag e ricerca: categorie e tag ora rimandano a `/shop/` (301, in `fea
 Dopo una modifica nell'editor il template va riesportato nel JSON, con `https://laviadelleterme.it` al posto
 dell'indirizzo dell'ambiente da cui si esporta. Nel repo non ci sono script di installazione: si importa sempre a mano.
 
+**Testata "Più aria"** (scelta dall'utente il 2026-12-15 fra quattro, https://claude.ai/artifact/MqrXPWiMe3WgNS1nujvTYG):
+gli spazi di "Prenota e acquista". Contenitore "Intestazione": padding 104/88 (mobile 56/56), spazio fra gli elementi 28
+(mobile 20); testo con interlinea 30 (mobile 26). Nel Figma c'è ancora la testata di prima.
+
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
 il sito. Mettendo il SemiBold a 600 il grassetto torna vero, ma cambia ovunque.

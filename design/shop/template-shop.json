@@ -12,31 +12,31 @@
                 "flex_direction": "column",
                 "flex_gap": {
                     "unit": "px",
-                    "column": "14",
-                    "row": "14",
+                    "column": "28",
+                    "row": "28",
                     "isLinked": true,
-                    "size": 14
+                    "size": 28
                 },
                 "flex_gap_mobile": {
                     "unit": "px",
-                    "column": "12",
-                    "row": "12",
+                    "column": "20",
+                    "row": "20",
                     "isLinked": true,
-                    "size": 12
+                    "size": 20
                 },
                 "padding": {
                     "unit": "px",
-                    "top": "48",
+                    "top": "104",
                     "right": "32",
-                    "bottom": "36",
+                    "bottom": "88",
                     "left": "32",
                     "isLinked": false
                 },
                 "padding_mobile": {
                     "unit": "px",
-                    "top": "32",
+                    "top": "56",
                     "right": "16",
-                    "bottom": "28",
+                    "bottom": "56",
                     "left": "16",
                     "isLinked": false
                 },
@@ -98,7 +98,7 @@
                         "typography_font_weight": "400",
                         "typography_line_height": {
                             "unit": "px",
-                            "size": 24,
+                            "size": 30,
                             "sizes": []
                         },
                         "typography_font_size_mobile": {
@@ -108,7 +108,7 @@
                         },
                         "typography_line_height_mobile": {
                             "unit": "px",
-                            "size": 24,
+                            "size": 26,
                             "sizes": []
                         },
                         "__globals__": {
