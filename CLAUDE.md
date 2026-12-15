@@ -886,9 +886,15 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
   scende sotto il testo.
 - `Riepilogo carrello`: il riquadro "Totale carrello".
 - Menu, footer, newsletter e il blocco Destinazioni, che erano gia' componenti.
+- `Footer` e `Footer mobile` (rifatti il 2026-12-15, **qui il Figma è avanti rispetto al sito**): fondo `sfondo/grigio`,
+  logo a colori, telefono una volta sola, colonne Strutture / Prenota e regala / Informazioni, poi società e link legali.
+  Fiere e ADAVA, che prima occupavano metà footer, sono le ultime due voci di Informazioni. Scelto dall'utente fra
+  quattro proposte (https://claude.ai/artifact/DXEkSdXUNMhqk6kL9Pwvzc). Sul sito è il template Elementor 91.
+  Le voci di Prenota e regala: "Prenota una giornata" (`/prenota/`), "Regala un ingresso" (`/shop/`), "Hai già un
+  coupon? Usalo qui" (`termegest.it/prenota.aspx`). Disponibilità e promozioni tolte su richiesta dell'utente.
 - `Newsletter` e `Newsletter mobile` (dal 2026-12-14, review `design/review-figma/2026-12-14-newsletter.md`):
   set con `Stato` = Default / Invio / Errore / Errore servizio / Conferma inviata / Già iscritto, fondo
-  `sfondo/grigio`, pulsante blu, Nome e Cognome facoltativi affiancati anche su mobile + Email, casella con il testo di
+  `sfondo/pagina` (era `sfondo/grigio` fino al 2026-12-15: sotto c'è il footer grigio), pulsante blu, Nome e Cognome facoltativi affiancati anche su mobile + Email, casella con il testo di
   `LAVIADELLETERME_NEWSLETTER_TESTO`. **Sul sito il form non esiste ancora**: deciso che chi non ha un account si
   iscrive su MailUp con double opt-in (`confirm=1` solo per questo form), perché il sito non ha dove salvare il suo
   consenso.
@@ -1079,7 +1085,7 @@ I componenti stanno nella sezione `Mobile` di `Componenti`:
 - `Voce carrello mobile`: una scheda per riga, al posto della tabella. La variante Prenotazione ha la quantità
   fissa (`Selettore quantità`, Tipo=Fisso), perché `Booking_Cart_Handler::disable_quantity_change()` non la lascia
   cambiare. La variante Coupon ha il selettore − / +.
-- `Footer mobile`: una colonna, con i link legali uno per riga.
+- `Footer mobile`: una colonna, stessi gruppi del desktop; i link legali in fila in fondo.
 - Le icone Lucide `Icona/menu`, `chiudi`, `carrello`, `utente`, `chevron-giu`, `chevron-su`, `meno`, `piu`,
   `cestino` e `telefono`.
 
