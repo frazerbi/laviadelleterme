@@ -18,7 +18,7 @@ carica solo style.css e l'elenco dei moduli.
                             script.js, notice WooCommerce, caroselli immagini di
                             Elementor (slide di altezza uniforme e frecce a disco
                             sotto la foto), mini carrello dell'header
-* features/ui/              componenti condivisi fra le pagine: griglia, card struttura, riquadri
+* features/ui/              componenti condivisi fra le pagine: griglia, card struttura, riquadri, testata
 * features/shop/            catalogo, scheda prodotto, carrello
 * features/shop-page/       pagina /shop/ (template Elementor): card, selettore dei giorni, stagione natalizia
 * features/promo-pages/     pagine protette da password (plugin PPWP): base

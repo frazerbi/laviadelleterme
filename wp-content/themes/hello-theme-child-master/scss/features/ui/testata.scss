@@ -1,0 +1,94 @@
+/* GENERATO da scss/features/ui/testata.scss — non modificare questo file:
+   si modifica il sorgente e si ricompila (cd scss && npm run build). */
+
+@use 'breakpoints' as bp;
+@use 'colors' as c;
+@use 'fluid' as fl;
+
+/* ============================================================
+   Testata di pagina con foto
+   Classe "testata" sul contenitore esterno, quello con la foto di
+   sfondo (Avanzate → Classi CSS). Dentro: titolo H1 e, se servono,
+   un testo (il sottotitolo) e un pulsante.
+
+   Decide la classe, anche se nell'editor c'è altro: altezza, testi in
+   basso a sinistra, larghezza. Sono proprietà scritte direttamente e non
+   tramite le variabili di Elementor, che per elemento avrebbero la meglio:
+   così le testate esistenti cambiano senza doverle prima ripulire.
+   Decide l'editor: foto e sua posizione, padding, tipografia, colori ed
+   eventuale sovrapposizione, che si somma all'alone.
+   ============================================================ */
+
+.testata.e-con {
+  --padding-top: var(--lvdt-space-48);
+  --padding-right: var(--lvdt-space-page);
+  --padding-bottom: #{fl.fluid(24, 72)};
+  --padding-left: var(--lvdt-space-page);
+  --content-width: min(100%, 1280px);
+  min-height: fl.fluid(300, 520);
+  overflow: hidden;
+}
+
+/* L'alone: un'ellisse sfumata in Blu Profondo dietro ai testi, non un velo su
+   tutta la foto. Nel Figma è un'ellisse 980×380 al 60% con sfocatura 110; qui è un
+   gradiente con la stessa caduta, che al browser costa meno di filter: blur(). */
+.testata.e-con::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    900px 420px at calc(max(0px, 50% - 720px) + 440px) calc(100% - 110px),
+    c.tint(c.$focus-ring, 0.68) 0%,
+    c.tint(c.$focus-ring, 0.64) 35%,
+    c.tint(c.$focus-ring, 0.45) 58%,
+    c.tint(c.$focus-ring, 0.18) 80%,
+    c.tint(c.$focus-ring, 0) 100%
+  );
+}
+/* Su telefono i testi occupano tutta la larghezza: sfumatura dal basso. */
+@include bp.max(mobile) {
+  .testata.e-con::after {
+    background-image: linear-gradient(
+      c.tint(c.$focus-ring, 0) 15%,
+      c.tint(c.$focus-ring, 0.6) 55%,
+      c.tint(c.$focus-ring, 0.75) 100%
+    );
+  }
+}
+
+.testata.e-con > .e-con-inner,
+.testata.e-con > .e-con {
+  position: relative;
+  z-index: 1;
+}
+/* Testi in basso a sinistra, sia nel contenitore interno sia direttamente nella testata. */
+.testata .e-con {
+  --padding-top: 0px;
+  --padding-right: 0px;
+  --padding-bottom: 0px;
+  --padding-left: 0px;
+  --row-gap: 0.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.testata .elementor-widget {
+  max-width: 57.5rem;
+}
+.testata .elementor-widget-heading .elementor-heading-title {
+  text-align: left;
+}
+.testata .elementor-widget-text-editor {
+  color: #fff;
+  font-size: fl.fluid(16, 20);
+  line-height: 1.4;
+  text-align: left;
+}
+.testata .elementor-widget-text-editor p:last-child {
+  margin-bottom: 0;
+}
+.testata .elementor-widget-button {
+  margin-top: 1rem;
+}
