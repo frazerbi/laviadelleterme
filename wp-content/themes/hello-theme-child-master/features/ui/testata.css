@@ -35,12 +35,10 @@
   }
 }
 /* Velo neutro e leggero, solo dal basso: la metà alta della foto resta a colori pieni.
-   Non blu (tingeva tutta la foto) e non da sinistra. Può essere leggero se il testo cade
-   su una zona calma: si sceglie con la posizione della foto nell'editor, sulla home "in
-   basso al centro", così il titolo sta sull'acqua e non sulla ringhiera. Con una foto
-   nuova, verificare la leggibilità. */
+   Non blu: tingeva tutta la foto. Può essere leggero perché ai dettagli sottili
+   (ringhiere, lettini), che si confondono con le lettere, pensa la sfocatura sotto. */
 .testata.e-con::after {
-  --velo: 0.5;
+  --velo: 0.55;
   content: "";
   position: absolute;
   inset: 0;
@@ -50,17 +48,54 @@
   background-image: linear-gradient(to top, #0c181c 0%, #0c181c 35%, rgba(12, 24, 28, 0.65) 55%, rgba(12, 24, 28, 0.2) 75%, rgba(12, 24, 28, 0) 90%);
 }
 
-/* Su mobile il titolo va su più righe e sale sui dettagli della foto, che è già tagliata
-   ai lati e non si può spostare in verticale. */
 @media (max-width: 767px) {
   .testata.e-con::after {
     --velo: 0.6;
   }
 }
-.testata.e-con > .e-con-inner,
 .testata.e-con > .e-con {
   position: relative;
   z-index: 1;
+}
+
+/* Foto fuori fuoco solo dietro ai testi, sfumata verso l'alto e verso destra. Sta sul
+   contenitore interno perché il ::before della testata è la sovrapposizione di Elementor:
+   l'interno è "static" così lo strato copre tutta la testata. Serve quindi la larghezza
+   "Riquadrato"; a tutta larghezza restano velo e ombra. */
+.testata.e-con > .e-con-inner {
+  position: static;
+}
+
+.testata.e-con > .e-con-inner::before {
+  --dal-basso: linear-gradient(to top, #000 55%, transparent 78%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: var(--dal-basso), linear-gradient(to right, #000 58%, transparent 82%);
+  mask-image: var(--dal-basso), linear-gradient(to right, #000 58%, transparent 82%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Sotto i 1024 i testi occupano tutta la larghezza. */
+@media (max-width: 1024px) {
+  .testata.e-con > .e-con-inner::before {
+    -webkit-mask-image: var(--dal-basso);
+    mask-image: var(--dal-basso);
+  }
+}
+.testata.e-con > .e-con-inner > .elementor-element {
+  position: relative;
+  z-index: 1;
+}
+
+.testata .elementor-heading-title,
+.testata .elementor-widget-text-editor {
+  text-shadow: 0 1px 2px rgba(12, 24, 28, 0.45), 0 0 24px rgba(12, 24, 28, 0.55);
 }
 
 /* Testi in basso a sinistra, sia nel contenitore interno sia direttamente nella testata. */
