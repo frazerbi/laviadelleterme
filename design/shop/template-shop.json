@@ -136,7 +136,7 @@
                     "id": "e8b5d89",
                     "elType": "widget",
                     "settings": {
-                        "editor": "<p><a href=\"/prenota/\">&gt; Sai già quando venire? Prenota direttamente</a></p>",
+                        "editor": "<p><a href=\"/prenota/prenota-e-acquista/\">&gt; Sai già quando venire? Prenota direttamente</a></p>",
                         "align": "center",
                         "typography_typography": "custom",
                         "typography_font_family": "Amiri",
@@ -2708,7 +2708,7 @@
                             "settings": {
                                 "text": "Vai alla prenotazione",
                                 "link": {
-                                    "url": "/prenota/",
+                                    "url": "/prenota/prenota-e-acquista/",
                                     "is_external": "",
                                     "nofollow": "",
                                     "custom_attributes": ""

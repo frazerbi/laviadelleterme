@@ -47,7 +47,7 @@ durata, kit, piatto light, giorni, Splash & Spa Tamaro — sta solo nelle condiz
    natalizi, gli unici validi dal 24 dicembre al 6 gennaio (il 25 le SPA sono chiuse): **27370** Mezza giornata
    4 ore Festività Natalizie, € 65, e **124174** Serale da 3 ore Festività Natalizie, € 45. Deciso il
    2026-12-14: l'opzione si vede da fine novembre.
-3. Fascia blu "Sai già quando venire? Prenota direttamente" → `/prenota/` (form di prenotazione, 4 passi).
+3. Fascia blu "Sai già quando venire? Prenota direttamente" → `/prenota/prenota-e-acquista/` (form di prenotazione; fino al 2026-12-15 `/prenota/`).
 4. SPA private & massaggi.
 5. Pacchetti e buoni valore (Hotel + ingresso, Mega Bonus).
 6. "Hai già un coupon?": prenota su TermeGest + acquista una proroga.
