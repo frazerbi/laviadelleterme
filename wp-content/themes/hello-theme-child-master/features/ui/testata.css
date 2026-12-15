@@ -34,23 +34,25 @@
     min-height: clamp(26rem, 65vh, 38rem);
   }
 }
-/* Velo in Blu Profondo dietro ai testi: una sfumatura dal basso e una da sinistra, larghe
-   quanto la foto. Non un'ellisse come nel Figma: finiva dentro la foto, sembrava una
-   macchia e lasciava scoperta la fine dei titoli lunghi. Le tappe intermedie seguono una
-   curva, così non si vede dove la sfumatura comincia. */
+/* Velo in Blu Profondo dietro ai testi: una sfumatura da sinistra, che copre tutta la
+   larghezza dei testi, e una dal basso. Non un'ellisse come nel Figma: finiva dentro la
+   foto, sembrava una macchia e lasciava scoperta la fine dei titoli lunghi. Dietro al
+   testo il velo è quasi pieno: il disturbo non è la luce della foto ma i dettagli
+   sottili (ringhiere, lettini), che con un velo leggero si confondono con le lettere.
+   A destra la foto resta libera. */
 .testata.e-con::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: linear-gradient(to top, rgba(0, 65, 97, 0.7) 0%, rgba(0, 65, 97, 0.58) 25%, rgba(0, 65, 97, 0.28) 50%, rgba(0, 65, 97, 0.07) 72%, rgba(0, 65, 97, 0) 88%), linear-gradient(to right, rgba(0, 65, 97, 0.28) 0%, rgba(0, 65, 97, 0.2) 35%, rgba(0, 65, 97, 0.08) 62%, rgba(0, 65, 97, 0) 85%);
+  background-image: linear-gradient(to right, rgba(0, 65, 97, 0.78) 0%, rgba(0, 65, 97, 0.74) 35%, rgba(0, 65, 97, 0.62) 55%, rgba(0, 65, 97, 0.34) 72%, rgba(0, 65, 97, 0) 100%), linear-gradient(to top, rgba(0, 65, 97, 0.5) 0%, rgba(0, 65, 97, 0.38) 30%, rgba(0, 65, 97, 0.12) 60%, rgba(0, 65, 97, 0) 80%);
 }
 
-/* Su telefono i testi occupano tutta la larghezza: basta la sfumatura dal basso, più alta. */
-@media (max-width: 767px) {
+/* Sotto i 1024 i testi occupano tutta la larghezza: solo dal basso, più alta. */
+@media (max-width: 1024px) {
   .testata.e-con::after {
-    background-image: linear-gradient(to top, rgba(0, 65, 97, 0.8) 0%, rgba(0, 65, 97, 0.7) 35%, rgba(0, 65, 97, 0.4) 60%, rgba(0, 65, 97, 0.1) 82%, rgba(0, 65, 97, 0) 95%);
+    background-image: linear-gradient(to top, rgba(0, 65, 97, 0.88) 0%, rgba(0, 65, 97, 0.82) 45%, rgba(0, 65, 97, 0.5) 68%, rgba(0, 65, 97, 0.15) 86%, rgba(0, 65, 97, 0) 100%);
   }
 }
 .testata.e-con > .e-con-inner,
@@ -82,14 +84,14 @@
 /* Sottotitolo fatto con un widget Titolo invece che con un testo. */
 .testata .elementor-heading-title:not(h1) {
   font-family: "Muli", Sans-serif;
-  font-size: clamp(1rem, 0.9071rem + 0.381vw, 1.25rem);
+  font-size: clamp(1.125rem, 1.0321rem + 0.381vw, 1.375rem);
   font-weight: 400;
   line-height: 1.4;
 }
 
 .testata .elementor-widget-text-editor {
   color: #fff;
-  font-size: clamp(1rem, 0.9071rem + 0.381vw, 1.25rem);
+  font-size: clamp(1.125rem, 1.0321rem + 0.381vw, 1.375rem);
   line-height: 1.4;
   text-align: left;
 }
@@ -98,6 +100,20 @@
   margin-bottom: 0;
 }
 
+/* Invito principale: bianco, perché il blu dei pulsanti sul velo blu non si stacca. */
 .testata .elementor-widget-button {
-  margin-top: 1rem;
+  margin-top: var(--lvdt-space-16);
+}
+
+.testata .elementor-widget-button .elementor-button {
+  color: var(--lvdt-button-bg);
+  background-color: #fff;
+  border-color: #fff;
+}
+
+.testata .elementor-widget-button .elementor-button:hover,
+.testata .elementor-widget-button .elementor-button:focus {
+  color: #fff;
+  background-color: var(--lvdt-button-bg);
+  border-color: #fff;
 }

@@ -394,7 +394,7 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   attivano con una classe scritta nell'editor: `griglia-card` (colonne uguali quante sono le card, una colonna su mobile),
   `card-struttura` (elenco, pulsante e link allineati in fondo) e `riquadro-scelta` + `--prenota` / `--regala` (l'icona è
   un SVG in `icone/`, messo dal CSS). In `testata.scss` c'è `testata` (2.6.0), per il contenitore con la foto in cima alla
-  pagina: 300→520px (sulla home, `.home .testata`, 75vh fra 416 e 800px; 65vh su mobile), testi in basso a sinistra, velo Blu Profondo a due sfumature (dal basso e da sinistra: l'ellisse del Figma sembrava una macchia, tolta in 2.8.0). Altezza e posizione le decide la classe anche se
+  pagina: 300→520px (sulla home, `.home .testata`, 75vh fra 416 e 800px; 65vh su mobile), testi in basso a sinistra, velo Blu Profondo quasi pieno dietro ai testi, da sinistra su desktop e dal basso fino a 1024px (non l'ellisse del Figma, che sembrava una macchia), pulsante bianco. Altezza e posizione le decide la classe anche se
   l'editor dice altro; foto, colori, tipografia e padding restano all'editor. In `link-invito.scss` c'è `link-invito` (2.7.0), per il widget Pulsante "> Prenota la tua giornata…": Amiri
   22→26px sottolineato, senza forma di pulsante. Stila lo `span` del testo, quindi vale anche con i valori a mano ancora
   nell'editor; colore, allineamento e margini restano all'editor. Template da importare in `design/home/`. I prossimi componenti comuni (campi,
