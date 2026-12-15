@@ -1,0 +1,43 @@
+/* GENERATO da scss/features/ui/link-invito.scss — non modificare questo file: si modifica il sorgente e si ricompila (cd scss && npm run build). */
+
+/* ==========================================================================
+   Link d'invito: "> Prenota la tua giornata di benessere"
+   Classe "link-invito" sul widget Pulsante (Avanzate → Classi CSS).
+
+   Font, misura e sottolineatura stanno sul testo dentro il pulsante e non sul
+   pulsante: così valgono anche dove nell'editor ci sono ancora i valori a mano.
+   Colore del testo, allineamento e margini restano all'editor.
+   ========================================================================== */
+
+.link-invito .elementor-button-text {
+	font-family: "Amiri", Georgia, serif;
+	font-size: var(--lvdt-text-lead);
+	font-weight: 400;
+	line-height: var(--lvdt-leading-heading);
+	text-transform: none;
+	/* Nel colore del testo: si vede sul bianco e sulla fascia blu, anche su due righe. */
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.link-invito .elementor-button:hover .elementor-button-text,
+.link-invito .elementor-button:focus-visible .elementor-button-text {
+	text-decoration-thickness: 2px;
+}
+
+/* Via la forma del pulsante del kit (0,2,0; in hover 0,3,0). Il bordo è trasparente
+   perché il kit lo fa blu: la riga sotto il testo è già la sottolineatura. */
+.link-invito.elementor-widget-button .elementor-button {
+	padding: 4px 0;
+	color: var(--lvdt-button-bg);
+	background-color: transparent;
+	border-color: transparent;
+}
+
+/* Nessun colore in hover: sulla fascia blu il testo deve restare bianco. */
+.link-invito.elementor-widget-button .elementor-button:hover,
+.link-invito.elementor-widget-button .elementor-button:focus {
+	background-color: transparent;
+	border-color: transparent;
+}

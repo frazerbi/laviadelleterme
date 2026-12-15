@@ -18,4 +18,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'wp_enqueue_scripts', function () {
 	laviadelleterme_enqueue_style( 'ui-card-style', 'features/ui/card.css', [ 'hello-elementor-child-style' ] );
 	laviadelleterme_enqueue_style( 'ui-testata-style', 'features/ui/testata.css', [ 'hello-elementor-child-style' ] );
+	laviadelleterme_enqueue_style( 'ui-link-invito-style', 'features/ui/link-invito.css', [ 'hello-elementor-child-style' ] );
 }, 20 );

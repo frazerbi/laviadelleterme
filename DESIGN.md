@@ -221,7 +221,7 @@ Pieni, in maiuscolo, sicuri: il pulsante è sempre la cosa più chiara del blocc
 
 ### Link d'invito
 Il segno più riconoscibile del sito: "> Prenota la tua giornata di benessere", in Amiri, con il ">" davanti. In blu
-sottolineato sul bianco, in bianco sulla fascia blu. Porta sempre al form di prenotazione.
+sottolineato sul bianco, in bianco sulla fascia blu. Classe `link-invito` sul widget Pulsante. Porta sempre al form di prenotazione.
 
 ### Card
 - **Card destinazione** (home): foto in alto senza margini, titolo Amiri centrato, due o tre righe in Muli,
