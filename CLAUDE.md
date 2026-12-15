@@ -394,7 +394,7 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   attivano con una classe scritta nell'editor: `griglia-card` (colonne uguali quante sono le card, una colonna su mobile),
   `card-struttura` (elenco, pulsante e link allineati in fondo) e `riquadro-scelta` + `--prenota` / `--regala` (l'icona è
   un SVG in `icone/`, messo dal CSS). In `testata.scss` c'è `testata` (2.6.0), per il contenitore con la foto in cima alla
-  pagina: 300→520px, testi in basso a sinistra, alone Blu Profondo. Altezza e posizione le decide la classe anche se
+  pagina: 300→520px (sulla home, `.home .testata`, 75vh fra 416 e 800px; 65vh su mobile), testi in basso a sinistra, velo Blu Profondo a due sfumature (dal basso e da sinistra: l'ellisse del Figma sembrava una macchia, tolta in 2.8.0). Altezza e posizione le decide la classe anche se
   l'editor dice altro; foto, colori, tipografia e padding restano all'editor. In `link-invito.scss` c'è `link-invito` (2.7.0), per il widget Pulsante "> Prenota la tua giornata…": Amiri
   22→26px sottolineato, senza forma di pulsante. Stila lo `span` del testo, quindi vale anche con i valori a mano ancora
   nell'editor; colore, allineamento e margini restano all'editor. Template da importare in `design/home/`. I prossimi componenti comuni (campi,
@@ -472,7 +472,7 @@ Figma, che ha 16 e 14 fissi); i titoli sono quelli del Figma.
 - **Lo stile impostato sul singolo widget vince, ed è voluto** (deciso dall'utente): il sito passa al nuovo design pagina
   per pagina, man mano che l'utente toglie gli stili a mano dall'editor. Non forzare i widget da CSS e non usare classi
   sul `body` per attivare il nuovo stile. Quel che non aveva uno stile a mano è cambiato subito ovunque.
-- Il globale "Testo Grande" vale `lead` (22→26): è per i paragrafi d'apertura. I titoli che lo usano (footer, home,
+- Il globale "Testo Grande" vale `lead` (24→32 dal 2.8.0, il Figma ha 22→26; `link-invito` ha la sua misura `invito`, 22→26): è per i paragrafi d'apertura. I titoli che lo usano (footer, home,
   card) vanno riportati al loro H2/H3, togliendo il globale.
 - La larghezza del contenitore nel kit è ancora 1500px, contro i 1280 del Figma: si cambia insieme alle pagine.
 

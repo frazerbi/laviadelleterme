@@ -9,7 +9,7 @@
    ========================================================================== */
 .link-invito .elementor-button-text {
   font-family: "Amiri", Georgia, serif;
-  font-size: var(--lvdt-text-lead);
+  font-size: var(--lvdt-text-invito);
   font-weight: 400;
   line-height: var(--lvdt-leading-heading);
   text-transform: none;

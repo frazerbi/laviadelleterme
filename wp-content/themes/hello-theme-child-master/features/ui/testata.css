@@ -23,22 +23,34 @@
   overflow: hidden;
 }
 
-/* L'alone: un'ellisse sfumata in Blu Profondo dietro ai testi, non un velo su
-   tutta la foto. Nel Figma è un'ellisse 980×380 al 60% con sfocatura 110; qui è un
-   gradiente con la stessa caduta, che al browser costa meno di filter: blur(). */
+/* Sulla home la foto apre il sito: occupa gran parte della finestra, con un limite sui
+   telefoni in orizzontale e sugli schermi molto alti. Le altre pagine restano a 520. */
+.home .testata.e-con {
+  min-height: clamp(26rem, 75vh, 50rem);
+}
+
+@media (max-width: 767px) {
+  .home .testata.e-con {
+    min-height: clamp(26rem, 65vh, 38rem);
+  }
+}
+/* Velo in Blu Profondo dietro ai testi: una sfumatura dal basso e una da sinistra, larghe
+   quanto la foto. Non un'ellisse come nel Figma: finiva dentro la foto, sembrava una
+   macchia e lasciava scoperta la fine dei titoli lunghi. Le tappe intermedie seguono una
+   curva, così non si vede dove la sfumatura comincia. */
 .testata.e-con::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(900px 420px at calc(max(0px, 50% - 720px) + 440px) calc(100% - 110px), rgba(0, 65, 97, 0.68) 0%, rgba(0, 65, 97, 0.64) 35%, rgba(0, 65, 97, 0.45) 58%, rgba(0, 65, 97, 0.18) 80%, rgba(0, 65, 97, 0) 100%);
+  background-image: linear-gradient(to top, rgba(0, 65, 97, 0.7) 0%, rgba(0, 65, 97, 0.58) 25%, rgba(0, 65, 97, 0.28) 50%, rgba(0, 65, 97, 0.07) 72%, rgba(0, 65, 97, 0) 88%), linear-gradient(to right, rgba(0, 65, 97, 0.28) 0%, rgba(0, 65, 97, 0.2) 35%, rgba(0, 65, 97, 0.08) 62%, rgba(0, 65, 97, 0) 85%);
 }
 
-/* Su telefono i testi occupano tutta la larghezza: sfumatura dal basso. */
+/* Su telefono i testi occupano tutta la larghezza: basta la sfumatura dal basso, più alta. */
 @media (max-width: 767px) {
   .testata.e-con::after {
-    background-image: linear-gradient(rgba(0, 65, 97, 0) 15%, rgba(0, 65, 97, 0.6) 55%, rgba(0, 65, 97, 0.75) 100%);
+    background-image: linear-gradient(to top, rgba(0, 65, 97, 0.8) 0%, rgba(0, 65, 97, 0.7) 35%, rgba(0, 65, 97, 0.4) 60%, rgba(0, 65, 97, 0.1) 82%, rgba(0, 65, 97, 0) 95%);
   }
 }
 .testata.e-con > .e-con-inner,
@@ -65,6 +77,14 @@
 
 .testata .elementor-widget-heading .elementor-heading-title {
   text-align: left;
+}
+
+/* Sottotitolo fatto con un widget Titolo invece che con un testo. */
+.testata .elementor-heading-title:not(h1) {
+  font-family: "Muli", Sans-serif;
+  font-size: clamp(1rem, 0.9071rem + 0.381vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .testata .elementor-widget-text-editor {

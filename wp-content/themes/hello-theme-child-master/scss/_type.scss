@@ -13,12 +13,14 @@
 //   h4       Card/Titolo piccolo                    H4
 //   h5       H3 / Mobile/H3 (Muli)                  H5
 //   lead     paragrafo d'apertura                   "Testo Grande"
+//   invito   link d'invito                          classe link-invito (non nel kit)
 //   body     Paragrafo                              testo corrente, H6
 //   small    Nota                                   note, testi secondari
 //   button   Button                                 pulsanti
 //
 // body e button sono più grandi del Figma originale (16 e 14 fissi): deciso il
 // 2026-12-15, il sito si rivolge a famiglie e partiva da 20 e 21px.
+// Anche lead è più grande del Figma (22→26): sulla home il paragrafo si perdeva.
 
 @use 'fluid' as fl;
 
@@ -28,7 +30,8 @@ $sizes: (
 	h3: fl.fluid(22, 27),
 	h4: fl.fluid(20, 24),
 	h5: fl.fluid(17, 18),
-	lead: fl.fluid(22, 26),
+	lead: fl.fluid(24, 32),
+	invito: fl.fluid(22, 26),
 	body: fl.fluid(16, 18),
 	small: 0.875rem,
 	button: fl.fluid(14, 16),
