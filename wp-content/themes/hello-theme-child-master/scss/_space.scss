@@ -1,0 +1,27 @@
+// Scala delle spaziature: le variabili spazio/… del Figma, con lo stesso numero nel nome
+// (il valore desktop). I passi piccoli, dentro un componente, sono fissi; quelli grandi,
+// fra blocchi e sezioni, si stringono sul telefono.
+//
+// Nei moduli: gap: var(--lvdt-space-16). Nell'editor Elementor: unità personalizzata
+// (la matita) e lo stesso testo.
+
+@use 'fluid' as fl;
+
+$spaces: (
+	4: 0.25rem,
+	10: 0.625rem,
+	12: 0.75rem,
+	16: 1rem,
+	20: 1.25rem,
+	24: 1.5rem,
+	32: fl.fluid(24, 32),
+	48: fl.fluid(32, 48),
+	80: fl.fluid(48, 80),
+	page: fl.fluid(20, 80), // margine laterale della pagina
+);
+
+@mixin variables {
+	@each $name, $value in $spaces {
+		--lvdt-space-#{$name}: #{$value};
+	}
+}

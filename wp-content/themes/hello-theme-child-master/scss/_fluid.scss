@@ -1,0 +1,30 @@
+// Misure elastiche: un valore che cresce in modo continuo fra i due mockup del Figma,
+// 390px (pagina "Mobile") e 1440px (desktop), e resta fermo fuori da quell'intervallo.
+// Dentro non servono breakpoint: quelli di _breakpoints.scss restano per i cambi di
+// layout (colonne, menu), non per le grandezze.
+//
+// Uso:
+//   @use 'fluid' as fl;
+//   font-size: fl.fluid(16, 18);   // 16px a 390, 18px a 1440
+//
+// Il risultato è in rem + vw, non solo in vw: così lo zoom del testo del browser
+// continua a funzionare.
+
+@use 'sass:math';
+
+$from: 390;
+$to: 1440;
+
+@function -round($n) {
+	@return math.div(math.round($n * 10000), 10000);
+}
+
+@function fluid($min, $max) {
+	$slope: math.div($max - $min, $to - $from);
+	$base: -round(math.div($min - $slope * $from, 16)) * 1rem;
+	@return clamp(
+		#{-round(math.div($min, 16)) * 1rem},
+		#{$base} + #{-round($slope * 100) * 1vw},
+		#{-round(math.div($max, 16)) * 1rem}
+	);
+}

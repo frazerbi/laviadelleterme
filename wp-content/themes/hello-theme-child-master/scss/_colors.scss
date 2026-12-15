@@ -37,6 +37,7 @@
 }
 
 $grey: #424242;
+$grey-soft: #6b6b6b;     // testo secondario, 5,3:1 sul bianco: il globale "Testo" del kit
 $line-soft: tint($grey, 0.1);
 $line: tint($grey, 0.12);
 $line-strong: tint($grey, 0.15);
@@ -44,6 +45,8 @@ $line-strong: tint($grey, 0.15);
 // ---- Fondi e card dello shop ----
 // Le stesse variabili del Figma (sfondo/…, testo/…, bordo/leggero).
 $bg-grey: #f1f1f1;       // etichette e riquadri neutri: il "Light Bg Grey" del kit Elementor
+$bg-band: #eef5f8;       // fascia azzurra ("Fondo Fascia" del kit)
+$line-field: #8c8c8c;    // bordo dei campi, 3,4:1 sul bianco ("Bordo Campi" del kit)
 $line-card: #ddd;        // bordo e separatori delle card
 $chip: #e6f1f6;          // pillola della durata
 $chip-text: #00577a;     // 6,9:1 su $chip

@@ -1,0 +1,51 @@
+// Scala dei testi del sito, per ruolo. Sono gli stili del Figma (Fondamenta → Testi):
+// il primo valore è quello mobile, il secondo quello desktop.
+//
+// style.scss li pubblica come variabili CSS (--lvdt-text-…, --lvdt-leading-…) e il kit
+// Elementor le usa nei suoi campi (design/kit/collega-kit.php), quindi una misura si
+// cambia qui e vale per Elementor, per il tema e per il plugin.
+// Nei moduli si scrive font-size: var(--lvdt-text-body), non un numero.
+//
+//   ruolo    Figma                                  usato dal kit per
+//   title    Titolo Inizio pagina / Mobile/Titolo   H1, il titolo sulla testata
+//   h2       H1 / Mobile/H1                         H2, titoli di sezione
+//   h3       Card/Titolo / Mobile/H2                H3, titoli di card e di blocco
+//   h4       Card/Titolo piccolo                    H4
+//   h5       H3 / Mobile/H3 (Muli)                  H5
+//   lead     paragrafo d'apertura                   "Testo Grande"
+//   body     Paragrafo                              testo corrente, H6
+//   small    Nota                                   note, testi secondari
+//   button   Button                                 pulsanti
+//
+// body e button sono più grandi del Figma originale (16 e 14 fissi): deciso il
+// 2026-12-15, il sito si rivolge a famiglie e partiva da 20 e 21px.
+
+@use 'fluid' as fl;
+
+$sizes: (
+	title: fl.fluid(36, 65),
+	h2: fl.fluid(28, 36),
+	h3: fl.fluid(22, 27),
+	h4: fl.fluid(20, 24),
+	h5: fl.fluid(17, 18),
+	lead: fl.fluid(22, 26),
+	body: fl.fluid(16, 18),
+	small: 0.875rem,
+	button: fl.fluid(14, 16),
+);
+
+$leadings: (
+	title: 1.1,
+	heading: 1.3,
+	lead: 1.4,
+	body: 1.5,
+);
+
+@mixin variables {
+	@each $name, $value in $sizes {
+		--lvdt-text-#{$name}: #{$value};
+	}
+	@each $name, $value in $leadings {
+		--lvdt-leading-#{$name}: #{$value};
+	}
+}

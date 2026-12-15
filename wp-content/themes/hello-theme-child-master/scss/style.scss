@@ -4,7 +4,7 @@ Theme URI: https://laviadelleterme.it/
 Description: Tema figlio di Hello Elementor per La Via delle Terme: personalizzazioni WooCommerce (checkout, order-pay, thank-you, account) e integrazione con il sistema di prenotazione TermeGest.
 Author: Francesco Zerbinato
 Template: hello-elementor
-Version: 2.3.4
+Version: 2.4.0
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -20,6 +20,8 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
 @use 'sass:meta';
 @use 'fonts' as f;
 @use 'colors' as c;
+@use 'type';
+@use 'space';
 
 /* ============================================================
    Foglio principale del tema: solo regole realmente globali.
@@ -35,6 +37,22 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
      features/thankyou/     pagina order-received
    ============================================================ */
 
+
+/* ============================================================
+   Testi e spaziature
+   ============================================================
+   La scala del design, in un posto solo: i valori stanno in
+   _type.scss e _space.scss, qui diventano variabili CSS. Le leggono
+   il kit Elementor (design/kit/collega-kit.php), i moduli del tema
+   e chi scrive a mano una misura nell'editor.
+   Uno stile impostato su un singolo widget vince sempre: togliendolo
+   dall'editor compare quello di qui.
+   ============================================================ */
+
+:root {
+  @include type.variables;
+  @include space.variables;
+}
 
 /* ============================================================
    Raggi degli angoli — tre taglie
@@ -100,10 +118,11 @@ body {
   --lvdt-button-bg: var( --e-global-color-57f91e2, #0074a0 );
   --lvdt-button-color: var( --e-global-color-31904c4d, #fff );
   --lvdt-button-font: #{meta.inspect(f.$base)}; // inspect() tiene le virgolette di "Muli"
-  --lvdt-button-font-size: 1.3rem;
+  --lvdt-button-font-size: var( --lvdt-text-button );
   --lvdt-button-font-weight: 400;
-  --lvdt-button-line-height: 1.3rem;
-  --lvdt-button-padding: 0.9rem 2rem 1.1rem;
+  --lvdt-button-line-height: 1.3;
+  // Alto 46px come nel Figma. 2px in più sotto: Muli sta basso nella riga.
+  --lvdt-button-padding: 0.6875rem 1.6875rem 0.8125rem;
 }
 
 /* Globale di proposito: la stessa classe esce nell'area account,

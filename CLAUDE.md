@@ -449,6 +449,24 @@ iOS zoom (checkout, lost-password) 1080 → `max(tablet)`, and the menu promo bu
 `order-pay` (two-column layout), and it is **deliberate** (decided 2026-11-13): at exactly 1024px (iPad landscape) the
 normal checkout — Elementor's Checkout widget — is already two columns, and order-pay is the same experience on the
 retry, so it switches at the same width. Don't "fix" it to `bp.up-from(tablet)`.
+**Testi e spaziature: il tema è l'unica fonte, il kit Elementor la legge (dal 2026-12-15, tema 2.4.0).** La scala del
+Figma sta in `scss/_type.scss` e `scss/_space.scss`; `style.scss` la pubblica su `:root` come `--lvdt-text-*`,
+`--lvdt-leading-*` e `--lvdt-space-*` (lo stesso numero delle variabili Figma `spazio/…`). I valori sono elastici:
+`fl.fluid(mobile, desktop)` di `_fluid.scss` fa un `clamp()` fra 390 e 1440px, quindi **per le grandezze non si scrivono
+breakpoint**, che restano per i cambi di layout. Testo 16→18 e pulsanti 14→16 (decisione dell'utente: più grandi del
+Figma, che ha 16 e 14 fissi); i titoli sono quelli del Figma.
+- **Kit**: i campi di Impostazioni sito valgono `var(--lvdt-text-…)` (unità personalizzata), senza valori per
+  dispositivo. Lo fa `design/kit/collega-kit.php` (prova / applica / annulla). Sta nel DB, quindi va lanciato in ogni
+  ambiente dopo il deploy del tema, e **in locale di nuovo dopo ogni `ddev pull`** finché la produzione non l'ha
+  ricevuto. Una misura si cambia in `_type.scss`, mai nel kit. I colori restano hex nel kit (il selettore non accetta
+  variabili) e vanno tenuti uguali a `_colors.scss`.
+- **Lo stile impostato sul singolo widget vince, ed è voluto** (deciso dall'utente): il sito passa al nuovo design pagina
+  per pagina, man mano che l'utente toglie gli stili a mano dall'editor. Non forzare i widget da CSS e non usare classi
+  sul `body` per attivare il nuovo stile. Quel che non aveva uno stile a mano è cambiato subito ovunque.
+- Il globale "Testo Grande" vale `lead` (22→26): è per i paragrafi d'apertura. I titoli che lo usano (footer, home,
+  card) vanno riportati al loro H2/H3, togliendo il globale.
+- La larghezza del contenitore nel kit è ancora 1500px, contro i 1280 del Figma: si cambia insieme alle pagine.
+
 **Status colours come from `scss/_colors.scss`** (`@use 'colors' as c;`): for each of red/amber/green a full-strength
 colour (`c.$red` `#c81e1e` — borders, dots, `accent-color`, base of the tints) and a text colour (`c.$red-text`), with
 the tints derived by `c.tint(c.$red, c.$tint-notice)` (0.18 notices, 0.1 badges, 0.06 in-page boxes) instead of

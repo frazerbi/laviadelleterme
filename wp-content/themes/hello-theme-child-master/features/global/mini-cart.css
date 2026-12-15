@@ -133,9 +133,8 @@
 }
 
 /* ---- Pulsanti ---- */
-/* Il carattere è quello dei pulsanti del sito, ma a 1rem: il 1.3rem di
-   --lvdt-button-font-size in un pannello largo 420px manda "Visualizza
-   carrello" a capo sul telefono.
+/* Carattere e misura sono quelli dei pulsanti del sito. Il padding è del
+   widget.
 
    Il bordo prende il colore di sfondo che il pulsante ha a riposo (la
    stessa variabile che imposta l'editor): in hover Elementor porta lo
@@ -143,7 +142,7 @@
    bianco lasciando solo il testo. */
 .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__footer-buttons .elementor-button {
   font-family: var(--lvdt-button-font);
-  font-size: 1rem;
+  font-size: var(--lvdt-button-font-size);
   line-height: 1.2;
   text-transform: uppercase;
   border: 1px solid transparent;

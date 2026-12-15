@@ -115,6 +115,9 @@ Node. La cartella scss/ invece non va sul server (esclusa in deploy.yml, e non v
 caricata via FTP). Una modifica fatta direttamente a un .css si perde alla compilazione
 successiva: va riportata nel .scss.
 
+Testi e spaziature: da scss/_type.scss e scss/_space.scss, pubblicati come variabili
+--lvdt-text-* e --lvdt-space-*. Le legge anche il kit Elementor: una misura si cambia qui.
+
 Breakpoint: da scss/_breakpoints.scss, copia di quelli impostati in Elementor
 (Impostazioni sito -> Layout -> Breakpoint; mobile 767, tablet 1024). Si usano con
 @use 'breakpoints' as bp; e @include bp.max(mobile) { ... }. Se cambiano in Elementor,

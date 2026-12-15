@@ -4,7 +4,7 @@ Theme URI: https://laviadelleterme.it/
 Description: Tema figlio di Hello Elementor per La Via delle Terme: personalizzazioni WooCommerce (checkout, order-pay, thank-you, account) e integrazione con il sistema di prenotazione TermeGest.
 Author: Francesco Zerbinato
 Template: hello-elementor
-Version: 2.3.4
+Version: 2.4.0
 Text Domain: hello-elementor-child
 License: GNU General Public License v3 or later.
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -27,6 +27,42 @@ Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, fe
      features/checkout/     checkout e order-pay
      features/thankyou/     pagina order-received
    ============================================================ */
+/* ============================================================
+   Testi e spaziature
+   ============================================================
+   La scala del design, in un posto solo: i valori stanno in
+   _type.scss e _space.scss, qui diventano variabili CSS. Le leggono
+   il kit Elementor (design/kit/collega-kit.php), i moduli del tema
+   e chi scrive a mano una misura nell'editor.
+   Uno stile impostato su un singolo widget vince sempre: togliendolo
+   dall'editor compare quello di qui.
+   ============================================================ */
+:root {
+  --lvdt-text-title: clamp(2.25rem, 1.5768rem + 2.7619vw, 4.0625rem);
+  --lvdt-text-h2: clamp(1.75rem, 1.5643rem + 0.7619vw, 2.25rem);
+  --lvdt-text-h3: clamp(1.375rem, 1.2589rem + 0.4762vw, 1.6875rem);
+  --lvdt-text-h4: clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem);
+  --lvdt-text-h5: clamp(1.0625rem, 1.0393rem + 0.0952vw, 1.125rem);
+  --lvdt-text-lead: clamp(1.375rem, 1.2821rem + 0.381vw, 1.625rem);
+  --lvdt-text-body: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem);
+  --lvdt-text-small: 0.875rem;
+  --lvdt-text-button: clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem);
+  --lvdt-leading-title: 1.1;
+  --lvdt-leading-heading: 1.3;
+  --lvdt-leading-lead: 1.4;
+  --lvdt-leading-body: 1.5;
+  --lvdt-space-4: 0.25rem;
+  --lvdt-space-10: 0.625rem;
+  --lvdt-space-12: 0.75rem;
+  --lvdt-space-16: 1rem;
+  --lvdt-space-20: 1.25rem;
+  --lvdt-space-24: 1.5rem;
+  --lvdt-space-32: clamp(1.5rem, 1.3143rem + 0.7619vw, 2rem);
+  --lvdt-space-48: clamp(2rem, 1.6286rem + 1.5238vw, 3rem);
+  --lvdt-space-80: clamp(3rem, 2.2571rem + 3.0476vw, 5rem);
+  --lvdt-space-page: clamp(1.25rem, -0.1429rem + 5.7143vw, 5rem);
+}
+
 /* ============================================================
    Raggi degli angoli — tre taglie
    ============================================================
@@ -89,10 +125,10 @@ body {
   --lvdt-button-bg: var( --e-global-color-57f91e2, #0074a0 );
   --lvdt-button-color: var( --e-global-color-31904c4d, #fff );
   --lvdt-button-font: "Muli", Sans-serif;
-  --lvdt-button-font-size: 1.3rem;
+  --lvdt-button-font-size: var( --lvdt-text-button );
   --lvdt-button-font-weight: 400;
-  --lvdt-button-line-height: 1.3rem;
-  --lvdt-button-padding: 0.9rem 2rem 1.1rem;
+  --lvdt-button-line-height: 1.3;
+  --lvdt-button-padding: 0.6875rem 1.6875rem 0.8125rem;
 }
 
 /* Globale di proposito: la stessa classe esce nell'area account,

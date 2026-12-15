@@ -6,7 +6,7 @@ colors:
   blu-profondo: "#004161"
   turchese-ligure: "#42ACB8"
   grigio-testo: "#424242"
-  grigio-tenue: "#7A7A7A"
+  grigio-tenue: "#6B6B6B"
   fondo-grigio: "#F1F1F1"
   bianco: "#FFFFFF"
   rosso: "#C81E1E"
@@ -18,35 +18,39 @@ colors:
 typography:
   display:
     fontFamily: "Amiri, Georgia, serif"
-    fontSize: "5rem"
+    fontSize: "clamp(2.25rem, 1.5768rem + 2.7619vw, 4.0625rem)"
     fontWeight: 400
+    lineHeight: 1.1
   lead:
     fontFamily: "Amiri, Georgia, serif"
-    fontSize: "3.2rem"
+    fontSize: "clamp(1.375rem, 1.2821rem + 0.381vw, 1.625rem)"
     fontWeight: 400
-    lineHeight: "3.6rem"
+    lineHeight: 1.4
   headline:
     fontFamily: "Amiri, Georgia, serif"
-    fontSize: "3.2rem"
-    fontWeight: 700
-  title:
-    fontFamily: "Amiri, Georgia, serif"
-    fontSize: "2.4rem"
-    fontWeight: 600
-  subtitle:
-    fontFamily: "Amiri, Georgia, serif"
-    fontSize: "2rem"
-    fontWeight: 600
-  body:
-    fontFamily: "Muli, sans-serif"
-    fontSize: "20px"
+    fontSize: "clamp(1.75rem, 1.5643rem + 0.7619vw, 2.25rem)"
     fontWeight: 400
     lineHeight: 1.3
+  title:
+    fontFamily: "Amiri, Georgia, serif"
+    fontSize: "clamp(1.375rem, 1.2589rem + 0.4762vw, 1.6875rem)"
+    fontWeight: 700
+    lineHeight: 1.3
+  subtitle:
+    fontFamily: "Amiri, Georgia, serif"
+    fontSize: "clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem)"
+    fontWeight: 700
+    lineHeight: 1.3
+  body:
+    fontFamily: "Muli, sans-serif"
+    fontSize: "clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem)"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "Muli, sans-serif"
-    fontSize: "1.3rem"
+    fontSize: "clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem)"
     fontWeight: 400
-    lineHeight: "1.3rem"
+    lineHeight: 1.3
 rounded:
   sm: "3px"
   md: "10px"
@@ -57,7 +61,7 @@ components:
     textColor: "{colors.bianco}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "0.9rem 2rem 1.1rem"
+    padding: "0.6875rem 1.6875rem 0.8125rem"
   button-primary-hover:
     backgroundColor: "{colors.bianco}"
     textColor: "{colors.blu-terme}"
@@ -125,7 +129,7 @@ Una palette d'acqua: un blu profondo per l'azione, un turchese per il mare, il r
 
 ### Neutral
 - **Grigio Testo** (#424242): titoli e testo, il "Secondario" del kit; base delle tre linee del tema (vedi Shapes).
-- **Grigio Tenue** (#7A7A7A): il globale "Testo" del kit, per il testo secondario.
+- **Grigio Tenue** (#6B6B6B): il globale "Testo" del kit, per il testo secondario.
 - **Fondo Grigio** (#F1F1F1): fondo dei campi della checkout e dei riquadri di pagamento.
 - **Bianco** (#FFFFFF): il fondo del sito e il testo sulle fasce colorate.
 
@@ -146,19 +150,18 @@ una tripletta `rgba()` scritta a mano.
 
 **Display Font:** Amiri (con Georgia, serif). Un serif classico dalle terminazioni morbide: dà il tono storico e
 calmo, da cartolina. Titoli H1–H4, paragrafi d'apertura in grande, link d'invito.
-**Body Font:** Muli (sans-serif). Geometrico e leggero, leggibile a 18–22px: testo, prezzi, pulsanti, menu, form.
+**Body Font:** Muli (sans-serif). Geometrico e leggero, leggibile a 16–18px: testo, prezzi, pulsanti, menu, form.
 
 ### Hierarchy
-- **Display** (Amiri 400, 5rem; 4.8rem laptop, 4rem tablet, 3rem mobile): H1, di solito bianco sopra la foto di
-  testata.
-- **Lead** (Amiri 400, 3.2rem/3.6rem; 2.4rem laptop, 2.2rem tablet-extra, 1.8rem/1.2 mobile): il globale "Testo
-  Grande", per il paragrafo d'apertura centrato sotto la testata.
-- **Headline** (Amiri 700, 3.2rem; 2.8rem tablet, 2.4rem mobile): H2, titoli di sezione ("Destinazioni").
-- **Title** (Amiri 600, 2.4rem; 1.8rem mobile): H3, titoli di card e di blocco.
-- **Subtitle** (Amiri 600, 2rem): H4.
-- **Body** (Muli 400, 20px/1.3; 18px mobile, 22px widescreen): testo corrente.
-- **Label** (Muli 400, 1.3rem/1.3rem, maiuscolo; 1.2rem mobile): pulsanti. Anche le voci del menu sono in Muli
-  maiuscolo, più piccole.
+Dal 2026-12-15 la scala sta in `scss/_type.scss` (`--lvdt-text-*`) e il kit Elementor la legge. I valori crescono in
+modo continuo da 390 a 1440px. I widget con uno stile a mano nell'editor tengono il loro finché non viene tolto.
+- **Display** (Amiri 400, 36→65px, interlinea 1.1): H1, il titolo sulla foto di testata.
+- **Headline** (Amiri 400, 28→36px, 1.3): H2, titoli di sezione ("Destinazioni").
+- **Title** (Amiri 700, 22→27px, 1.3): H3, titoli di card e di blocco.
+- **Subtitle** (Amiri 700, 20→24px, 1.3): H4.
+- **Lead** (Amiri 400, 22→26px, 1.4): il globale "Testo Grande", per il paragrafo d'apertura, non per i titoli.
+- **Body** (Muli 400, 16→18px, 1.5): testo corrente. Note a 14px.
+- **Label** (Muli 400, 14→16px, 1.3, maiuscolo): pulsanti. Anche le voci del menu sono in Muli maiuscolo.
 
 **The Serif Speaks Rule.** Amiri parla: titoli, aperture, inviti. Muli informa: testo, prezzi, pulsanti, menu,
 campi. Mai Amiri in un pulsante o in un form; mai Muli per H1–H4.
@@ -206,8 +209,8 @@ per ruolo. Un valore scritto a mano (5px, 8px, 14px) è un errore.
 
 ### Pulsanti
 Pieni, in maiuscolo, sicuri: il pulsante è sempre la cosa più chiara del blocco.
-- **Primario**: fondo Blu Terme, testo bianco, Muli 1.3rem maiuscolo, bordo 1px dello stesso blu, padding
-  0.9rem 2rem 1.1rem (1rem sotto su mobile). Hover: si inverte, fondo bianco e testo e bordo blu.
+- **Primario**: fondo Blu Terme, testo bianco, Muli 14→16px maiuscolo, bordo 1px dello stesso blu, padding
+  0.6875rem 1.6875rem 0.8125rem. Hover: si inverte, fondo bianco e testo e bordo blu.
 - **Su fascia turchese**: fondo bianco, testo Turchese Ligure, più piccolo ("SCOPRI LE DATE").
 - **Dentro un notice**: contorno nel colore del notice, fondo trasparente; hover pieno nel colore con testo bianco.
 - **PROMO nel menu**: piccolo, pieno blu, raggio 3px, hover invertito.
