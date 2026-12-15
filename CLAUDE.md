@@ -731,8 +731,7 @@ blue and turquoise (contrasts in `_colors.scss`). To stop the animation, colour,
 `a`/`button` **at rest** (with `outline-style: none` they draw nothing), so focus only flips the style, which doesn't
 interpolate. **Not on inputs at rest**: Stripe copies the hidden sampler input's `outline` into the card iframe.
 **Known, not fixed in CSS:** on Elementor form buttons whose widget sets an explicit "Normal" text colour (the
-registration forms: templates 93082, 67328, 66809, global widget 91270, Checkout 960; and the availability form
-92477), keyboard focus shows white text on white — the kit's `button:focus` colours (white bg, blue text) lose to the
+registration forms: the login page 93082 and Checkout 960), keyboard focus shows white text on white — the kit's `button:focus` colours (white bg, blue text) lose to the
 widget's per-element rest colour, and Elementor emits a per-element rule only for `:hover`. Mouse hover is fine. Fix
 in the editor by clearing that text colour so the kit governs; no generic CSS can know each form's hover colours.
 
