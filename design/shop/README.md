@@ -129,7 +129,8 @@ fissare), non tutto l'anno.
 Componenti nuovi nella sezione `Regala` di Componenti: `Card ingresso` (Evidenza = Nessuna/Oro/Completo/Natale),
 `Selettore giorni`, `Card esperienza` (Layout = Verticale/Orizzontale). Font del Figma (Playfair/Open Sans), non
 Amiri/Mulish della bozza. Dal 2026-12-14 oro, rosso Natale e gli azzurri della fascia sono variabili Figma (vedi la review dello
-shop); in `_colors.scss` vanno aggiunti all'implementazione. Il rosso Natale è ora il rosso di stato.
+shop); in `_colors.scss` vanno aggiunti all'implementazione. Dal 2026-12-15 il rosso Natale
+è un colore suo, `#B0263E` (vedi "Rosso natalizio").
 
 ## Verifica dei dati (2026-12-09)
 
@@ -349,7 +350,7 @@ si vede sempre. I prodotti 27370 e 124174 restano **sempre pubblicati**: li vend
 **Fondo azzurro largo quanto il contenuto** (2026-12-15): sta nel contenitore interno "Riquadro" (1280px, raggio 12), come
 la fascia blu sotto, e non più da bordo a bordo; su mobile resta a tutta larghezza. Provate e scartate dall'utente
 quattro alternative alla sezione (card ripulite, card con foto e Gold a parte, listino, tabella):
-https://claude.ai/artifact/KRU1JD6W1hBmJSJUYBEsoX. Il Figma ha ancora la versione di prima.
+https://claude.ai/artifact/KRU1JD6W1hBmJSJUYBEsoX. Il Figma è allineato (vedi sotto).
 
 **Selettore e bordi** (2026-12-15): resta il selettore del Figma, ma con i valori del tema: bordo 1px, raggio 3px
 (`--lvdt-radius-sm`) e padding del pulsante compatto (`0.55rem 1.25rem 0.65rem`, come nei notice), usato anche dai pulsanti
@@ -360,7 +361,14 @@ https://claude.ai/artifact/4fbZnBbmX635TVR3WuyNtE.
 **Rosso natalizio** (2026-12-15): `#B0263E` (`c.$christmas`) per bordo e badge dei biglietti natalizi, al posto del rosso degli
 errori `#C81E1E`, che resta sulle ✗.
 
-**Testi diversi dal Figma** (chiesti dall'utente il 2026-12-15): l'apertura è la frase che era già sul sito ("I coupon
+**Figma allineato al sito** (2026-12-15), desktop e mobile:
+- variabili: `bacca/500` (`#B0263E`, `c.$christmas`), usata da `bordo/natale`; `bordo/brand-secondario` (`c.$turquoise`)
+  e `bordo/oro` (`c.$gold`). I tre bordi sono anche fra i campioni di `Fondamenta`;
+- componenti: `Selettore giorni`, `Card ingresso` e le loro versioni mobile, con bordi, spazi, colori e badge del sito;
+- frame: il contenitore "Riquadro" largo 1280px e i testi di apertura, ingressi e Private SPA;
+- il pulsante compatto di `Card esperienza` vale ovunque sia usata: anche Carrello, Saint-Vincent e Carrello mobile.
+
+**Testi diversi dal primo Figma** (chiesti dall'utente il 2026-12-15, ora riportati anche lì): l'apertura è la frase che era già sul sito ("I coupon
 consentono di acquistare l'ingresso…"); il sottotitolo degli ingressi nomina la Svizzera, solo con il Gold Ticket; le due
 Private SPA dicono "a Saint-Vincent".
 
