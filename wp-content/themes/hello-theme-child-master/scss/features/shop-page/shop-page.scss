@@ -3,6 +3,7 @@
 
 @use 'breakpoints' as bp;
 @use 'colors' as c;
+@use 'fonts' as f;
 
 /* ============================================================
    Pagina shop "Regala un coupon"
@@ -18,7 +19,7 @@
 
 /* ---- Selettore dei giorni (widget Schede) ----
    Bordo e raggio sono quelli dei pulsanti del tema (1px, --lvdt-radius-sm); il padding
-   delle voci, nel widget, è quello del pulsante compatto dei notice. */
+   e il corpo delle voci stanno nel widget. */
 
 .selettore-giorni .e-n-tabs > .e-n-tabs-heading {
   align-self: center;
@@ -29,12 +30,32 @@
   border-radius: var(--lvdt-radius-sm);
 }
 .selettore-giorni .e-n-tabs-heading .e-n-tab-title {
-  min-height: 44px;
+  min-height: 56px;
   line-height: 24px;
 }
 /* Ogni etichetta ha la versione lunga e quella corta per mobile. */
 .selettore-giorni .e-n-tab-title .corta {
   display: none;
+}
+
+/* Passi numerati: "1 Scegli i giorni", "2 Scegli l'ingresso" (uno per scheda). */
+.passo-shop .elementor-heading-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.passo-shop .passo-shop__numero {
+  flex: 0 0 32px;
+  height: 32px;
+  border: 1px solid var(--lvdt-button-bg);
+  border-radius: 50%;
+  background-color: #fff;
+  font-family: f.$base;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
 }
 
 /* ---- Card ingresso ---- */
@@ -374,6 +395,7 @@
   .selettore-giorni .e-n-tabs-heading .e-n-tab-title {
     flex: 1 1 0;
     min-width: 0;
+    min-height: 48px;
   }
   .selettore-giorni .e-n-tab-title .lunga {
     display: none;

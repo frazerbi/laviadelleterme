@@ -353,10 +353,16 @@ quattro alternative alla sezione (card ripulite, card con foto e Gold a parte, l
 https://claude.ai/artifact/KRU1JD6W1hBmJSJUYBEsoX. Il Figma è allineato (vedi sotto).
 
 **Selettore e bordi** (2026-12-15): resta il selettore del Figma, ma con i valori del tema: bordo 1px, raggio 3px
-(`--lvdt-radius-sm`) e padding del pulsante compatto (`0.55rem 1.25rem 0.65rem`, come nei notice), usato anche dai pulsanti
+(`--lvdt-radius-sm`). Il padding del pulsante compatto (`0.55rem 1.25rem 0.65rem`, come nei notice) è quello dei pulsanti
 "Scegli". La card "Il più completo" ha bordo e badge nel turchese del footer e il Gold Ticket ha anche il bordo oro: in blu, il colore delle azioni, sembrava selezionata. Provate e
 scartate dall'utente altre versioni: riquadri con pallino, barra a segmenti e le cinque di
 https://claude.ai/artifact/4fbZnBbmX635TVR3WuyNtE.
+
+**Scelta dei giorni più in evidenza** (2026-12-15, chiesta dal cliente): "In che giorni?" è diventato "1 Scegli i giorni" e
+sopra le card c'è "2 Scegli l'ingresso", ripetuto in ognuna delle tre schede perché sta dopo la loro nota. Sono widget
+Titolo con la classe `passo-shop`; il numero è uno `<span class="passo-shop__numero">` nel testo del titolo. Le voci del
+selettore sono alte 56px (48 su mobile) con testo a 19px e padding `0.8/1.75/0.9rem`. Scelta fra quattro proposte (frame
+"Proposta scelta giorni – confronto", pagina Regala): l'utente ha unito A e D. Figma allineato, desktop e mobile.
 
 **Rosso natalizio** (2026-12-15): `#B0263E` (`c.$christmas`) per bordo e badge dei biglietti natalizi, al posto del rosso degli
 errori `#C81E1E`, che resta sulle ✗.
