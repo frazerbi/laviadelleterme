@@ -17,13 +17,13 @@
    tramite le variabili di Elementor, che per elemento avrebbero la meglio:
    così le testate esistenti cambiano senza doverle prima ripulire.
    Decide l'editor: foto e sua posizione, padding, tipografia, colori ed
-   eventuale sovrapposizione, che si somma all'alone.
+   eventuale sovrapposizione, che si somma al velo.
    ============================================================ */
 
 .testata.e-con {
   --padding-top: var(--lvdt-space-48);
   --padding-right: var(--lvdt-space-page);
-  --padding-bottom: #{fl.fluid(24, 72)};
+  --padding-bottom: #{fl.fluid(24, 48)};
   --padding-left: var(--lvdt-space-page);
   --content-width: min(100%, 1280px);
   min-height: fl.fluid(300, 520);
@@ -40,46 +40,33 @@
   }
 }
 
-/* Velo in Blu Profondo dietro ai testi: una sfumatura da sinistra, che copre tutta la
-   larghezza dei testi, e una dal basso. Non un'ellisse come nel Figma: finiva dentro la
-   foto, sembrava una macchia e lasciava scoperta la fine dei titoli lunghi. Dietro al
-   testo il velo è quasi pieno: il disturbo non è la luce della foto ma i dettagli
-   sottili (ringhiere, lettini), che con un velo leggero si confondono con le lettere.
-   A destra la foto resta libera. */
+/* Velo neutro e leggero, solo dal basso: la metà alta della foto resta a colori pieni.
+   Non blu (tingeva tutta la foto) e non da sinistra. Può essere leggero se il testo cade
+   su una zona calma: si sceglie con la posizione della foto nell'editor, sulla home "in
+   basso al centro", così il titolo sta sull'acqua e non sulla ringhiera. Con una foto
+   nuova, verificare la leggibilità. */
 .testata.e-con::after {
+  --velo: 0.5;
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(
-      to right,
-      c.tint(c.$focus-ring, 0.78) 0%,
-      c.tint(c.$focus-ring, 0.74) 35%,
-      c.tint(c.$focus-ring, 0.62) 55%,
-      c.tint(c.$focus-ring, 0.34) 72%,
-      c.tint(c.$focus-ring, 0) 100%
-    ),
-    linear-gradient(
-      to top,
-      c.tint(c.$focus-ring, 0.5) 0%,
-      c.tint(c.$focus-ring, 0.38) 30%,
-      c.tint(c.$focus-ring, 0.12) 60%,
-      c.tint(c.$focus-ring, 0) 80%
-    );
+  opacity: var(--velo);
+  background-image: linear-gradient(
+    to top,
+    c.$veil 0%,
+    c.$veil 35%,
+    c.tint(c.$veil, 0.65) 55%,
+    c.tint(c.$veil, 0.2) 75%,
+    c.tint(c.$veil, 0) 90%
+  );
 }
-/* Sotto i 1024 i testi occupano tutta la larghezza: solo dal basso, più alta. */
-@include bp.max(tablet) {
+/* Su mobile il titolo va su più righe e sale sui dettagli della foto, che è già tagliata
+   ai lati e non si può spostare in verticale. */
+@include bp.max(mobile) {
   .testata.e-con::after {
-    background-image: linear-gradient(
-      to top,
-      c.tint(c.$focus-ring, 0.88) 0%,
-      c.tint(c.$focus-ring, 0.82) 45%,
-      c.tint(c.$focus-ring, 0.5) 68%,
-      c.tint(c.$focus-ring, 0.15) 86%,
-      c.tint(c.$focus-ring, 0) 100%
-    );
+    --velo: 0.6;
   }
 }
 
@@ -121,7 +108,7 @@
 .testata .elementor-widget-text-editor p:last-child {
   margin-bottom: 0;
 }
-/* Invito principale: bianco, perché il blu dei pulsanti sul velo blu non si stacca. */
+/* Invito principale: bianco, perché il blu dei pulsanti sulla foto scurita non si stacca. */
 .testata .elementor-widget-button {
   margin-top: var(--lvdt-space-16);
 }
