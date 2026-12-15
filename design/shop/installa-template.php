@@ -10,7 +10,7 @@
  * ATTENZIONE: se il template esiste già, le modifiche fatte nell'editor vengono sovrascritte.
  */
 
-$json = json_decode( str_replace( '{{SITO}}', home_url(), file_get_contents( $args[0] ) ), true );
+$json = json_decode( str_replace( 'https://laviadelleterme.it/', home_url( '/' ), file_get_contents( $args[0] ) ), true );
 if ( empty( $json['content'] ) ) {
 	WP_CLI::error( 'JSON non leggibile.' );
 }

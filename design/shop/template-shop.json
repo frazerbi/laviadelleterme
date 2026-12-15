@@ -2909,7 +2909,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "image": {
-                                            "url": "{{SITO}}/wp-content/uploads/2020/03/Biglietto-Massaggio1.jpg",
+                                            "url": "https://laviadelleterme.it/wp-content/uploads/2020/03/Biglietto-Massaggio1.jpg",
                                             "id": 1671,
                                             "alt": "Massaggio alla schiena",
                                             "source": "library"
@@ -3031,7 +3031,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "image": {
-                                            "url": "{{SITO}}/wp-content/uploads/2025/02/spa-privata-saint-vincent.jpg",
+                                            "url": "https://laviadelleterme.it/wp-content/uploads/2025/02/spa-privata-saint-vincent.jpg",
                                             "id": 84279,
                                             "alt": "Suite della Private SPA di Saint-Vincent",
                                             "source": "library"
@@ -3153,7 +3153,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "image": {
-                                            "url": "{{SITO}}/wp-content/uploads/2025/02/spa-privata-saint-vincent-2.jpg",
+                                            "url": "https://laviadelleterme.it/wp-content/uploads/2025/02/spa-privata-saint-vincent-2.jpg",
                                             "id": 84276,
                                             "alt": "Lettini per il massaggio di coppia nella Private SPA di Saint-Vincent",
                                             "source": "library"
@@ -3402,7 +3402,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "image": {
-                                            "url": "{{SITO}}/wp-content/uploads/2020/03/saint-vincent-hotel-e-terme-o-genova-appartamento-e-terme-per-2-persone-all-inclusive1.jpg",
+                                            "url": "https://laviadelleterme.it/wp-content/uploads/2020/03/saint-vincent-hotel-e-terme-o-genova-appartamento-e-terme-per-2-persone-all-inclusive1.jpg",
                                             "id": 1613,
                                             "alt": "Camera dell’hotel",
                                             "source": "library"
@@ -3524,7 +3524,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "image": {
-                                            "url": "{{SITO}}/wp-content/uploads/2020/10/DSC_9065.jpg",
+                                            "url": "https://laviadelleterme.it/wp-content/uploads/2020/10/DSC_9065.jpg",
                                             "id": 4310,
                                             "alt": "Piscina esterna con vista sulle montagne",
                                             "source": "library"

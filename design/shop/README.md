@@ -372,15 +372,25 @@ errori `#C81E1E`, che resta sulle ✗.
 consentono di acquistare l'ingresso…"); il sottotitolo degli ingressi nomina la Svizzera, solo con il Gold Ticket; le due
 Private SPA dicono "a Saint-Vincent".
 
-**Installazione su staging2 e in produzione** (prima il deploy del tema, poi il template, che sta nel DB):
+**Installazione su staging2 e in produzione**: prima il deploy del tema, poi il template, che sta nel DB. L'utente lo
+importa a mano (deciso il 2026-12-15):
+1. Template → Template salvati → Importa template → `design/shop/template-shop.json`. Il file è lo stesso per tutti i siti:
+   le foto puntano alla produzione e Elementor le scarica da lì, creando cinque copie nella libreria media.
+2. Theme Builder → condizioni del template: includi "Pagina negozio", escludi i risultati di ricerca. Da qui è online.
+3. Elementor → Strumenti → Rigenera file e dati; in produzione anche la cache di SiteGround.
+
+Provato in locale il 2026-12-15: la pagina importata ha lo stesso HTML di quella approvata, salvo id e percorso delle foto.
+Reimportarlo crea un secondo template, non aggiorna il primo.
+
+In alternativa lo script, che riusa le foto già presenti, aggiorna il template se esiste e imposta le condizioni:
 
 ```bash
 scp design/shop/template-shop.json design/shop/installa-template.php laviadelleterme:~/
 ssh laviadelleterme 'cd ~/www/<sito>/public_html && wp eval-file ~/installa-template.php ~/template-shop.json'
 ```
 
-Se il template è stato modificato nell'editor in locale, prima va riesportato nel JSON. Rilanciare lo script sovrascrive
-le modifiche fatte nell'editor di quell'ambiente.
+Se il template è stato modificato nell'editor in locale, prima va riesportato nel JSON, con `https://laviadelleterme.it` al
+posto dell'indirizzo locale. Lo script sovrascrive le modifiche fatte nell'editor di quell'ambiente.
 
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
