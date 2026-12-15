@@ -288,3 +288,21 @@ spariscono dopo il passaggio descritto sopra.
 
 In Figma (`4054:558`): il box "Quando vale" è stato tolto; sotto il titolo c'è la descrizione breve con la frase sui
 giorni, e subito sotto il link alle festività natalizie.
+
+## Versione mobile dello shop (2026-12-15)
+
+In Figma, pagina `Mobile`, sotto la fila principale (y=4700):
+- `Mobile – Regala – proposta` (`4200:1721`): la pagina intera a 390px con la scelta "Lunedì – venerdì";
+- `Mobile – Regala – proposta, altre scelte di giorni` (`4200:2171`): "Tutti i giorni" e "Festività natalizie".
+
+Testi, prezzi e ordine delle sezioni sono quelli del desktop. La frase della fascia "Prenota direttamente" è più
+corta (senza "senza codici da inserire dopo"). Componenti nuovi:
+- `Selettore giorni mobile` (`4199:1375`): una riga, con le etichette corte "Lun – ven", "Tutti i giorni",
+  "Festività". Quando "Festività" non si mostra le opzioni sono due e si allargano;
+- `Card ingresso mobile` (`4199:1289`, stesse quattro evidenze del desktop): nome e prezzo sulla stessa riga, voci ✓/✗
+  a 14px su una riga, nota del prezzo accanto alla durata. Alta circa 415px invece di 630;
+- `Card esperienza`, variante `Layout=Mobile` (`4199:1376`): foto alta 160.
+
+Nel codice è lo stesso HTML delle card desktop, disposto diversamente da CSS sotto il breakpoint mobile (767).
+Le etichette corte del selettore vanno stampate insieme a quelle lunghe, o scelte via CSS.
+Manca la versione mobile della pagina prodotto coupon.
