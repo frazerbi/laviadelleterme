@@ -1,6 +1,6 @@
 # Pagina shop — proposta di layout (bozza, 2026-11-11)
 
-Mockup della nuova `/shop/`. **Implementata in locale il 2026-12-15** (vedi "Implementazione della pagina shop" in fondo);
+Mockup della nuova `/shop/`. **Online in produzione dal 2026-12-16** (vedi "Implementazione della pagina shop" in fondo);
 la pagina prodotto coupon no. Cartella esclusa dal deploy (`.github/deploy-exclude.txt`).
 
 - **Canvas vivo**: https://claude.ai/artifact/8H6PMdGdjHEaEbyNUYtSCW (privato)
@@ -408,6 +408,14 @@ gli spazi di "Prenota e acquista". Contenitore "Intestazione": padding 104/88 (m
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
 il sito. Mettendo il SemiBold a 600 il grassetto torna vero, ma cambia ovunque.
+
+**Online in produzione dal 2026-12-16**, tema 2.8.6. Il template è stato importato come nuovo (129976), con le condizioni
+"Pagina negozio" e l'esclusione della ricerca; "Shop_ita" (215) è rimasto: per tornare indietro si tolgono le condizioni al nuovo.
+- Il kit Elementor in produzione **non** è collegato, apposta: cambierebbe i testi di tutto il sito e lo shop esce uguale.
+- Il prodotto 1906 ha il nome con "Pernottamento" e anche uno slug nuovo, `pernottamento-ingresso-terme-2-persone-promo`; il
+  vecchio indirizzo rimanda al nuovo.
+- `fbq is not defined` in console è Cookiebot senza consenso, non un errore del sito.
+- Da sistemare: fra 1025 e circa 1200px "Promo" va a capo e il logo tocca quasi "Contatti" (`scss/features/global/header.scss`).
 
 ## La pagina prodotto su tutto il catalogo (2026-12-16)
 
