@@ -336,13 +336,17 @@ spazio 120, figli centrati), footer.
 
 ## Punti ancora aperti
 
-- **Chi siamo**: i tre testi qui sopra, da far confermare al cliente; la foto vera al posto di quella d'archivio;
-  la versione mobile, che non esiste.
-- **Home**: titolo della testata su tre righe; pulsanti SCOPRI delle card non allineati quando le descrizioni hanno
-  lunghezze diverse (vedi sopra); le domande per il cliente in "Da verificare col cliente prima di applicare".
+- **Chi siamo**: i tre testi qui sopra, da far confermare al cliente; la versione mobile, che non esiste.
+- **Home**: titolo della testata su tre righe; le domande per il cliente in "Da verificare col cliente prima di applicare".
 - **Contatti**: sul sito vanno aggiunte l'ancora `#orari-e-prezzi` sulle pagine struttura e corretti due refusi in
   Elementor. Il primo è "Richiedi infomazioni", il titolo della pagina Contatti (472). Il secondo è "Scrivici usando
   e questo form", nel testo del form: si trova in Contatti, nelle tre pagine struttura (759, 790, 791), nei tre
   Centri Massaggi (1418, 1505, 1536), in Cure Inalatorie (1447, privata) e in Splash & Spa (120091). Nel Figma il
   testo è già giusto. La versione mobile non esiste.
-- **Home mobile**: ancora da applicare.
+- **Home mobile**: fatta il 2026-12-16.
+
+## Aggiornamento del 2026-12-16 (Home, Home mobile, Chi siamo, Strutture)
+
+Nuovo ordine della Home, card delle strutture a foto verticale, riquadro per la collaborazione con Splash & Spa Tamaro,
+Home mobile allineata al desktop, foto vere in Chi siamo. Queste scelte superano quelle delle sezioni sopra: lo stato
+attuale è in CLAUDE.md, "Home, Chi siamo e Strutture".

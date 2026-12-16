@@ -906,7 +906,8 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
   Elementor) e `Su grigio` (per i campi carta). L'utente ha scelto il bordo sottile fra quattro proposte (frame
   "Proposta input – confronto" sotto la fila della pagina `Carrello, checkout e account`). Il bordo **non** usa
   `bordo/campo` (#424242), che resta su checkbox, voci di menu, pulsanti social e stepper.
-- Card: `Card prodotto` (Regala, Promozioni, "Completa la tua esperienza") e `Card destinazione` (blocco Destinazioni).
+- Card: `Card prodotto` (Regala, Promozioni, "Completa la tua esperienza") e `Card destinazione – foto`
+  (Home, Chi siamo, Strutture).
 - `Hero di pagina`: la testata delle pagine interne.
 - `Notice` (Successo, Errore, Info), disegnato come `wc-notices.css` dal 2026-12-14: tinta 0,18, bordo pieno con la
   barra di 4px, niente icona, pulsante contornato nel colore del tipo. Va a capo da solo: su mobile il pulsante
@@ -1015,8 +1016,26 @@ in 1280px, con 80px di margine per lato (`spazio/80`). Solo testata e footer van
 blu sta nei 1280px, mentre sul sito va da bordo a bordo. I componenti stanno nella sezione `Strutture` di
 `Componenti`. Le foto sono quelle del sito, caricate in Figma. Orari e prezzi sono quelli del sito al 2026-12-09: se
 cambiano lì, nel Figma vanno aggiornati a mano. La pagina elenco `Strutture` apre con "Tre SPA, un solo biglietto…" e
-le `Card destinazione` mostrano luogo, chiusure, età minima e "Prenota a … ›" (proprietà nascoste di default, quindi
-la home non cambia).
+dal 2026-12-16 ha le stesse `Card destinazione – foto` della Home (vedi sotto).
+
+**Home, Chi siamo e Strutture** (riviste il 2026-12-16 con l'utente, solo in Figma: **qui il Figma è avanti rispetto al
+sito**).
+- **Ordine della Home**, uguale su desktop e mobile: testata, "Ti diamo il benvenuto…", i due riquadri `Porta`
+  (Prenota / Regala), fascia blu, "I Centri de La Via delle Terme", riquadro Splash & Spa, newsletter, footer.
+- **`Card destinazione – foto`** (`4283:1341`, sezione `Card e blocchi`): foto verticale 410×540 con sfumatura scura dal
+  basso, nome, mini testo, una linea, poi "Prenota" (pulsante pieno, al form con `?struttura=…`) a sinistra e "Scopri di
+  più ›" (link, alla pagina struttura) a destra. Niente luogo né righe con icona, e mai due pulsanti affiancati: li ha
+  scartati l'utente. È nelle tre pagine e nel carosello della Home mobile. La vecchia `Card destinazione` resta solo nel
+  componente `Destinazioni`, non più usato in queste pagine.
+- **Riquadro Splash & Spa Tamaro** (Home, foto larga con scheda bianca; su mobile la foto sta sopra). **Non è un centro de
+  La Via delle Terme**: è una collaborazione fra due poli del benessere, e il riquadro invita i clienti a provare il
+  partner. Non scrivere mai "nuova destinazione", "nostra Spa" o "quarta struttura". Per questo il titolo sopra le card
+  nomina il gruppo e il riquadro porta la riga "Il nostro partner in Svizzera". Dal sito Splash & Spa non si prenota: il
+  pulsante va a `/splash-spa/`, il link "Acquista il Gold Ticket ›" a `/shop/`.
+- **Chi siamo**: i due blocchi usano `Blocco foto e testo` a 1280px, con foto vere al posto di quelle d'archivio.
+- **Da avere prima del sito**: l'ok del partner su testo e foto (e il logo), una foto da almeno 2000px (oggi 1080), se il
+  Gold Ticket comprende anche l'area Spa. Su `/splash-spa/` va corretto "nostra Spa". Il cliente deve confermare "primo
+  gruppo italiano del wellness" e "negli ultimi dieci anni" in Chi siamo, che non ha ancora la versione mobile.
 
 **"In breve" e galleria degli spazi** (2026-12-16, scelta dell'utente, solo in Figma,
 **in attesa di conferma del cliente**). Sulle tre pagine struttura e su
