@@ -137,7 +137,7 @@ html:has(.intestazione) {
   white-space: nowrap;
 }
 .intestazione .intestazione__icona .elementor-button::before {
-  @include icona("menu.svg", 24px);
+  @include icona("menu.svg", 32px);
 }
 .intestazione .intestazione__icona--account .elementor-button::before {
   @include icona("utente-pieno.png", 29px);
