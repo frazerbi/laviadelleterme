@@ -396,7 +396,7 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   on `<html>`), **not** Elementor's Off-Canvas: its link holds the target element's id, and ids can change on
   import. The panel prints the same two WP menus as the desktop bar, so there is no third menu to keep aligned. Icon-only buttons are Button widgets
   whose text stays for screen readers. A `nav_menu_link_attributes` filter gives `href="#"` to a parent item without a
-  page ("Strutture"), otherwise the keyboard can't reach it. On mobile "Prenota" sits only inside the menu (user's choice, 2026-12-16; the Figma also has it in the bar). The bar hides scrolling down and comes back scrolling up (class
+  page ("Strutture"), otherwise the keyboard can't reach it. On mobile "Prenota" sits only inside the menu (user's choice, 2026-12-16). The bar hides scrolling down and comes back scrolling up (class
   `intestazione-nascosta` on `<html>`): the sticky element is Elementor's `.elementor-location-header` wrapper, and it animates
   `top`, **not** `transform`, which would become the containing block of the fixed menu and mini cart panels inside. Once production has the new header, `features/global/header`,
   most of `mobile-menu` and the hamburger/second-header parts of `features/global/script.js` can go.
@@ -1127,15 +1127,14 @@ stessa pagina. I link Prenota, Shop e Disponibilità (menu, pagine struttura, bo
 gli indirizzi veri del sito. Quelli del form usano `?struttura=…`, che il sito ancora non gestisce. I vecchi link del
 menu verso Chi siamo, Strutture e Orari risalgono a quando era tutto in `Page 1`.
 
-**Il menu è quello del sito** dal 2026-12-09. Il componente `Menù` ha:
+**Il menu è quello del sito** (riallineato il 2026-12-16 al nuovo header, tema 2.9.2). Il componente `Menù` ha:
 - a sinistra Chi siamo, Strutture e Contatti;
 - al centro il logo;
-- a destra Shop, Prenota, Disponibilità (link a `termegest.it/disponibilita.aspx`), il pulsante Promo, carrello e
-  account. L'importo del carrello non c'è, come sul sito.
+- a destra Regala (`/shop/`), Prenota, Disponibilità (link a `termegest.it/disponibilita.aspx`), il pulsante Promo (38px, più piccolo degli
+  altri), carrello e account. L'importo del carrello non c'è, come sul sito.
 
-Prima aveva Orari e contatti, Promozioni, Regala e Gestione prenotazioni. Restano due differenze volute:
-- I margini laterali sono 80px (`spazio/80`), allineati al contenuto. Sul sito sono circa 20px.
-- L'altezza è 68px invece di circa 82px, perché nei mockup a posizioni fisse il menu sta sopra la testata.
+Il testo della prima voce e l'ultima icona sono in linea con il contenuto, a 80px dal bordo: per questo i padding del
+componente sono 70 e 73 e non `spazio/80`.
 
 La voce della pagina corrente usa la variante `Type=Higlighted` di `Menu Item`.
 
@@ -1158,8 +1157,9 @@ I componenti stanno nella sezione `Mobile` di `Componenti`:
   carosello), Punto di forza, Riga tabella e Box promo, con i testi passati agli stili `Mobile/…` sull'istanza.
   `Riga tabella` adesso ha l'altezza in HUG, così le etichette lunghe delle tariffe vanno a capo; sul desktop la riga
   resta alta 24.
-- `Header mobile`: logo a sinistra; a destra Prenota, il carrello con il numero di articoli e l'hamburger. Ha due
-  varianti, `Default` e `Menu aperto` (con la X). Sul sito oggi il carrello è a sinistra e non c'è Prenota.
+- `Header mobile`: logo a sinistra; a destra il carrello con il numero di articoli e l'hamburger. Ha due
+  varianti, `Default` e `Menu aperto` (con la X). Vale fino a 1024px. Prenota sta
+  solo nel menu, per scelta dell'utente (2026-12-16).
 - `Menu mobile`: a tutto schermo. `Voce menu mobile` ha le varianti Link, Gruppo chiuso, Gruppo aperto ed Esterno.
   Le strutture si aprono a fisarmonica con `Sottovoce menu mobile`. Sotto ci sono Promo, "Accedi o registrati"
   (l'account non sta nell'header) e il telefono.
