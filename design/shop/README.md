@@ -408,3 +408,43 @@ gli spazi di "Prenota e acquista". Contenitore "Intestazione": padding 104/88 (m
 **Font**: nel Figma prezzi ed etichette sono ExtraBold, sul sito escono SemiBold. In Elementor → Font personalizzati,
 Muli ha il file Bold con peso "bold" e il SemiBold con "700", che in CSS sono lo stesso peso: vince il SemiBold, su tutto
 il sito. Mettendo il SemiBold a 600 il grassetto torna vero, ma cambia ovunque.
+
+## La pagina prodotto su tutto il catalogo (2026-12-16)
+
+Verificata sui 23 prodotti pubblicati (9 variabili, 14 semplici): il mockup era disegnato su 14 e 228. Decisioni
+prese con l'utente:
+- **Persone**: "a persona" sugli ingressi, "per 2 persone" su Private SPA e pernottamenti, niente sugli altri. Si
+  ricava dagli attributi (`pa_tipologia-ingressi`, `pa_tipo-di-private`, `pa_ingresso-alle-terme`); i semplici di
+  coppia (394, 1637, 1604) hanno bisogno di un'etichetta prodotto. Attenzione: `pa_tipo-di-private` è assegnato per
+  errore anche a 103925 e 109421 (e alla bozza 98149), quindi va tolto da lì o va guardato solo sui variabili.
+- **Cosa comprende**: dove non c'è l'elenco ✓/✗ lo dice la descrizione breve, insieme a quando vale.
+- **Sconto**: prezzo pieno barrato in grigio, accanto al prezzo in alto e sopra quello delle card. Niente percentuale.
+- **Proroghe (1242) e Pura Acqua (109421)**: stesso template ridotto, senza i blocchi sul regalo. Lo stesso giorno
+  l'utente ha chiesto di disegnarlo per **Proroghe e Massaggio**; Pura Acqua segue lo stesso schema, non disegnata.
+- Le righe sotto il pulsante seguono `prenotazione`; "Prenota direttamente" e "Non è un regalo?" solo con `online`;
+  il link alle feste solo sugli ingressi non natalizi.
+- Chi arriva dal form di prenotazione (14, 228, 27370, 109134, 124174) non vede i blocchi sul regalo.
+
+In Figma, sulla stessa riga delle altre proposte:
+- `Private SPA promo (variabile, scontata, nomi lunghi)`: desktop `4255:2394`, mobile `4256:4466`;
+- `Private SPA con massaggio (semplice)`: desktop `4255:2623`, mobile `4256:4677`.
+
+`Opzione ingresso` ha tre proprietà nuove: `Prezzo pieno`, `Scontato`, `Mostra dettaglio`. Con nomi lunghi le card
+stanno una sotto l'altra anche su desktop. Senza formula d'ingresso la seconda riga della card non c'è.
+
+**Da chiarire col cliente** (testi di oggi che si contraddicono sulle Private SPA): email `info@termedisaintvincent.it`
+in "Come prenotarsi" e `saintvincent@laviadelleterme.it` nel PDF; per il 394 il telefono è 0166 511223 sulla pagina e
+02 4507 4560 nel PDF. Il mockup usa i recapiti della pagina.
+
+**Template ridotto** (foto, titolo, prezzo, varianti se ci sono, carrello, istruzioni, condizioni; niente "Potrebbero
+piacerti anche"), in Figma accanto alle altre:
+- `Proroghe`: desktop `4258:1931`, mobile `4258:4619`. Niente etichetta "Coupon regalo"; sotto la descrizione il link
+  per controllare se il coupon è prorogabile (termegest.it/proroga.aspx); "Come si usa la proroga" in tre passi;
+- `Massaggio`: desktop `4258:2141`, mobile `4258:4829`. Resta "Coupon regalo"; "Come si prenota" al posto di "Come
+  funziona il regalo", col centralino.
+
+Con `prenotazione` = `nessuna` quindi "Come funziona" non sparisce sulle Proroghe: mostra i tre passi della proroga.
+
+**Da chiarire col cliente sulle Proroghe**: le varianti non dicono quale scegliere per Private SPA e Mega Bonus (le
+condizioni del Mega Bonus indicano quella da € 30). Sul Massaggio la descrizione breve di oggi dice di prenotare "presso
+la struttura", gli altri testi al centralino: nel mockup c'è il centralino.
