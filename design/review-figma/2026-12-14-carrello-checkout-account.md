@@ -324,3 +324,15 @@ toccato**, le modifiche che servono sono elencate in fondo.
 - gli stili inline del plugin nella checkout portati nel tema; il grigio `#888` della privacy e `#999` del
   separatore wallet in `_colors.scss`, con un grigio che passi;
 - account: la colonna con il badge di stato nella lista ordini.
+
+## Prodotti suggeriti nel carrello (2026-12-16)
+
+"Completa la tua esperienza" resta con Massaggio Standard, Private SPA e Private SPA con massaggio di coppia. Le due
+Private SPA esistono solo a Saint-Vincent, quindi la loro etichetta dice "Per 2 persone · Solo a Saint-Vincent"
+(`Carrello`, `Carrello – prenotazione con Promo Famiglia`); su `Mobile – Carrello`, dove non ci sta, "Per 2 · Solo a
+Saint-Vincent".
+
+Scartati dall'utente Pura Acqua, Ingresso Serale e Gold Ticket: chi ha già un ingresso nel carrello non ne aggiunge un
+altro.
+
+Sul sito la sezione non c'è ancora: nella copia locale nessun prodotto ha cross-sell impostati.
