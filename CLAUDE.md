@@ -980,6 +980,15 @@ istanze di questi componenti.
   - l'input campione di Stripe in `scss/features/checkout/stripe-upe-appearance.scss`, aggiungendo il bordo;
   - il bordo `#ddd` di `booking-form.css` nel plugin.
 
+**Accesso e registrazione a passi** (2026-12-16, solo in Figma, **da approvare col cliente**). Regola dell'utente: chi
+compra deve accedere o registrarsi, e nessun pagamento (carta, wallet, Satispay) si vede prima che abbia scelto la
+password e sia entrato. Niente ordini ospite né password generate. Il percorso è email (o Google) → password, oppure
+scelta della password se l'email è nuova → checkout, dove si chiedono nome, cognome e indirizzo. Le schermate sono in
+fila a y=3000 sulla pagina `Carrello, checkout e account` e a y=12000 su `Mobile`; il componente è `Pannello accesso`
+(`4318:1532`), nella sezione `Accesso`. Sostituiranno `Login e registrazione` e la sua versione mobile. Il piano per il
+codice è in `design/accesso/piano-implementazione.md`. **Il suo passo 0 è urgente e non aspetta il cliente**: i form di
+registrazione Elementor salvano la password in chiaro negli invii.
+
 **Prenotazione** (rifatta il 2026-12-09 sul sito vero, poi ridisegnata lo stesso giorno: **il Figma qui e' avanti
 rispetto al sito**). La pagina `Prenota` ha quattro schermate in fila:
 - `Prenota`: la pagina `/prenota/`, che e' gia' il primo passo del form. Ha tre `Card struttura – prenota` con le foto
