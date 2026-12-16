@@ -115,14 +115,14 @@
   flex-direction: column;
   gap: var(--lvdt-space-10);
 }
-/* Al tocco lo spazio fra le voci diventa parte del link: 44px di altezza. */
+/* Al tocco lo spazio fra le voci diventa parte del link: 32px di altezza. */
 @include bp.max(tablet-extra) {
   .piede .piede__link .elementor-icon-list-items {
     gap: 0;
-    margin-top: calc(-1 * var(--lvdt-space-10));
+    margin-top: calc(-1 * var(--lvdt-space-4));
   }
   .piede .piede__link .elementor-icon-list-item > a {
-    padding-block: var(--lvdt-space-10);
+    padding-block: var(--lvdt-space-4);
   }
 }
 
