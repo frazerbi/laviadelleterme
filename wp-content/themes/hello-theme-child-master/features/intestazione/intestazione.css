@@ -422,6 +422,117 @@ body:not(.logged-in) .intestazione .intestazione__accesso--cliente {
   display: none;
 }
 
+/* ---- Cliente collegato ----
+   Iniziali e saluto arrivano da intestazione.php come variabili su :root, e le classi
+   cliente-con-… dicono se il profilo ha un nome. Senza, resta l'omino con un pallino. */
+.cliente-con-iniziali .intestazione .intestazione__icona--account .elementor-button::before {
+  content: var(--intestazione-iniziali);
+  /* Le iniziali sono un disegno: i lettori di schermo leggono solo il testo. */
+  content: var(--intestazione-iniziali)/"";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  /* Le maiuscole di Muli stanno 1,3px sotto il centro della riga; il testo si sposta a pixel interi. */
+  padding-bottom: 2px;
+  border-radius: 50%;
+  color: var(--lvdt-button-color);
+  background-color: var(--lvdt-button-bg);
+  -webkit-mask: none;
+  mask: none;
+  font: 700 13px/1 "Muli", Sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cliente-con-iniziali .intestazione .intestazione__icona--account .elementor-button:hover::before,
+.cliente-con-iniziali .intestazione .intestazione__accesso--cliente .elementor-button:hover::before {
+  background-color: #004161;
+}
+
+.logged-in:not(.cliente-con-iniziali) .intestazione .intestazione__icona--account .elementor-button {
+  position: relative;
+}
+
+.logged-in:not(.cliente-con-iniziali) .intestazione .intestazione__icona--account .elementor-button::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: var(--lvdt-button-bg);
+}
+
+/* Su telefono e tablet il pulsante dell'account è nascosto dall'editor: prima del
+   carrello compare solo a chi è collegato, così si capisce senza aprire il menu. */
+@media (max-width: 1024px) {
+  .logged-in .intestazione .intestazione__azioni .intestazione__icona--account {
+    display: block;
+    order: -1;
+  }
+  .logged-in:not(.cliente-con-iniziali) .intestazione .intestazione__icona--account .elementor-button::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    -webkit-mask: url("icone/utente.svg") center/contain no-repeat;
+    mask: url("icone/utente.svg") center/contain no-repeat;
+  }
+}
+.cliente-con-iniziali .intestazione .intestazione__accesso--cliente .elementor-button::before {
+  content: var(--intestazione-iniziali);
+  /* Le iniziali sono un disegno: i lettori di schermo leggono solo il testo. */
+  content: var(--intestazione-iniziali)/"";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  /* Le maiuscole di Muli stanno 1,3px sotto il centro della riga; il testo si sposta a pixel interi. */
+  padding-bottom: 2px;
+  border-radius: 50%;
+  color: var(--lvdt-button-color);
+  background-color: var(--lvdt-button-bg);
+  -webkit-mask: none;
+  mask: none;
+  font: 700 16px/1 "Muli", Sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Saluto sopra, "Il mio account" sotto. */
+.cliente-con-nome .intestazione .intestazione__accesso--cliente .elementor-button {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0 12px;
+  text-align: left;
+}
+
+.cliente-con-nome .intestazione .intestazione__accesso--cliente .elementor-button::before {
+  grid-row: 1/3;
+}
+
+.cliente-con-nome .intestazione .intestazione__accesso--cliente .elementor-button::after {
+  content: var(--intestazione-saluto);
+  grid-area: 1/2;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cliente-con-nome .intestazione .intestazione__accesso--cliente .elementor-button-content-wrapper {
+  grid-area: 2/2;
+  justify-content: flex-start;
+}
+
 /* Telefono, in fondo allo schermo. */
 .intestazione .intestazione__aiuto {
   margin-top: auto;

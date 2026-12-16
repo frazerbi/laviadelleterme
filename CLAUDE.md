@@ -397,7 +397,11 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   on `<html>`), **not** Elementor's Off-Canvas: its link holds the target element's id, and ids can change on
   import. The panel prints the same two WP menus as the desktop bar, so there is no third menu to keep aligned. Icon-only buttons are Button widgets
   whose text stays for screen readers. A `nav_menu_link_attributes` filter gives `href="#"` to a parent item without a
-  page ("Strutture"), otherwise the keyboard can't reach it. On mobile "Prenota" sits only inside the menu (user's choice, 2026-12-16). The bar hides scrolling down and comes back scrolling up (class
+  page ("Strutture"), otherwise the keyboard can't reach it. On mobile "Prenota" sits only inside the menu (user's choice, 2026-12-16). **Logged-in customer (2.9.6):** a disc with the initials
+  replaces the person icon on desktop and also appears before the cart up to 1024px (guests don't get it there), and the panel shows "Ciao, <nome>" above "Il mio account". Both are CSS `content` from custom
+  properties that `intestazione.php` prints in `wp_head` (never inside a widget: Elementor's Element Caching would serve one
+  customer's name to another), escaped by `laviadelleterme_intestazione_stringa_css()` because the name is user input. Profiles without a
+  name keep the person icon, with a blue dot in the bar. The bar hides scrolling down and comes back scrolling up (class
   `intestazione-nascosta` on `<html>`): the sticky element is Elementor's `.elementor-location-header` wrapper, and it animates
   `top`, **not** `transform`, which would become the containing block of the fixed menu and mini cart panels inside. Once production has the new header, `features/global/header`,
   most of `mobile-menu` and the hamburger/second-header parts of `features/global/script.js` can go.
