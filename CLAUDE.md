@@ -848,7 +848,7 @@ leggere. Le due copie non si sincronizzano: una modifica fatta sull'originale va
 Il 2026-12-09 nella copia e' stato costruito un design system. I mockup sono desktop a 1440px (non ci sono frame
 mobile) e lo stesso giorno sono stati divisi **per percorso dell'utente**, una pagina Figma ciascuno, con le schermate
 in fila da sinistra a destra nell'ordine in cui l'utente le attraversa:
-- `Istituzionali`: Home, Chi siamo, Orari e contatti.
+- `Istituzionali`: Home, Chi siamo, Contatti.
 - `Strutture`: Strutture (l'elenco), poi una pagina per struttura (Terme di Genova, Monterosa SPA, Terme di
   Saint-Vincent), rifatte il 2026-12-09 sul sito vero. L'elenco sul sito non esiste: nel menu "Strutture" è solo
   una tendina senza link e `/strutture/` dà 404. L'utente ha deciso di tenerlo come pagina del design. Ha le tre
@@ -1000,6 +1000,8 @@ la stessa sequenza:
      su disco bianco, "Coupon da € 39 a persona" e pulsante "SCEGLI IL COUPON" allo shop. Il coupon vale in tutte e
      tre le strutture. Ha sostituito le due card "Coupon Ingressi" con la forchetta di prezzo
 3. tre o quattro `Blocco foto e testo`, con la foto alternata a destra e a sinistra e un link "Scopri di più ›"
+   Genova ne ha tre: "Acqua termale per la salute" (cure inalatorie) è stato tolto il 2026-12-16 perché a Genova le
+   inalazioni non si fanno più. A Saint-Vincent restano.
 4. fascia blu con tre `Punto di forza`. Le chiusure non ci stanno più: c'è "Prenoti e paghi online"
 5. "Orari e prezzi" (rifatta il 2026-12-14), un solo H1 e due colonne:
    - a sinistra (360px) gli orari raggruppati per fascia in `Riga tabella`, una nota e l'età minima in grassetto;
@@ -1018,7 +1020,7 @@ blu sta nei 1280px, mentre sul sito va da bordo a bordo. I componenti stanno nel
 cambiano lì, nel Figma vanno aggiornati a mano. La pagina elenco `Strutture` apre con "Tre SPA, un solo biglietto…" e
 dal 2026-12-16 ha le stesse `Card destinazione – foto` della Home (vedi sotto).
 
-**Home, Chi siamo e Strutture** (riviste il 2026-12-16 con l'utente, solo in Figma: **qui il Figma è avanti rispetto al
+**Home, Chi siamo, Strutture e Contatti** (riviste il 2026-12-16 con l'utente, solo in Figma: **qui il Figma è avanti rispetto al
 sito**).
 - **Ordine della Home**, uguale su desktop e mobile: testata, "Ti diamo il benvenuto…", i due riquadri `Porta`
   (Prenota / Regala), fascia blu, "I Centri de La Via delle Terme", riquadro Splash & Spa, newsletter, footer.
@@ -1033,6 +1035,10 @@ sito**).
   nomina il gruppo e il riquadro porta la riga "Il nostro partner in Svizzera". Dal sito Splash & Spa non si prenota: il
   pulsante va a `/splash-spa/`, il link "Acquista il Gold Ticket ›" a `/shop/`.
 - **Chi siamo**: i due blocchi usano `Blocco foto e testo` a 1280px, con foto vere al posto di quelle d'archivio.
+- **Contatti** (`37:269`): telefono grande e form affiancati; sotto il telefono "Forse non serve scriverci", tre link
+  (coupon e annullamento su `termegest.it`, FAQ). Poi le tre `Scheda contatto struttura` (`4158:2871`) con mappa,
+  indirizzo, chiusure ed età minima e un solo pulsante, "Orari e prezzi", all'ancora `#orari-e-prezzi` della pagina
+  struttura: niente "Prenota" e niente Splash & Spa, tolti dall'utente. Le tabelle di orari e prezzi non stanno qui.
 - **Da avere prima del sito**: l'ok del partner su testo e foto (e il logo), una foto da almeno 2000px (oggi 1080), se il
   Gold Ticket comprende anche l'area Spa. Su `/splash-spa/` va corretto "nostra Spa". Il cliente deve confermare "primo
   gruppo italiano del wellness" e "negli ultimi dieci anni" in Chi siamo, che non ha ancora la versione mobile.

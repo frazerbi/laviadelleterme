@@ -345,8 +345,8 @@ spazio 120, figli centrati), footer.
   testo è già giusto. La versione mobile non esiste.
 - **Home mobile**: fatta il 2026-12-16.
 
-## Aggiornamento del 2026-12-16 (Home, Home mobile, Chi siamo, Strutture)
+## Aggiornamento del 2026-12-16 (Home, Home mobile, Chi siamo, Strutture, Contatti)
 
 Nuovo ordine della Home, card delle strutture a foto verticale, riquadro per la collaborazione con Splash & Spa Tamaro,
-Home mobile allineata al desktop, foto vere in Chi siamo. Queste scelte superano quelle delle sezioni sopra: lo stato
-attuale è in CLAUDE.md, "Home, Chi siamo e Strutture".
+Home mobile allineata al desktop, foto vere in Chi siamo, link rapidi e schede dei centri in Contatti. Queste scelte superano quelle delle sezioni sopra: lo stato
+attuale è in CLAUDE.md, "Home, Chi siamo, Strutture e Contatti".
