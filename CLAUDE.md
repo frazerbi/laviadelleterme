@@ -942,7 +942,8 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
   logo a colori, telefono una volta sola, colonne Strutture / Prenota e regala / Informazioni, poi società e link legali.
   Fiere e ADAVA, che prima occupavano metà footer, sono le ultime due voci di Informazioni. Scelto dall'utente fra
   quattro proposte (https://claude.ai/artifact/DXEkSdXUNMhqk6kL9Pwvzc). Dal 2026-12-16 è pronto come template in
-  `design/footer/`; finché non lo si importa, staging2 e produzione hanno ancora il 91 ("Footer_ITA").
+  `design/footer/`. È su staging2 (incollato dentro il 91, "Footer_ITA"); la produzione ha ancora il vecchio, in attesa
+  dell'ok del cliente.
   Le voci di Prenota e regala: "Prenota una giornata" (`/prenota/`), "Regala un ingresso" (`/shop/`), "Hai già un
   coupon? Usalo qui" (`termegest.it/prenota.aspx`). Disponibilità e promozioni tolte su richiesta dell'utente.
 - `Newsletter` e `Newsletter mobile` (dal 2026-12-14, review `design/review-figma/2026-12-14-newsletter.md`):
