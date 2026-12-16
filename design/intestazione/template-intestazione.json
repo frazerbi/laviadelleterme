@@ -1,0 +1,313 @@
+{
+ "content": [
+  {
+   "id": "7e57a0f",
+   "settings": {
+    "_title": "Header",
+    "css_classes": "intestazione",
+    "html_tag": "header",
+    "flex_direction": "row",
+    "flex_wrap": "nowrap",
+    "flex_align_items": "center",
+    "flex_justify_content": "space-between"
+   },
+   "elements": [
+    {
+     "id": "7e57a01",
+     "settings": {
+      "menu": "main-menu-sx",
+      "menu_name": "Menu principale",
+      "_title": "Menu principale",
+      "_css_classes": "intestazione__menu intestazione__menu--sx",
+      "submenu_icon": {
+       "value": "",
+       "library": ""
+      },
+      "pointer": "none",
+      "layout": "horizontal",
+      "dropdown": "none",
+      "_element_width": "auto",
+      "hide_tablet": "hidden-tablet",
+      "hide_mobile": "hidden-mobile",
+      "hide_mobile_extra": "hidden-mobile_extra"
+     },
+     "elements": [],
+     "isInner": false,
+     "elType": "widget",
+     "widgetType": "nav-menu"
+    },
+    {
+     "id": "7e57a02",
+     "settings": {
+      "__dynamic__": {
+       "image": "[elementor-tag id=\"\" name=\"site-logo\" settings=\"%7B%7D\"]",
+       "link": "[elementor-tag id=\"\" name=\"site-url\" settings=\"%7B%7D\"]"
+      },
+      "_css_classes": "intestazione__logo",
+      "_element_width": "auto",
+      "_title": "Logo"
+     },
+     "elements": [],
+     "isInner": false,
+     "elType": "widget",
+     "widgetType": "theme-site-logo"
+    },
+    {
+     "id": "7e57a08",
+     "settings": {
+      "content_width": "full",
+      "css_classes": "intestazione__azioni",
+      "_title": "Azioni",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "7e57a03",
+       "settings": {
+        "menu": "main-menu-dx",
+        "menu_name": "Menu servizi",
+        "_title": "Menu servizi",
+        "_css_classes": "intestazione__menu intestazione__menu--dx",
+        "submenu_icon": {
+         "value": "",
+         "library": ""
+        },
+        "pointer": "none",
+        "layout": "horizontal",
+        "dropdown": "none",
+        "_element_width": "auto",
+        "hide_tablet": "hidden-tablet",
+        "hide_mobile": "hidden-mobile",
+        "hide_mobile_extra": "hidden-mobile_extra"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "nav-menu"
+      },
+      {
+       "id": "7e57a05",
+       "settings": {
+        "icon": "cart-solid",
+        "buttons_layout": "stacked",
+        "hide_empty_indicator": "hide",
+        "product_buttons_typography_font_family": "Amiri",
+        "product_buttons_typography_font_size": {
+         "unit": "em",
+         "size": 1.1,
+         "sizes": []
+        },
+        "view_cart_button_background_color": "#0074A0",
+        "checkout_button_background_color": "#0074A0",
+        "product_title_typography_typography": "custom",
+        "product_title_typography_font_size": {
+         "unit": "rem",
+         "size": 1,
+         "sizes": []
+        },
+        "product_price_typography_typography": "custom",
+        "product_price_typography_font_weight": "900",
+        "__globals__": {
+         "view_cart_button_background_color": "globals/colors?id=57f91e2",
+         "checkout_button_background_color": "globals/colors?id=57f91e2",
+         "product_title_color": "globals/colors?id=secondary",
+         "product_price_color": "globals/colors?id=text",
+         "view_cart_button_text_color": "globals/colors?id=31904c4d",
+         "view_cart_button_hover_text_color": "globals/colors?id=primary",
+         "view_cart_button_hover_background": "globals/colors?id=31904c4d",
+         "checkout_button_text_color": "globals/colors?id=31904c4d",
+         "checkout_button_hover_text_color": "globals/colors?id=accent",
+         "checkout_button_hover_background": "globals/colors?id=31904c4d",
+         "empty_message_color": "globals/colors?id=secondary",
+         "background_color": "globals/colors?id=31904c4d"
+        },
+        "_element_width": "auto",
+        "_title": "Carrello"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "woocommerce-menu-cart"
+      },
+      {
+       "id": "7e57a06",
+       "settings": {
+        "text": "Il mio account",
+        "link": {
+         "url": "/my-account/",
+         "is_external": "",
+         "nofollow": "",
+         "custom_attributes": ""
+        },
+        "_css_classes": "intestazione__icona intestazione__icona--account",
+        "_title": "Il mio account",
+        "_element_width": "auto",
+        "hide_tablet": "hidden-tablet",
+        "hide_mobile": "hidden-mobile",
+        "hide_mobile_extra": "hidden-mobile_extra"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "button"
+      },
+      {
+       "id": "7e57a07",
+       "settings": {
+        "text": "Menu",
+        "link": {
+         "url": "#",
+         "is_external": "",
+         "nofollow": "",
+         "custom_attributes": ""
+        },
+        "_css_classes": "intestazione__icona intestazione__apri-menu",
+        "_title": "Menu",
+        "_element_width": "auto",
+        "hide_widescreen": "hidden-widescreen",
+        "hide_desktop": "hidden-desktop",
+        "hide_laptop": "hidden-laptop",
+        "hide_tablet_extra": "hidden-tablet_extra"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "button"
+      }
+     ],
+     "isInner": true,
+     "elType": "container"
+    },
+    {
+     "id": "7e57a0e",
+     "settings": {
+      "content_width": "full",
+      "css_classes": "intestazione__pannello",
+      "_title": "Menu mobile (pannello)",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "hide_widescreen": "hidden-widescreen",
+      "hide_desktop": "hidden-desktop",
+      "hide_laptop": "hidden-laptop",
+      "hide_tablet_extra": "hidden-tablet_extra"
+     },
+     "elements": [
+      {
+       "id": "7e57a09",
+       "settings": {
+        "menu": "main-menu-sx",
+        "menu_name": "Menu principale mobile",
+        "_title": "Menu principale mobile",
+        "_css_classes": "intestazione__voci",
+        "submenu_icon": {
+         "value": "",
+         "library": ""
+        },
+        "pointer": "none",
+        "layout": "dropdown",
+        "toggle": "",
+        "full_width": "",
+        "text_align": "aside"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "nav-menu"
+      },
+      {
+       "id": "7e57a0a",
+       "settings": {
+        "menu": "main-menu-dx",
+        "menu_name": "Menu servizi mobile",
+        "_title": "Menu servizi mobile",
+        "_css_classes": "intestazione__voci",
+        "submenu_icon": {
+         "value": "",
+         "library": ""
+        },
+        "pointer": "none",
+        "layout": "dropdown",
+        "toggle": "",
+        "full_width": "",
+        "text_align": "aside"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "nav-menu"
+      },
+      {
+       "id": "7e57a0b",
+       "settings": {
+        "text": "Accedi o registrati",
+        "link": {
+         "url": "/my-account/",
+         "is_external": "",
+         "nofollow": "",
+         "custom_attributes": ""
+        },
+        "_css_classes": "intestazione__accesso intestazione__accesso--ospite",
+        "_title": "Accedi o registrati"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "button"
+      },
+      {
+       "id": "7e57a0c",
+       "settings": {
+        "text": "Il mio account",
+        "link": {
+         "url": "/my-account/",
+         "is_external": "",
+         "nofollow": "",
+         "custom_attributes": ""
+        },
+        "_css_classes": "intestazione__accesso intestazione__accesso--cliente",
+        "_title": "Il mio account"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "button"
+      },
+      {
+       "id": "7e57a0d",
+       "settings": {
+        "editor": "<p>Serve aiuto per prenotare?<br><a href=\"tel:+390245074560\">+39 02 4507 4560</a></p>",
+        "_css_classes": "intestazione__aiuto",
+        "_title": "Telefono"
+       },
+       "elements": [],
+       "isInner": false,
+       "elType": "widget",
+       "widgetType": "text-editor"
+      }
+     ],
+     "isInner": true,
+     "elType": "container"
+    }
+   ],
+   "isInner": false,
+   "elType": "container"
+  }
+ ],
+ "page_settings": [],
+ "version": "0.4",
+ "title": "Header 2026",
+ "type": "header"
+}

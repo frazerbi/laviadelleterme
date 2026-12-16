@@ -1,0 +1,580 @@
+/* GENERATO da scss/features/intestazione/intestazione.scss — non modificare questo file:
+   si modifica il sorgente e si ricompila (cd scss && npm run build). */
+/* ============================================================
+   Header (Figma: Menù, Header mobile, Menu mobile)
+   ============================================================
+   Classi scritte nel template Elementor (Avanzate → Classi CSS):
+
+     intestazione                 il contenitore, tutta la barra
+       intestazione__menu         i due menu su desktop
+       intestazione__logo
+       intestazione__azioni       carrello, account, Menu
+         intestazione__icona      pulsante che mostra un'icona al posto del testo
+           …--account | intestazione__apri-menu
+       intestazione__pannello     il menu a tutto schermo
+         intestazione__voci       gli stessi due menu, in colonna
+         intestazione__promo, intestazione__accesso (--ospite / --cliente)
+         intestazione__aiuto      telefono
+
+   Desktop da 1025px, come in Elementor. I selettori a (0,4,0) superano i
+   default dei widget (0,3,0) e restano sotto a ciò che si imposta nell'editor.
+   ============================================================ */
+/* ---- Barra ---- */
+.intestazione.e-con {
+  --intestazione-altezza: 64px;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
+  --padding-left: var(--lvdt-space-page);
+  --padding-right: var(--lvdt-space-page);
+  --content-width: min(100%, 1280px);
+  position: relative;
+  z-index: 100;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.intestazione.e-con > .e-con-inner {
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  height: var(--intestazione-altezza);
+  padding-block: 0;
+}
+
+/* ---- Compare e scompare con lo scroll ----
+   Scendendo la barra esce dall'alto, risalendo torna (classe messa da intestazione.js).
+   Sta fisso il contenitore di Elementor: la barra è alta quanto lui e da sola non
+   avrebbe spazio per scorrere. Si anima top e non transform, perché un transform
+   farebbe da riferimento ai pannelli fissi qui dentro (menu e mini carrello). */
+.elementor-location-header:has(> .intestazione) {
+  --intestazione-alto: var(--wp-admin--admin-bar--height, 0px);
+  position: sticky;
+  top: var(--intestazione-alto);
+  z-index: 100;
+  transition: top 0.3s ease;
+}
+
+.intestazione-nascosta .elementor-location-header:has(> .intestazione) {
+  top: -80px;
+}
+
+/* Ancore e campi raggiunti con Tab non finiscono sotto la barra. */
+html:has(.intestazione) {
+  scroll-padding-top: calc(80px + var(--wp-admin--admin-bar--height, 0px));
+}
+
+@media (max-width: 600px) {
+  /* Qui la barra di amministrazione scorre via con la pagina. */
+  .elementor-location-header:has(> .intestazione) {
+    --intestazione-alto: 0px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elementor-location-header:has(> .intestazione) {
+    transition: none;
+  }
+}
+.intestazione .intestazione__azioni.e-con {
+  --width: auto;
+  flex: 0 0 auto;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 0;
+}
+
+.intestazione .intestazione__logo a {
+  display: block;
+}
+
+.intestazione .intestazione__logo img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 36px;
+}
+
+/* ---- Pulsanti con la sola icona ----
+   Il testo resta per chi usa un lettore di schermo. Bersaglio di 44px. */
+.intestazione .intestazione__icona .elementor-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #424242;
+  background: none;
+  border: 0;
+}
+
+.intestazione .intestazione__icona .elementor-button:hover,
+.intestazione .intestazione__icona .elementor-button:focus {
+  color: var(--lvdt-button-bg);
+  background: none;
+}
+
+.intestazione .intestazione__icona .elementor-button-content-wrapper {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.intestazione .intestazione__icona .elementor-button::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: url("icone/menu.svg") center/contain no-repeat;
+  mask: url("icone/menu.svg") center/contain no-repeat;
+}
+
+.intestazione .intestazione__icona--account .elementor-button::before {
+  content: "";
+  flex: none;
+  width: 29px;
+  height: 29px;
+  background-color: currentColor;
+  -webkit-mask: url("icone/utente-pieno.png") center/contain no-repeat;
+  mask: url("icone/utente-pieno.png") center/contain no-repeat;
+}
+
+.menu-aperto .intestazione .intestazione__apri-menu .elementor-button::before {
+  -webkit-mask-image: url("icone/chiudi.svg");
+  mask-image: url("icone/chiudi.svg");
+}
+
+/* ---- Carrello ---- */
+.intestazione .elementor-widget-woocommerce-menu-cart {
+  --items-indicator-background-color: var(--lvdt-button-bg);
+  --items-indicator-text-color: var(--lvdt-button-color);
+}
+
+.intestazione .elementor-widget-woocommerce-menu-cart > .elementor-widget-container {
+  padding: 0;
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-menu-cart__toggle_button.elementor-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #424242;
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-menu-cart__toggle_button:hover {
+  color: var(--lvdt-button-bg);
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-button-text {
+  display: none;
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-button-icon {
+  display: flex;
+  margin: 0;
+  color: inherit;
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-button-icon > svg,
+.intestazione .elementor-menu-cart__toggle .elementor-button-icon > i {
+  display: none;
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-button-icon::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: url("icone/carrello.svg") center/contain no-repeat;
+  mask: url("icone/carrello.svg") center/contain no-repeat;
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-button-icon .elementor-button-icon-qty {
+  top: -6px;
+  inset-inline-end: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  color: var(--lvdt-button-color);
+  background-color: var(--lvdt-button-bg);
+  font: 700 11px/1 "Muli", Sans-serif;
+}
+
+.intestazione .elementor-menu-cart__toggle .elementor-button-icon .elementor-button-icon-qty[data-counter="0"] {
+  display: none;
+}
+
+/* ---- Telefono e tablet ---- */
+@media (max-width: 1024px) {
+  /* I riquadri da 44px hanno l'icona al centro: si toglie il margine interno,
+     così è la riga del menu a stare in linea con la pagina. */
+  .intestazione .intestazione__azioni.e-con {
+    margin-right: -10px;
+  }
+}
+/* ---- Pannello del menu ----
+   Nell'editor resta in vista sotto la barra, per poterlo modificare. */
+body:not(.elementor-editor-active) .intestazione .intestazione__pannello {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .menu-aperto {
+    overflow: hidden;
+  }
+  .menu-aperto .elementor-location-header:has(> .intestazione) {
+    z-index: 9999;
+  }
+  .menu-aperto body:not(.elementor-editor-active) .intestazione .intestazione__pannello {
+    position: fixed;
+    inset: var(--intestazione-fondo, 64px) 0 0;
+    display: flex;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+.intestazione .intestazione__pannello.e-con {
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  width: auto;
+  padding: 10px 0 0;
+  background-color: #fff;
+}
+
+.intestazione .intestazione__pannello > .elementor-element:not(.intestazione__aiuto) {
+  width: auto;
+  margin-inline: var(--lvdt-space-page);
+}
+
+/* Le voci: stessi due menu del desktop, uno sotto l'altro. */
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown.elementor-nav-menu__container {
+  position: static;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+  background: none;
+  transform: none;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown li {
+  border-bottom: 1px solid #ddd;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .sub-menu li,
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .btn-promo {
+  border: 0;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .elementor-item {
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 12px 0;
+  border: 0;
+  color: #424242;
+  background: none;
+  font-family: "Amiri", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 32px;
+  text-transform: none;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .elementor-item:hover,
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .elementor-item.elementor-item-active,
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .elementor-item[aria-expanded=true] {
+  color: var(--lvdt-button-bg);
+  background: none;
+}
+
+/* Freccia di "Strutture" e icona dei link che escono dal sito.
+   !important: Elementor azzera l'opacità dei ::after (sono le sue righe animate) con
+   sei classi, e nell'editor non c'è un'impostazione che questo possa coprire. */
+.intestazione .intestazione__voci .elementor-item .sub-arrow {
+  display: none;
+}
+
+.intestazione .intestazione__voci .elementor-item.has-submenu::after {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: url("icone/chevron-su.svg") center/contain no-repeat;
+  mask: url("icone/chevron-su.svg") center/contain no-repeat;
+  position: static;
+  opacity: 1 !important;
+  transform: rotate(180deg);
+}
+
+.intestazione .intestazione__voci .elementor-item.has-submenu[aria-expanded=true]::after {
+  transform: none;
+}
+
+.intestazione .intestazione__voci .elementor-item[target=_blank]::after {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: url("icone/link-esterno.svg") center/contain no-repeat;
+  mask: url("icone/link-esterno.svg") center/contain no-repeat;
+  position: static;
+  opacity: 1 !important;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .sub-menu {
+  padding: 4px 0 10px;
+  border-top: 1px solid #ddd;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .elementor-sub-item {
+  min-height: 44px;
+  padding: 10px 0 10px 16px;
+  border: 0;
+  color: #424242;
+  background: none;
+  font-family: "Muli", Sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 24px;
+  text-transform: none;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .elementor-sub-item:hover,
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .elementor-sub-item.elementor-item-active {
+  color: var(--lvdt-button-bg);
+  background: none;
+}
+
+/* Promo: l'ultima voce del menu di destra diventa il pulsante pieno. */
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .btn-promo .elementor-item,
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .btn-promo .elementor-item.elementor-item-active {
+  justify-content: center;
+  min-height: 0;
+  margin-top: 24px;
+  padding: var(--lvdt-button-padding);
+  border: 1px solid var(--lvdt-button-bg);
+  border-radius: var(--lvdt-radius-sm);
+  color: var(--lvdt-button-color);
+  background-color: var(--lvdt-button-bg);
+  font-family: var(--lvdt-button-font);
+  font-size: var(--lvdt-button-font-size);
+  line-height: var(--lvdt-button-line-height);
+  text-transform: uppercase;
+}
+
+.intestazione .intestazione__voci .elementor-nav-menu--dropdown .btn-promo .elementor-item:hover {
+  color: var(--lvdt-button-bg);
+  background-color: #fff;
+}
+
+/* "Accedi o registrati" agli ospiti, "Il mio account" a chi è già entrato. */
+.intestazione .intestazione__accesso .elementor-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 10px 0 24px;
+  padding: 12px 0;
+  color: #424242;
+  background: none;
+  border: 0;
+  font-size: 1rem;
+  line-height: 24px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.intestazione .intestazione__accesso .elementor-button::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: url("icone/utente.svg") center/contain no-repeat;
+  mask: url("icone/utente.svg") center/contain no-repeat;
+}
+
+.intestazione .intestazione__accesso .elementor-button:hover,
+.intestazione .intestazione__accesso .elementor-button:focus {
+  color: var(--lvdt-button-bg);
+  background: none;
+}
+
+body.logged-in:not(.elementor-editor-active) .intestazione .intestazione__accesso--ospite,
+body:not(.logged-in) .intestazione .intestazione__accesso--cliente {
+  display: none;
+}
+
+/* Telefono, in fondo allo schermo. */
+.intestazione .intestazione__aiuto {
+  margin-top: auto;
+  padding: 16px var(--lvdt-space-page);
+  background-color: #f8f8f8;
+}
+
+.intestazione .intestazione__aiuto p {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  margin: 0;
+  color: #6b6b6b;
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.intestazione .intestazione__aiuto p::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: var(--lvdt-button-bg);
+  -webkit-mask: url("icone/telefono.svg") center/contain no-repeat;
+  mask: url("icone/telefono.svg") center/contain no-repeat;
+  grid-row: 1/3;
+}
+
+.intestazione .intestazione__aiuto br {
+  display: none;
+}
+
+.intestazione .intestazione__aiuto a {
+  grid-column: 2;
+  justify-self: start;
+  color: var(--lvdt-button-bg);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* ---- Desktop ---- */
+@media (min-width: 1025px) {
+  .intestazione.e-con {
+    --intestazione-altezza: 68px;
+    /* Da 5px a 1025 a 10px da 1280 in su: sotto, le voci piene non ci starebbero. */
+    --intestazione-passo: clamp(5px, calc(5px + (100vw - 1025px) * 0.0196), 10px);
+  }
+  .intestazione .intestazione__logo img {
+    height: clamp(40px, 3.75vw, 48px);
+  }
+  .intestazione .intestazione__menu {
+    flex-shrink: 0;
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-nav-menu {
+    flex-wrap: nowrap;
+  }
+  /* La riga comincia e finisce con il testo, non con il margine interno delle voci. */
+  .intestazione .intestazione__menu--sx {
+    margin-left: calc(var(--intestazione-passo) * -1);
+  }
+  .intestazione .intestazione__azioni.e-con {
+    gap: 0;
+    margin-right: -7px;
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-item {
+    padding: 13px var(--intestazione-passo);
+    color: #424242;
+    font-family: "Muli", Sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 24px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-item .sub-arrow {
+    display: none;
+  }
+  /* Riga sotto la voce: al passaggio, sulla pagina aperta e con la tendina aperta. */
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-item::after {
+    content: "";
+    position: absolute;
+    right: var(--intestazione-passo);
+    bottom: 12px;
+    left: var(--intestazione-passo);
+    display: block;
+    width: auto;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0;
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-item:hover::after,
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-item:focus::after,
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-item.highlighted::after,
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-item.elementor-item-active::after {
+    opacity: 1;
+  }
+  /* Tendina di Strutture. */
+  .intestazione .intestazione__menu .elementor-nav-menu--main .sub-menu {
+    min-width: 195px;
+    padding: 4px 0;
+    background-color: #fff;
+    border: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-sub-item {
+    padding: 8px 10px;
+    border: 0;
+    color: #424242;
+    background-color: #fff;
+    font-family: "Muli", Sans-serif;
+    font-size: var(--lvdt-text-small);
+    font-weight: 400;
+    line-height: 24px;
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-sub-item:hover,
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-sub-item:focus,
+  .intestazione .intestazione__menu .elementor-nav-menu--main .elementor-sub-item.highlighted {
+    color: #fff;
+    background-color: #424242;
+  }
+  /* Promo: più piccolo degli altri pulsanti del sito. */
+  .intestazione .intestazione__menu .elementor-nav-menu--main .btn-promo {
+    margin: 0 clamp(4px, 0.85vw, 12px) 0 clamp(8px, 1.1vw, 16px);
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .btn-promo .elementor-item {
+    padding: 7px 16px 9px;
+    border: 1px solid var(--lvdt-button-bg);
+    border-radius: var(--lvdt-radius-sm);
+    color: var(--lvdt-button-color);
+    background-color: var(--lvdt-button-bg);
+    font-size: 0.875rem;
+    line-height: 20px;
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .btn-promo .elementor-item:hover {
+    color: var(--lvdt-button-bg);
+    background-color: #fff;
+  }
+  .intestazione .intestazione__menu .elementor-nav-menu--main .btn-promo .elementor-item::after {
+    display: none;
+  }
+  .intestazione .elementor-menu-cart__toggle .elementor-button-icon::before {
+    width: 21px;
+    height: 21px;
+    -webkit-mask-image: url("icone/carrello-pieno.png");
+    mask-image: url("icone/carrello-pieno.png");
+  }
+}
+/* Da qui c'è posto per due lati uguali: il logo sta al centro esatto. */
+@media (min-width: 1280px) {
+  .intestazione .intestazione__menu--sx,
+  .intestazione .intestazione__azioni.e-con {
+    flex: 1 0 0;
+  }
+}

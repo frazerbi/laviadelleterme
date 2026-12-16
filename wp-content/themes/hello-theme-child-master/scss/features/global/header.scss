@@ -12,7 +12,7 @@
    si vede, il testo e l'icona, e non il riquadro invisibile.
    ============================================================ */
 
-.elementor-location-header > .e-con.e-parent {
+.elementor-location-header > .e-con.e-parent:not(:where(.intestazione)) {
   --rientro-sx: 10px;
   --rientro-dx: 16px;
   --padding-left: calc(var(--lvdt-space-page) - var(--rientro-sx));
@@ -20,12 +20,12 @@
   --content-width: min(100%, calc(1280px + var(--rientro-sx) + var(--rientro-dx)));
 }
 @include bp.max(tablet) {
-  .elementor-location-header > .e-con.e-parent {
+  .elementor-location-header > .e-con.e-parent:not(:where(.intestazione)) {
     --rientro-sx: 13px;
   }
 }
 @include bp.max(mobile) {
-  .elementor-location-header > .e-con.e-parent {
+  .elementor-location-header > .e-con.e-parent:not(:where(.intestazione)) {
     --rientro-sx: 8px;
     --rientro-dx: 0px;
   }
@@ -35,20 +35,20 @@
    al menu di destra non bastavano: "Promo" andava a capo sotto i 1300px. Qui ognuna è
    larga quanto il suo contenuto. */
 @include bp.up-from(tablet) {
-  .elementor-location-header > .e-parent > .e-con-inner > .e-con {
+  .elementor-location-header > .e-parent:not(:where(.intestazione)) > .e-con-inner > .e-con {
     flex-wrap: nowrap;
     justify-content: space-between;
   }
-  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .e-con,
+  .elementor-location-header > .e-parent:not(:where(.intestazione)) > .e-con-inner > .e-con > .e-con,
   .elementor-location-header .column-menu-two > .e-con {
     width: auto;
     flex: 0 1 auto;
   }
-  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .column-menu-one {
+  .elementor-location-header > .e-parent:not(:where(.intestazione)) > .e-con-inner > .e-con > .column-menu-one {
     flex: 0 0 clamp(9.5rem, 13vw, 11rem);
   }
   /* Se non c'è posto (fino a circa 1230px) si stringe solo il menu di destra. */
-  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .e-con:first-child {
+  .elementor-location-header > .e-parent:not(:where(.intestazione)) > .e-con-inner > .e-con > .e-con:first-child {
     flex-shrink: 0;
   }
   .elementor-location-header .column-menu-two > .column-menu-three {
@@ -65,7 +65,7 @@
 }
 /* Da qui c'è posto per due lati uguali: il logo torna al centro esatto. */
 @media (min-width: 1440px) {
-  .elementor-location-header > .e-parent > .e-con-inner > .e-con > .e-con:not(.column-menu-one) {
+  .elementor-location-header > .e-parent:not(:where(.intestazione)) > .e-con-inner > .e-con > .e-con:not(.column-menu-one) {
     flex: 1 0 0;
   }
 }

@@ -387,6 +387,19 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   kit, so it looks the same where the kit isn't connected. Four columns from 1201px, two down to 768, one on mobile.
   The logo is the Site Logo dynamic tag and the copyright year the Current Date Time tag (the rest of that line is in
   the tag's Advanced → After field).
+- `features/intestazione/` — the header of the Figma design (2026-12-16, theme 2.9.2). The markup is an **Elementor Pro
+  header template**, "Header 2026", with a copy in `design/intestazione/template-intestazione.json` imported by hand;
+  the module is active only under the container class `intestazione`, so where the old header ("Menu_Ita", 24) is still
+  in use nothing changes. The template carries almost no style of its own: look, icons (masks from `icone/`, the files
+  exported from Figma) and breakpoints are in the SCSS. One Menu Cart for every device, where the old header had three.
+  Up to 1024px "Menu" opens `.intestazione__pannello`, a plain container toggled by `intestazione.js` (class `menu-aperto`
+  on `<html>`), **not** Elementor's Off-Canvas: its link holds the target element's id, and ids can change on
+  import. The panel prints the same two WP menus as the desktop bar, so there is no third menu to keep aligned. Icon-only buttons are Button widgets
+  whose text stays for screen readers. A `nav_menu_link_attributes` filter gives `href="#"` to a parent item without a
+  page ("Strutture"), otherwise the keyboard can't reach it. On mobile "Prenota" sits only inside the menu (user's choice, 2026-12-16; the Figma also has it in the bar). The bar hides scrolling down and comes back scrolling up (class
+  `intestazione-nascosta` on `<html>`): the sticky element is Elementor's `.elementor-location-header` wrapper, and it animates
+  `top`, **not** `transform`, which would become the containing block of the fixed menu and mini cart panels inside. Once production has the new header, `features/global/header`,
+  most of `mobile-menu` and the hamburger/second-header parts of `features/global/script.js` can go.
 - `features/shop-page/` — the `/shop/` page (2026-12-15, live in production since 2026-12-16 as template 129976, next to the old "Shop_ita"). The page itself is an **Elementor Pro template in the DB**, "Shop –
   Regala un coupon" (Product Archive, condition Shop Page), with a copy in `design/shop/template-shop.json`, imported
   by hand from Elementor (no install script, by the user's choice); on staging2 the user pasted it over

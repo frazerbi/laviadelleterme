@@ -18,6 +18,8 @@ carica solo style.css e l'elenco dei moduli.
                             script.js, notice WooCommerce, caroselli immagini di
                             Elementor (slide di altezza uniforme e frecce a disco
                             sotto la foto), mini carrello dell'header
+* features/intestazione/    header del sito (template Elementor in design/intestazione/):
+                            barra, menu su telefono e tablet a tutto schermo
 * features/ui/              componenti condivisi fra le pagine: griglia, card struttura, riquadri, testata, link d'invito
 * features/shop/            catalogo, scheda prodotto, carrello
 * features/shop-page/       pagina /shop/ (template Elementor): card, selettore dei giorni, stagione natalizia

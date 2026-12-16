@@ -69,6 +69,7 @@ require_once __DIR__ . '/features/shop/shop.php';
 require_once __DIR__ . '/features/shop-page/shop-page.php';
 require_once __DIR__ . '/features/promo-pages/promo-pages.php';
 require_once __DIR__ . '/features/global/global.php';
+require_once __DIR__ . '/features/intestazione/intestazione.php';
 require_once __DIR__ . '/features/ui/ui.php';
 require_once __DIR__ . '/features/controllo-codici/controllo-codici.php';
 require_once __DIR__ . '/features/booking-status/booking-status.php';
