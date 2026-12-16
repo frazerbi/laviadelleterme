@@ -1018,6 +1018,16 @@ cambiano lì, nel Figma vanno aggiornati a mano. La pagina elenco `Strutture` ap
 le `Card destinazione` mostrano luogo, chiusure, età minima e "Prenota a … ›" (proprietà nascoste di default, quindi
 la home non cambia).
 
+**"In breve" e galleria degli spazi** (2026-12-16, scelta dell'utente, solo in Figma,
+**in attesa di conferma del cliente**). Sulle tre pagine struttura e su
+Genova mobile, subito sotto la testata c'è la fascia blu `In breve` (quattro cifre: vasche, saune, temperature, età
+minima), a tutta larghezza come la testata. Poi, prima dell'introduzione, `Galleria spazi`: due foto per volta con
+didascalia e frecce sotto a destra, come il widget Image Carousel del sito; su mobile si scorre col dito. I componenti
+stanno nella sezione `Strutture`; la galleria ha otto foto e quelle non usate si nascondono. L'utente ha scartato
+le schede per singolo spazio perché le foto non bastano: Saint-Vincent ne ha otto, Monterosa quattro (due sono
+esterni), Genova tre. Nomi e temperature delle vasche stanno nelle sottopagine del sito (`centro-benessere-termale-genova`,
+`area-piscine-monterosa-spa`, `area-spa-monterosa`, `area-benessere-saint-vincent-2`).
+
 **Famiglie** (proposta del 2026-12-14, **da approvare col cliente, niente codice finché non è approvata**). Regole date
 dal cliente: età minima Champoluc 1 anno (gratis fino ai 2 compiuti), Genova 5, Saint-Vincent 10 compiuti, sempre
 compiuti il giorno dell'ingresso e con documento d'identità; tariffa bambini fino a 13 anni compiuti. **Promo
