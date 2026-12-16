@@ -58,7 +58,8 @@
 @include bp.max(mobile) {
   .piede .piede__colonne.e-con {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    gap: var(--lvdt-space-32) var(--lvdt-space-16);
+    /* Fra le sezioni il triplo dello spazio che c'è fra le voci di una sezione. */
+    gap: var(--lvdt-space-80) var(--lvdt-space-16);
   }
   .piede .piede__colonne > .e-con:nth-child(-n + 2) {
     grid-column: 1 / -1;
@@ -88,7 +89,6 @@
 @include bp.max(mobile) {
   .piede .piede__titolo .elementor-heading-title {
     font-size: var(--lvdt-text-h3);
-    font-weight: 400;
   }
 }
 
@@ -150,8 +150,10 @@
 
 /* ---- Strutture ---- */
 
+/* Tre livelli: titolo in Amiri, nome in grassetto, indirizzo più piccolo e più chiaro. */
 .piede .piede__strutture.elementor-widget-text-editor {
   font-size: var(--lvdt-text-small);
+  color: c.$grey-soft;
 }
 .piede .piede__strutture p + p {
   margin-top: var(--lvdt-space-16);
