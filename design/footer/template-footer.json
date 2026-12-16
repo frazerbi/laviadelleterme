@@ -1,0 +1,394 @@
+{
+ "content": [
+  {
+   "id": "a53515c",
+   "elType": "container",
+   "settings": {
+    "_title": "Footer",
+    "css_classes": "piede",
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    }
+   },
+   "elements": [
+    {
+     "id": "af8ee2d",
+     "elType": "container",
+     "settings": {
+      "_title": "Colonne",
+      "css_classes": "piede__colonne",
+      "content_width": "full"
+     },
+     "elements": [
+      {
+       "id": "3ddbcab",
+       "elType": "container",
+       "settings": {
+        "_title": "Marchio e telefono",
+        "css_classes": "piede__marchio",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "72c9179",
+         "elType": "widget",
+         "widgetType": "image",
+         "settings": {
+          "_title": "Logo",
+          "image": {
+           "url": "",
+           "id": ""
+          },
+          "image_size": "medium_large",
+          "link_to": "none",
+          "__dynamic__": {
+           "image": "[elementor-tag id=\"83042fa\" name=\"site-logo\" settings=\"%7B%7D\"]"
+          },
+          "_css_classes": "piede__logo"
+         },
+         "elements": []
+        },
+        {
+         "id": "878eb10",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "_title": "Etichetta telefono",
+          "editor": "<p>Informazioni e prenotazioni</p>"
+         },
+         "elements": []
+        },
+        {
+         "id": "b0b5817",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "_title": "Telefono",
+          "title": "02 4507 4560",
+          "header_size": "p",
+          "link": {
+           "url": "tel:+390245074560",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          },
+          "_css_classes": "piede__telefono"
+         },
+         "elements": []
+        }
+       ],
+       "isInner": true
+      },
+      {
+       "id": "6dce0de",
+       "elType": "container",
+       "settings": {
+        "_title": "Strutture",
+        "css_classes": "piede__colonna",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "76c04f5",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "_title": "Strutture",
+          "title": "Strutture",
+          "header_size": "h2",
+          "_css_classes": "piede__titolo"
+         },
+         "elements": []
+        },
+        {
+         "id": "91973b3",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "_title": "Elenco strutture",
+          "editor": "<p><a href=\"/terme-di-genova/\">Terme di Genova</a><br />Via Acquasanta, 245, Genova</p>\n<p><a href=\"/monterosa-spa/\">Monterosa SPA</a><br />Piazzale Ramey, 1, Champoluc (AO)</p>\n<p><a href=\"/terme-di-saint-vincent/\">Terme di Saint-Vincent</a><br />Viale IV Novembre, 100, Saint-Vincent (AO)</p>",
+          "_css_classes": "piede__strutture"
+         },
+         "elements": []
+        }
+       ],
+       "isInner": true
+      },
+      {
+       "id": "b54bca5",
+       "elType": "container",
+       "settings": {
+        "_title": "Prenota e regala",
+        "css_classes": "piede__colonna",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "43b8574",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "_title": "Prenota e regala",
+          "title": "Prenota e regala",
+          "header_size": "h2",
+          "_css_classes": "piede__titolo"
+         },
+         "elements": []
+        },
+        {
+         "id": "c6d940b",
+         "elType": "widget",
+         "widgetType": "icon-list",
+         "settings": {
+          "_title": "Link prenota e regala",
+          "icon_list": [
+           {
+            "_id": "35a25ec",
+            "text": "Prenota una giornata",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "/prenota/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           {
+            "_id": "fad674e",
+            "text": "Regala un ingresso",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "/shop/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           {
+            "_id": "35255ea",
+            "text": "Hai già un coupon? Usalo qui",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "https://www.termegest.it/prenota.aspx",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           }
+          ],
+          "_css_classes": "piede__link"
+         },
+         "elements": []
+        }
+       ],
+       "isInner": true
+      },
+      {
+       "id": "ad39d36",
+       "elType": "container",
+       "settings": {
+        "_title": "Informazioni",
+        "css_classes": "piede__colonna",
+        "content_width": "full"
+       },
+       "elements": [
+        {
+         "id": "c6dc1b3",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "_title": "Informazioni",
+          "title": "Informazioni",
+          "header_size": "h2",
+          "_css_classes": "piede__titolo"
+         },
+         "elements": []
+        },
+        {
+         "id": "74a0e72",
+         "elType": "widget",
+         "widgetType": "icon-list",
+         "settings": {
+          "_title": "Link informazioni",
+          "icon_list": [
+           {
+            "_id": "8c6e77f",
+            "text": "Chi siamo",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "/chi-siamo/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           {
+            "_id": "f79bad0",
+            "text": "Contatti",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "/contatti/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           {
+            "_id": "8631e1b",
+            "text": "FAQ",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "/faq/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           {
+            "_id": "5c84935",
+            "text": "Fiere e mercatini",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "/fiere-ed-eventi/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           },
+           {
+            "_id": "053387e",
+            "text": "Albergatori ADAVA",
+            "selected_icon": {
+             "value": "",
+             "library": ""
+            },
+            "link": {
+             "url": "/associazione-albergatori-della-valle-daosta/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            }
+           }
+          ],
+          "_css_classes": "piede__link"
+         },
+         "elements": []
+        }
+       ],
+       "isInner": true
+      }
+     ],
+     "isInner": true
+    },
+    {
+     "id": "27bbce4",
+     "elType": "container",
+     "settings": {
+      "_title": "Società e link legali",
+      "css_classes": "piede__legale",
+      "content_width": "full"
+     },
+     "elements": [
+      {
+       "id": "5f7489b",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "settings": {
+        "_title": "Società",
+        "editor": "",
+        "__dynamic__": {
+         "editor": "[elementor-tag id=\"c1ef5a7\" name=\"current-date-time\" settings=\"%7B%22before%22%3A%20%22%C2%A9%20%22%2C%20%22after%22%3A%20%22%20Terme%20Shop%20S.r.l.%20a%20socio%20unico%2C%20via%20Andrea%20Solari%209%2C%2020144%20Milano.%20P.IVA%2011787560967%22%2C%20%22date_format%22%3A%20%22custom%22%2C%20%22custom_format%22%3A%20%22Y%22%7D\"]"
+        },
+        "_css_classes": "piede__societa"
+       },
+       "elements": []
+      },
+      {
+       "id": "c132d3e",
+       "elType": "widget",
+       "widgetType": "icon-list",
+       "settings": {
+        "_title": "Link legali",
+        "icon_list": [
+         {
+          "_id": "bb637d9",
+          "text": "Condizioni di vendita",
+          "selected_icon": {
+           "value": "",
+           "library": ""
+          },
+          "link": {
+           "url": "/condizioni-di-vendita/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         },
+         {
+          "_id": "fe30578",
+          "text": "Note legali",
+          "selected_icon": {
+           "value": "",
+           "library": ""
+          },
+          "link": {
+           "url": "/note-legali/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         },
+         {
+          "_id": "fbe6dab",
+          "text": "Privacy policy",
+          "selected_icon": {
+           "value": "",
+           "library": ""
+          },
+          "link": {
+           "url": "/privacy-policy/",
+           "is_external": "",
+           "nofollow": "",
+           "custom_attributes": ""
+          }
+         }
+        ],
+        "_css_classes": "piede__link-legali"
+       },
+       "elements": []
+      }
+     ],
+     "isInner": true
+    }
+   ],
+   "isInner": false
+  }
+ ],
+ "page_settings": [],
+ "version": "0.4",
+ "title": "Footer – Indice chiaro",
+ "type": "footer"
+}

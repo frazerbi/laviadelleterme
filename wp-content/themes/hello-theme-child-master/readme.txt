@@ -14,7 +14,7 @@ i JS e il proprio hook wp_enqueue_scripts con le condizioni su cui caricarli: pe
 capire o modificare una funzionalità basta aprire la sua cartella. functions.php
 carica solo style.css e l'elenco dei moduli.
 
-* features/global/          asset di tutto il sito: menu mobile e off-canvas,
+* features/global/          asset di tutto il sito: footer, menu mobile e off-canvas,
                             script.js, notice WooCommerce, caroselli immagini di
                             Elementor (slide di altezza uniforme e frecce a disco
                             sotto la foto), mini carrello dell'header

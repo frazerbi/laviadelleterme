@@ -2,7 +2,7 @@
 /**
  * Asset presenti su tutto il sito
  *
- * Header, menu mobile e off-canvas, script.js, carosello immagini di Elementor, notice
+ * Header, footer, menu mobile e off-canvas, script.js, carosello immagini di Elementor, notice
  * WooCommerce e mini carrello dell'header. Stanno qui e non in un modulo di pagina
  * perché il markup che stilano lo stampano Elementor o WooCommerce su qualsiasi
  * pagina: non c'è un conditional tag su cui restringere l'enqueue.
@@ -19,6 +19,9 @@ add_action( 'wp_enqueue_scripts', function () {
 
 	// Larghezza e margini dell'header, in linea con il contenuto della pagina.
 	laviadelleterme_enqueue_style( 'header-style', 'features/global/header.css', [ 'hello-elementor-child-style' ] );
+
+	// Footer: il template è in Elementor (design/footer/), qui lo stile delle sue classi.
+	laviadelleterme_enqueue_style( 'footer-style', 'features/global/footer.css', [ 'hello-elementor-child-style' ] );
 
 	// Caroselli immagini di Elementor: il markup lo stampa il widget, quindi può
 	// comparire su qualsiasi pagina.

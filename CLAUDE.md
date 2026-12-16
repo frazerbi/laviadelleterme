@@ -337,7 +337,7 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   whose originating plugin isn't in this repo and whose page is unidentified.
 - **Site-wide modules.** Some markup is printed on many pages, or by Elementor content / third-party plugins, so there
   is no reliable conditional tag to narrow the enqueue. Those sheets are still modules, just enqueued everywhere:
-  `features/global/` (`header.css` — the header's width and side margins, same as the page content: 1280px max + `--lvdt-space-page`, menus on one line; `mobile-menu.css` — mobile + off-canvas menu, `script.js`, `wc-notices.css` — all WooCommerce
+  `features/global/` (`header.css` — the header's width and side margins, same as the page content: 1280px max + `--lvdt-space-page`, menus on one line; `footer.css` — the footer, see below; `mobile-menu.css` — mobile + off-canvas menu, `script.js`, `wc-notices.css` — all WooCommerce
   notices, `elementor-carousel.css` — Elementor's Image Carousel widget, `mini-cart.css` — the header's Menu Cart
   widget, see below), `features/shop/` (`shop.css`: catalog, product
   page, cart), `features/promo-pages/` (PPWP password forms) and `stripe-upe-appearance.css` (the hidden sampler input
@@ -381,6 +381,12 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   is absolute at the bottom; the buttons get a border in their own rest background (`--view-cart-button-background-color`
   / `--checkout-button-…`) because the editor's hover turns them white on the white panel. Width is
   `min(420px, 90vw)`, replacing 25/45/90vw per breakpoint (25vw was 270px at 1080px).
+- `features/global/footer.css` (2.9.0) — the footer, as in the Figma's `Footer` / `Footer mobile`. The content is an Elementor
+  template, "Footer – Indice chiaro", with its copy and import steps in `design/footer/`; the CSS only styles its
+  `piede*` classes, so it does nothing until that template is live. Sizes come from the `--lvdt-*` scale, not from the
+  kit, so it looks the same where the kit isn't connected. Four columns from 1201px, two down to 768, one on mobile.
+  The logo is the Site Logo dynamic tag and the copyright year the Current Date Time tag (the rest of that line is in
+  the tag's Advanced → After field).
 - `features/shop-page/` — the `/shop/` page (2026-12-15, live in production since 2026-12-16 as template 129976, next to the old "Shop_ita"). The page itself is an **Elementor Pro template in the DB**, "Shop –
   Regala un coupon" (Product Archive, condition Shop Page), with a copy in `design/shop/template-shop.json`, imported
   by hand from Elementor (no install script, by the user's choice); on staging2 the user pasted it over
@@ -917,7 +923,8 @@ Ogni variabile riporta nel *code syntax* WEB il nome usato dal tema (`c.$red-tex
 - `Footer` e `Footer mobile` (rifatti il 2026-12-15, **qui il Figma è avanti rispetto al sito**): fondo `sfondo/grigio`,
   logo a colori, telefono una volta sola, colonne Strutture / Prenota e regala / Informazioni, poi società e link legali.
   Fiere e ADAVA, che prima occupavano metà footer, sono le ultime due voci di Informazioni. Scelto dall'utente fra
-  quattro proposte (https://claude.ai/artifact/DXEkSdXUNMhqk6kL9Pwvzc). Sul sito è il template Elementor 91.
+  quattro proposte (https://claude.ai/artifact/DXEkSdXUNMhqk6kL9Pwvzc). Dal 2026-12-16 è pronto come template in
+  `design/footer/`; finché non lo si importa, staging2 e produzione hanno ancora il 91 ("Footer_ITA").
   Le voci di Prenota e regala: "Prenota una giornata" (`/prenota/`), "Regala un ingresso" (`/shop/`), "Hai già un
   coupon? Usalo qui" (`termegest.it/prenota.aspx`). Disponibilità e promozioni tolte su richiesta dell'utente.
 - `Newsletter` e `Newsletter mobile` (dal 2026-12-14, review `design/review-figma/2026-12-14-newsletter.md`):
