@@ -392,7 +392,7 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
   by hand from Elementor (no install script, by the user's choice); on staging2 the user pasted it over
   "Shop_ita" (215) instead. Product category and tag pages (only in the sitemap, never linked) 301 to `/shop/`, from this module. Content is edited in the editor, and
   prices are the Product Price dynamic tag with a product/variation id. The module holds only the repeated cards' and
-  day selector's CSS (classes `card-ingresso*`, `card-esperienza*`, `selettore-giorni`, set in the editor), the JS that
+  day selector's CSS (classes `card-ingresso*`, `card-esperienza*`, `selettore-giorni`, set in the editor), the JS that remembers the chosen tab in the URL (`#id`, so Back from a product finds it again) and
   opens a tab from a `#id` link, and the season: anything with the class `solo-festivita` is dropped server-side outside
   25 Nov – 6 Jan (`elementor/frontend/builder_content_data`), and when it is the content of a Tabs widget its tab goes
   too. Details in `design/shop/README.md`.
