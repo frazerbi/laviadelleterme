@@ -1021,7 +1021,7 @@ cambiano lì, nel Figma vanno aggiornati a mano. La pagina elenco `Strutture` ap
 dal 2026-12-16 ha le stesse `Card destinazione – foto` della Home (vedi sotto).
 
 **Home, Chi siamo, Strutture e Contatti** (riviste il 2026-12-16 con l'utente, solo in Figma: **qui il Figma è avanti rispetto al
-sito**).
+sito**). **In attesa dell'approvazione del cliente: niente sito né versioni mobile finché non arriva.**
 - **Ordine della Home**, uguale su desktop e mobile: testata, "Ti diamo il benvenuto…", i due riquadri `Porta`
   (Prenota / Regala), fascia blu, "I Centri de La Via delle Terme", riquadro Splash & Spa, newsletter, footer.
 - **`Card destinazione – foto`** (`4283:1341`, sezione `Card e blocchi`): foto verticale 410×540 con sfumatura scura dal
