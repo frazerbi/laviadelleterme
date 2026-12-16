@@ -384,7 +384,8 @@ function in `functions.php` and shared CSS sat in a loose `assets/`.
 - `features/global/footer.css` (2.9.0) — the footer, as in the Figma's `Footer` / `Footer mobile`. The content is an Elementor
   template, "Footer – Indice chiaro", with its copy and import steps in `design/footer/`; the CSS only styles its
   `piede*` classes, so it does nothing until that template is live. Sizes come from the `--lvdt-*` scale, not from the
-  kit, so it looks the same where the kit isn't connected. Four columns from 1201px, two down to 768, one on mobile.
+  kit, so it looks the same where the kit isn't connected. Four columns from 1201px, two below; on mobile (since
+  2026-12-16) logo and "Strutture" take the full width and the two link lists sit side by side under them.
   The logo is the Site Logo dynamic tag and the copyright year the Current Date Time tag (the rest of that line is in
   the tag's Advanced → After field).
 - `features/intestazione/` — the header of the Figma design (2026-12-16, theme 2.9.2). The markup is an **Elementor Pro
@@ -1167,7 +1168,8 @@ I componenti stanno nella sezione `Mobile` di `Componenti`:
 - `Voce carrello mobile`: una scheda per riga, al posto della tabella. La variante Prenotazione ha la quantità
   fissa (`Selettore quantità`, Tipo=Fisso), perché `Booking_Cart_Handler::disable_quantity_change()` non la lascia
   cambiare. La variante Coupon ha il selettore − / +.
-- `Footer mobile`: una colonna, stessi gruppi del desktop; i link legali in fila in fondo.
+- `Footer mobile`: stessi gruppi del desktop; "Prenota e regala" e "Informazioni" affiancati (scelto dall'utente il
+  2026-12-16 fra tre proposte, prima era una colonna sola); i link legali in fila in fondo.
 - Le icone Lucide `Icona/menu`, `chiudi`, `carrello`, `utente`, `chevron-giu`, `chevron-su`, `meno`, `piu`,
   `cestino` e `telefono`.
 
