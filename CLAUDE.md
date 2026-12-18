@@ -194,6 +194,16 @@ with the reason and TermeGest's own answer, and its `setPrenotazione` is not sen
 production answers had all been `AGGIORNATI: 1`. `call_with_retry()` retries only cURL errors 5/6/7 (before sending),
 so a retry can't produce a false "already sold" 0.
 
+**A booking that doesn't reach TermeGest is reported (since 2026-12-18).** An order on 2026-12-05 had setVenduto 4/4
+and setPrenotazione 0/4, and still went to `booked` with the confirmation email to the customer: `Booking_Order_Status`
+and `Booking_Email_Notification` look only at `_booking_id`. The reason was lost, because `send_prenotazione()` reduced
+TermeGest's `ErrMsg` to true/false. Now the message goes into the "ATTENZIONE: Errori sync…" note
+(` - TermeGest setPrenotazione: …`), and `report_booking_failures()` sends **one email per order** to `admin_email`
+(log source `skianet-termegest`) listing every code of a booking line left without a seat, with date, slot, fascia,
+category and the customer's contacts. It counts three cases: setPrenotazione refused, setVenduto refused (so
+setPrenotazione never went out), and the location that can't be encrypted (until then nothing was sent and no note
+was written). The order status and the customer email are unchanged.
+
 ### Out-of-stock codes must not crash the checkout
 
 WC License Delivery 2.1 assigns codes from its own `woocommerce_order_status_{wc_ld_delivery_order_status}` hook

@@ -18,6 +18,12 @@ class Booking_TermeGest_Sync {
     private static $instance = null;
 
     /**
+     * Prenotazioni non create nell'ordine in corso di sync: una voce per codice
+     * rimasto senza posto, raccolte per mandare una sola email a fine ordine.
+     */
+    private $booking_failures = array();
+
+    /**
      * Ottieni l'istanza della classe
      */
     public static function get_instance() {
@@ -57,6 +63,8 @@ class Booking_TermeGest_Sync {
             $order->add_order_note('TermeGest SIMULATO (ambiente di prova): setVenduto e setPrenotazione non sono stati inviati. Parametri nel log "termegest-simulato".');
         }
 
+        $this->booking_failures = array();
+
         // Processa TUTTI gli items dell'ordine
         foreach ($order->get_items() as $item) {
             if ($item->get_meta('_booking_id')) {
@@ -65,6 +73,11 @@ class Booking_TermeGest_Sync {
                 $this->sync_nonbooking_item($order, $item);
             }
         }
+
+        if (!empty($this->booking_failures)) {
+            $this->report_booking_failures($order, $this->booking_failures);
+        }
+        $this->booking_failures = array();
     }
 
     /**
@@ -87,6 +100,17 @@ class Booking_TermeGest_Sync {
         
         // Invia codici con prenotazione
         $results = $this->send_booking_codes($order, $item, $codes, $booking_data, $has_prenotazione_function);
+
+        foreach ($results['failed'] ?? array() as $failure) {
+            $this->booking_failures[] = array(
+                'item' => $item->get_name(),
+                'location' => $booking_data['location_name'],
+                'date' => $booking_data['booking_date'],
+                'time_slot' => $booking_data['time_slot_label'],
+                'fascia_id' => $booking_data['fascia_id'],
+                'category' => is_array($booking_data['categorie']) ? implode(',', $booking_data['categorie']) : (string) $booking_data['categorie'],
+            ) + $failure;
+        }
         
         // Log risultati
         $this->log_sync_results($order, $item, $results, true);
@@ -146,11 +170,19 @@ class Booking_TermeGest_Sync {
         $protection = $encryption->encrypt($booking_data['location_name']);
 
         if (empty($protection)) {
+            // Nessuna chiamata parte: senza questa voce la riga resterebbe senza
+            // nota e senza avviso, con l'ordine comunque "Booked".
+            $order->add_order_note('ERRORE: impossibile cifrare la struttura "' . $booking_data['location_name'] . '" per ' . $item->get_name() . ' - setVenduto e setPrenotazione non inviati.');
+            $failed = array();
+            foreach ($codes as $code) {
+                $failed[] = array('code' => $code, 'step' => 'cifratura struttura', 'message' => 'protection vuoto, nessuna chiamata inviata');
+            }
             return array(
                 'venduto_success' => 0,
                 'venduto_error' => 0,
                 'prenotazione_success' => 0,
-                'prenotazione_error' => 0
+                'prenotazione_error' => 0,
+                'failed' => $failed
             );
         }
         
@@ -163,7 +195,10 @@ class Booking_TermeGest_Sync {
             'venduto_error' => 0,
             'venduto_messages' => array(),
             'prenotazione_success' => 0,
-            'prenotazione_error' => 0
+            'prenotazione_error' => 0,
+            'prenotazione_messages' => array(),
+            // Codici rimasti senza prenotazione, per l'email all'admin.
+            'failed' => array()
         );
         
         // Determina sesso ospiti (primi X = maschi, restanti = femmine)
@@ -196,16 +231,20 @@ class Booking_TermeGest_Sync {
                         $order_notes
                     );
                     
-                    if ($prenotazione_result) {
+                    if ($prenotazione_result['status']) {
                         $results['prenotazione_success']++;
                     } else {
                         $results['prenotazione_error']++;
+                        $results['prenotazione_messages'][] = $prenotazione_result['message'];
+                        $results['failed'][] = array('code' => $code, 'step' => 'setPrenotazione', 'message' => $prenotazione_result['message']);
                     }
                 }
                 
             } else {
+                // setPrenotazione non parte: anche questo codice resta senza posto.
                 $results['venduto_error']++;
                 $results['venduto_messages'][] = $venduto_result['message'];
+                $results['failed'][] = array('code' => $code, 'step' => 'setVenduto', 'message' => $venduto_result['message']);
             }
         }
         
@@ -234,6 +273,10 @@ class Booking_TermeGest_Sync {
 
     /**
      * Invia setPrenotazione
+     *
+     * @return array{status: bool, message: string} message e' l'ErrMsg di
+     *         TermeGest (o l'eccezione SOAP): finisce nella nota d'ordine, perche'
+     *         senza non si sa perche' la prenotazione e' stata rifiutata.
      */
     private function send_prenotazione($code, $booking_data, $customer, $is_male, $protection, $order_id, $order_notes) {
         
@@ -263,15 +306,80 @@ class Booking_TermeGest_Sync {
                 $protection
             );
             
-            if ($response['status']) {
-                return true;
-            } else {
-                return false;
-            }
-            
+            $message = trim((string) ($response['message'] ?? ''));
+
+            return array(
+                'status' => (bool) $response['status'],
+                'message' => '' === $message ? 'nessun messaggio da TermeGest' : $message,
+            );
+
         } catch (Exception $e) {
-            return false;
+            return array('status' => false, 'message' => $e->getMessage());
         }
+    }
+
+    /**
+     * Log ed email all'amministratore per le prenotazioni non create.
+     *
+     * L'ordine arriva comunque su "booked" e il cliente riceve la conferma
+     * (Booking_Order_Status e Booking_Email_Notification guardano solo
+     * _booking_id), ma su TermeGest quei codici non hanno un posto nella fascia:
+     * senza un avviso lo si scopre quando il cliente si presenta. Stesso schema
+     * di Booking_Code_Assignment::report_missing_codes().
+     */
+    private function report_booking_failures($order, array $failures) {
+        $order_id = $order->get_id();
+
+        $lines = array();
+        $groups = array();
+        foreach ($failures as $failure) {
+            $key = $failure['item'] . '|' . $failure['date'] . '|' . $failure['fascia_id'];
+            if (!isset($groups[$key])) {
+                $groups[$key] = array(
+                    'header' => sprintf(
+                        "%s\n  Struttura: %s - Data: %s - Orario: %s (fascia %s, categoria %s)",
+                        $failure['item'],
+                        $failure['location'] ?: '?',
+                        $failure['date'] ?: '?',
+                        $failure['time_slot'] ?: '?',
+                        $failure['fascia_id'] ?: '?',
+                        $failure['category'] ?: '?'
+                    ),
+                    'codes' => array(),
+                );
+            }
+            $groups[$key]['codes'][] = sprintf('  - %s: %s fallito - %s', $failure['code'], $failure['step'], $failure['message']);
+        }
+        foreach ($groups as $group) {
+            $lines[] = $group['header'] . "\n" . implode("\n", $group['codes']);
+        }
+
+        if (function_exists('wc_get_logger')) {
+            wc_get_logger()->error(
+                sprintf('Ordine #%d: %d prenotazioni non create su TermeGest. %s', $order_id, count($failures), implode(' || ', $lines)),
+                array('source' => 'skianet-termegest')
+            );
+        }
+
+        wp_mail(
+            get_option('admin_email'),
+            sprintf('Ordine #%d: prenotazione non registrata su TermeGest', $order_id),
+            sprintf(
+                "L'ordine #%d e' stato pagato e il cliente ha ricevuto la conferma, ma %d prenotazioni non sono state create su TermeGest:\n\n%s\n\n"
+                . "Cliente: %s %s - %s - %s\n\n"
+                . "Prenotare a mano su TermeGest i codici elencati (se il setVenduto e' fallito, segnare anche il codice come venduto) oppure contattare il cliente.\n\n%s",
+                $order_id,
+                count($failures),
+                implode("\n\n", $lines),
+                $order->get_billing_first_name(),
+                $order->get_billing_last_name(),
+                $order->get_billing_email(),
+                $order->get_billing_phone(),
+                $order->get_edit_order_url()
+            )
+        );
+
+        $order->add_order_note(sprintf('Email all\'amministratore: %d prenotazioni non create su TermeGest.', count($failures)));
     }
 
     /**
@@ -313,6 +421,10 @@ class Booking_TermeGest_Sync {
         $messages = array_filter(array_unique($results['venduto_messages'] ?? array()));
         if (!empty($messages)) {
             $error_detail = ' - TermeGest: ' . implode(' | ', array_slice($messages, 0, 3));
+        }
+        $prenotazione_messages = array_filter(array_unique($results['prenotazione_messages'] ?? array()));
+        if (!empty($prenotazione_messages)) {
+            $error_detail .= ' - TermeGest setPrenotazione: ' . implode(' | ', array_slice($prenotazione_messages, 0, 3));
         }
 
         if ($is_booking) {
