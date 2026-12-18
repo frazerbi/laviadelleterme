@@ -19,8 +19,10 @@ ogni sito si vede quale versione gira.
 | Dove sta il codice | In un **repo suo**, `plugin-custom-skianet`. Ogni sito prende una versione precisa (tag) | utente, 2026-12-18 |
 | Stati `booked` / `not-booked` | Li registra il plugin. Il plugin **Addify Custom Order Status** non serve più | utente, 2026-12-18 |
 | Configurazione per sito | Una **pagina di opzioni** nell'admin | utente, 2026-12-18 |
-| Come è fatta la pagina | Con le Settings API di WordPress, **non con ACF**: con ACF il plugin dipenderebbe da ACF Pro e da un gruppo di campi che sta nel tema di ogni sito | proposta, da confermare |
-| Chiavi TermeGest | Nel **wp-config**, non nella pagina: le opzioni viaggiano col DB (`ddev pull`, riallineamento di staging2) e chi apre la pagina le leggerebbe | proposta, da confermare |
+| Come è fatta la pagina | Con le Settings API di WordPress, **non con ACF**: con ACF il plugin dipenderebbe da ACF Pro e da un gruppo di campi che sta nel tema di ogni sito | utente, 2026-12-18 |
+| Chiavi TermeGest | Nel **wp-config**, non nella pagina: le opzioni viaggiano col DB (`ddev pull`, riallineamento di staging2) e chi apre la pagina le leggerebbe | utente, 2026-12-18 |
+| Stato finale degli ordini di termeshop | **`not-booked`**, come su laviadelleterme. `coupon-sent` resta registrato solo per gli ordini vecchi. Nessuna impostazione per lo stato finale | utente, 2026-12-18 |
+| lvdt-pro | **Solo codici**: prenotazioni spente, ordini in `not-booked` | utente, 2026-12-18 |
 | Questo repo | Resta solo per laviadelleterme: il plugin esce da qui (decisione del 2026-12-11, confermata) | utente |
 
 ## Da dove si parte (verificato il 2026-12-18)
@@ -177,23 +179,24 @@ Prove da fare:
 - Si parte dalla copia scaricata al passo 0, confrontata con il tag del passo 1.
 - Configurazione: prenotazioni spente, marchio Termeshop, la sua chiave. Il testo dei "link utili" e l'azzurro
   `#60A4B7` si recuperano da `72ae727`.
-- **Da decidere:** i nuovi ordini di termeshop finiscono in `not-booked`, come qui, o restano in `coupon-sent`?
+- I nuovi ordini finiscono in `not-booked`, come qui (deciso il 2026-12-18). Gli ordini vecchi restano in
+  `coupon-sent`, che il plugin registra. Lo staff di termeshop va avvisato che lo stato si chiama diversamente.
 - `plugin-custom-termeshop` va disattivato solo dopo, controllando che `coupon-sent` resti registrato.
 - Non si sa come si fa il deploy di termeshop: il repo non ha un workflow.
 
 ### 7. lvdt-pro
 
 - Si parte dalla copia scaricata, come per termeshop.
-- **Da decidere:** se lvdt-pro prenota (con il form) o vende solo codici. Serve anche la risposta di TermeGest sul
-  prezzo B2B.
+- **Solo codici** (deciso il 2026-12-18): prenotazioni spente, ordini in `not-booked`. Il cliente prenota su
+  termegest.it. Serve ancora la risposta di TermeGest sul prezzo B2B.
 - Va provata la fattura automatica con la catena degli stati.
 - Il badge della thank-you è un problema del tema di lvdt-pro, non del plugin: va trattato a parte.
 - Il deploy di lvdt-pro oggi carica solo il tema: va esteso al plugin, come al passo 4.
 
 ## Domande aperte
 
-1. Pagina con le Settings API e non con ACF: va bene?
-2. Chiavi nel wp-config e non nella pagina: va bene?
-3. Su termeshop gli ordini nuovi vanno in `not-booked` o in `coupon-sent`?
-4. lvdt-pro prenota o vende solo codici?
-5. Le risposte di TermeGest del passo 0.3.
+Le quattro decisioni sono state prese il 2026-12-18 (vedi la tabella in cima). Restano aperte solo le risposte di
+TermeGest del passo 0.3:
+1. La chiave di cifratura è la stessa per tutti i canali?
+2. lvdt-pro ha una chiave di setVenduto sua?
+3. Per lvdt-pro, a setVenduto va il prezzo B2B scontato?
