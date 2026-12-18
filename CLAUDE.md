@@ -862,6 +862,12 @@ un profilo per un secondo sito, scelto con la costante `SKIANET_SITE`, e un flag
 prenotazioni. Sono stati tolti: quel sito si gestisce nel suo progetto. Non reintrodurre profili o costanti per altri
 siti qui.
 
+**In programma (2026-12-18): il plugin in un repo suo, su tre siti.** Il plugin deve girare anche su termeshop.com e
+pro.laviadelleterme.it. Lo stesso codice uscira' da questo repo e diventera' un submodule. Le differenze fra i siti
+staranno in una pagina di opzioni e le chiavi nel wp-config, senza profili nel codice. `booked`, `not-booked` e
+`coupon-sent` li registrera' il plugin stesso, senza Addify Custom Order Status. Finche' il piano non e' fatto vale
+quanto scritto sopra. Il piano e' in `design/plugin-condiviso/piano-implementazione.md`.
+
 ### Design di riferimento (Figma)
 
 Il sito si basa sul file Figma "La Via Delle Terme". Si lavora sulla **copia**
