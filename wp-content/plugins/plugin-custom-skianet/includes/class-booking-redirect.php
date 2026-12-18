@@ -118,6 +118,19 @@ class Booking_Redirect {
     }
 
     /**
+     * Id su cui stanno i codici della categoria: la variazione se c'e', altrimenti il
+     * prodotto. Lo usa Booking_Codes_Stock_Alert per riconoscere i biglietti principali
+     * senza una seconda copia della mappa.
+     */
+    public static function get_code_product_id($category) {
+        $config = self::$product_config[strtolower($category)] ?? null;
+        if (empty($config['product_id'])) {
+            return 0;
+        }
+        return (int) ($config['variation_id'] ?: $config['product_id']);
+    }
+
+    /**
      * Ottieni mapping prodotto da categoria TermeGest
      */
     private function get_product_mapping_from_category($category) {

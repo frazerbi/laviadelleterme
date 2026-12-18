@@ -125,6 +125,10 @@ class Booking_Code_Assignment {
             if ($free >= $qty) {
                 continue;
             }
+            if (0 === $free) {
+                // Codici finiti del tutto: il cliente non puo' comprare, l'admin va avvisato.
+                Booking_Codes_Stock_Alert::get_instance()->report_blocked($product_id, $names[$product_id]);
+            }
             $message = 0 === $free
                 ? sprintf('«%s» al momento non è disponibile: rimuovilo dal carrello per completare l\'ordine.', $names[$product_id])
                 : sprintf('«%s»: ne restano solo %d disponibili, riduci la quantità per completare l\'ordine.', $names[$product_id], $free);
@@ -205,6 +209,7 @@ class Booking_Code_Assignment {
     private function assign_license_codes($order) {
         $assigner = new WC_LD_Code_Assignment();
         $missing  = array();
+        $sold     = array();
 
         foreach ($order->get_items() as $item_id => $item) {
             // Stessi due controlli di WC License Delivery: articolo gia' servito,
@@ -218,6 +223,7 @@ class Booking_Code_Assignment {
             }
 
             $product_id = $item->get_variation_id() ?: $item->get_product_id();
+            $sold[$product_id] = $item->get_name();
             $qty        = (int) $item->get_quantity();
             $free       = $this->count_free_codes($product_id);
 
@@ -239,6 +245,13 @@ class Booking_Code_Assignment {
             $this->report_missing_codes($order, $missing);
         }
 
+        // Scorta rimasta dopo questa vendita: sotto soglia parte l'avviso giornaliero.
+        // Si guardano solo gli articoli appena serviti (o rimasti scoperti): quelli
+        // gia' serviti al primo passaggio sono saltati sopra e non si ricontano.
+        foreach ($sold as $product_id => $name) {
+            Booking_Codes_Stock_Alert::get_instance()->check_after_sale($product_id, $name);
+        }
+
         return $missing;
     }
 
@@ -246,13 +259,7 @@ class Booking_Code_Assignment {
      * Stessa condizione della SELECT di WC_LD_Code_Assignment::assign_license_to_item().
      */
     private function count_free_codes($product_id) {
-        global $wpdb;
-
-        return (int) $wpdb->get_var($wpdb->prepare(
-            "SELECT COUNT(*) FROM {$wpdb->prefix}wc_ld_license_codes
-             WHERE product_id = %d AND license_code1 <> '' AND license_status = '0'",
-            $product_id
-        ));
+        return Booking_Codes_Stock_Alert::count_free_codes($product_id);
     }
 
     /**

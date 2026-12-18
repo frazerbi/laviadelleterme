@@ -44,6 +44,7 @@ require_once PLUGIN_SKIANET_PATH . '/includes/class-availability-checker.php';
 require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-redirect.php';
 require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-cart-handler.php';
 require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-code-assignment.php';
+require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-codes-stock-alert.php';
 require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-termegest-sync.php';
 require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-order-status.php';
 require_once PLUGIN_SKIANET_PATH . '/includes/class-booking-email-notification.php'; 
@@ -76,6 +77,7 @@ function init_booking_handler_plugin() {
 
     // Coupon e codici.
     Booking_Code_Assignment::get_instance();
+    Booking_Codes_Stock_Alert::get_instance();
     Booking_Termegest_Sync::get_instance();
     Booking_Order_Status::get_instance();
     Booking_Email_Notification::get_instance();

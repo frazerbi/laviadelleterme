@@ -63,6 +63,7 @@ All classes follow the singleton pattern with `get_instance()` and are initializ
 | `Booking_Handler` | `includes/class-booking-handler.php` | Core booking flow orchestration |
 | `Booking_Cart_Handler` | `includes/class-booking-cart-handler.php` | Stores booking metadata in WooCommerce cart/order items |
 | `Booking_Code_Assignment` | `includes/class-booking-code-assignment.php` | Assigns license codes on `woocommerce_payment_complete` |
+| `Booking_Codes_Stock_Alert` | `includes/class-booking-codes-stock-alert.php` | Daily email to the admin when free codes fall below threshold or run out |
 | `Booking_Termegest_Sync` | `includes/class-booking-termegest-sync.php` | Syncs orders to TermeGest via `setVenduto` + `setPrenotazione` |
 | `Booking_Email_Notification` | `includes/class-booking-email-notification.php` | Sends booking confirmation emails on `woocommerce_payment_complete` |
 | `Booking_Nonbooking_Email` | `includes/class-booking-nonbooking-email.php` | Sends coupon emails for non-booking products |
@@ -229,6 +230,18 @@ plugin. The replacement, `assign_codes_safely()`, runs the same item loop with a
 items, the TermeGest sync, the emails — goes on. The `woocommerce_payment_complete` path uses the same loop. If WC_LD
 changes and the callback isn't found, its original stays in place and only the payment path is protected. Watch the
 stock in `controllo-codici` all the same: a skipped item still needs codes loaded and assigned by hand.
+
+**Low-stock email (since 2026-12-18).** `Booking_Codes_Stock_Alert` emails `admin_email` when a product's free codes
+fall below its threshold: **300 for the main tickets** (the code products of categories p1–p4, read from
+`Booking_Redirect::get_code_product_id()`, so there is no second copy of the map), **100 for every other** code
+product. It checks only products that were just sold (end of `assign_license_codes()`) or that blocked a customer in
+the cart with **0** free codes (`check_cart_codes_stock()`), never the whole catalogue: many published code products
+are no longer sold and would sit at 0 forever. **At most one email a day.** Flagged products pile up in the option
+`skianet_codici_scorta_in_attesa`; if today's email (`skianet_codici_scorta_ultimo_invio`, site date) has already gone,
+an Action Scheduler job (`skianet_codici_scorta_invia`, group `skianet`) sends the rest at 08:00 the next day. Counts are
+re-read when sending, so a product reloaded in the meantime drops out. A product still under threshold comes back in
+the next day's email at its first sale: that is the reminder until codes are loaded. Logged under `skianet-codici`.
+Decided by the user on 2026-12-18 (a first version with a single threshold of 100 was dropped on 2026-11-17).
 
 ### License Code Assignment & Per-Item Scoping
 
