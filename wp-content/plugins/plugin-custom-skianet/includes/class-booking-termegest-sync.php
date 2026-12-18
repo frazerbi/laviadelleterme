@@ -361,13 +361,16 @@ class Booking_TermeGest_Sync {
             );
         }
 
-        wp_mail(
-            get_option('admin_email'),
+        // Il testo non dice di prenotare a mano e basta: con un timeout la chiamata
+        // puo' essere arrivata a TermeGest anche se qui risulta fallita, e una seconda
+        // prenotazione a mano occuperebbe un altro posto nella fascia.
+        $sent = skianet_mail_staff(
             sprintf('Ordine #%d: prenotazione non registrata su TermeGest', $order_id),
             sprintf(
-                "L'ordine #%d e' stato pagato e il cliente ha ricevuto la conferma, ma %d prenotazioni non sono state create su TermeGest:\n\n%s\n\n"
+                "L'ordine #%d e' stato pagato e il cliente riceve comunque l'email di conferma, ma %d prenotazioni non risultano create su TermeGest:\n\n%s\n\n"
                 . "Cliente: %s %s - %s - %s\n\n"
-                . "Prenotare a mano su TermeGest i codici elencati (se il setVenduto e' fallito, segnare anche il codice come venduto) oppure contattare il cliente.\n\n%s",
+                . "Per ogni codice elencato, controllare prima su TermeGest se ha gia' una prenotazione: se la chiamata e' andata in timeout puo' essere arrivata lo stesso. "
+                . "Solo se non ce l'ha, prenotarlo a mano (se il setVenduto e' fallito, segnare anche il codice come venduto) oppure contattare il cliente.\n\n%s",
                 $order_id,
                 count($failures),
                 implode("\n\n", $lines),
@@ -379,7 +382,12 @@ class Booking_TermeGest_Sync {
             )
         );
 
-        $order->add_order_note(sprintf('Email all\'amministratore: %d prenotazioni non create su TermeGest.', count($failures)));
+        $order->add_order_note(sprintf(
+            $sent
+                ? 'Email allo staff: %d prenotazioni non create su TermeGest.'
+                : 'ATTENZIONE: %d prenotazioni non create su TermeGest, email allo staff non inviata (vedi log "skianet-termegest").',
+            count($failures)
+        ));
     }
 
     /**

@@ -170,8 +170,7 @@ class Booking_Codes_Stock_Alert {
             wc_get_logger()->warning('Scorta codici bassa: ' . implode(' ', $lines), array('source' => 'skianet-codici'));
         }
 
-        wp_mail(
-            get_option('admin_email'),
+        skianet_mail_staff(
             sprintf('Codici in esaurimento: %d prodott%s sotto soglia', count($lines), 1 === count($lines) ? 'o' : 'i'),
             "Questi prodotti hanno pochi codici liberi in WooCommerce License Delivery:\n\n"
             . implode("\n", $lines)

@@ -199,11 +199,11 @@ so a retry can't produce a false "already sold" 0.
 and setPrenotazione 0/4, and still went to `booked` with the confirmation email to the customer: `Booking_Order_Status`
 and `Booking_Email_Notification` look only at `_booking_id`. The reason was lost, because `send_prenotazione()` reduced
 TermeGest's `ErrMsg` to true/false. Now the message goes into the "ATTENZIONE: Errori sync…" note
-(` - TermeGest setPrenotazione: …`), and `report_booking_failures()` sends **one email per order** to `admin_email`
+(` - TermeGest setPrenotazione: …`), and `report_booking_failures()` sends **one email per order** to the staff (`skianet_mail_staff()`, see "Configurazione del sito")
 (log source `skianet-termegest`) listing every code of a booking line left without a seat, with date, slot, fascia,
 category and the customer's contacts. It counts three cases: setPrenotazione refused, setVenduto refused (so
 setPrenotazione never went out), and the location that can't be encrypted (until then nothing was sent and no note
-was written). The order status and the customer email are unchanged.
+was written). The order status and the customer email are unchanged. The email tells staff to check on TermeGest before booking by hand: after a timeout the call may have gone through anyway, and a second booking would take another seat.
 
 ### Out-of-stock codes must not crash the checkout
 
@@ -226,12 +226,12 @@ no order exists.
 **Second line, for the race on the last code:** `Booking_Code_Assignment` **replaces WC_LD's hook on `init`**: WC_LD registers it on `plugins_loaded`, after this
 plugin. The replacement, `assign_codes_safely()`, runs the same item loop with a free-code count first and a
 `catch (\Throwable)` around each item. A short item is skipped and reported once per order, with an order note
-("ERRORE: codici esauriti…"), a `skianet-codici` log entry and an email to `admin_email`. The rest of the order — other
+("ERRORE: codici esauriti…"), a `skianet-codici` log entry and an email to the staff (`skianet_mail_staff()`). The rest of the order — other
 items, the TermeGest sync, the emails — goes on. The `woocommerce_payment_complete` path uses the same loop. If WC_LD
 changes and the callback isn't found, its original stays in place and only the payment path is protected. Watch the
 stock in `controllo-codici` all the same: a skipped item still needs codes loaded and assigned by hand.
 
-**Low-stock email (since 2026-12-18).** `Booking_Codes_Stock_Alert` emails `admin_email` when a product's free codes
+**Low-stock email (since 2026-12-18).** `Booking_Codes_Stock_Alert` emails the staff (`skianet_mail_staff()`) when a product's free codes
 fall below its threshold: **300 for the main tickets** (the code products of categories p1–p4, read from
 `Booking_Redirect::get_code_product_id()`, so there is no second copy of the map), **100 for every other** code
 product. It checks only products that were just sold (end of `assign_license_codes()`) or that blocked a customer in
@@ -879,6 +879,19 @@ titolo del PDF (`#0074A0`, come i link delle email), blocco "link utili" dell'em
 blocco non si mostra e chiave TermeGest di `setVenduto` stanno in un solo posto: `skianet_site()` in
 `includes/site-config.php`. Il link al regolamento e il destinatario admin dell'email di conferma prenotazione
 restano invece in `Booking_Email_Notification`.
+
+**Avvisi allo staff (dal 2026-12-18): sempre `skianet_mail_staff()`, mai `wp_mail( get_option( 'admin_email' ) … )`.**
+Codici esauriti, scorta bassa e prenotazioni non create su TermeGest vanno a `skianet_site()['admin_email']`
+(biglietti@, scelto dall'utente il 2026-12-18; fino ad allora andavano all'`admin_email` di WordPress, info@). Il
+destinatario lo sceglie `skianet_staff_email()` in base all'ambiente:
+- in produzione e in locale (Mailpit) biglietti@;
+- altrove, cioe' su staging2, solo l'indirizzo della costante `SKIANET_EMAIL_STAFF` del wp-config. Senza costante
+  l'avviso non parte e resta una riga nel log `skianet-staff`. Il motivo: staging2 spedisce davvero (WP Mail SMTP
+  acceso) e ha 20 codici finti per prodotto, quindi ogni ordine di prova manderebbe "Codici in esaurimento" alla
+  casella vera del cliente.
+
+Le copie admin manuali (azioni d'ordine "… To Admin") non passano da qui: quella del coupon va a
+`skianet_site()['admin_email']`, quella della conferma di prenotazione al Gmail dello sviluppatore.
 
 **Questo repo e' solo per laviadelleterme** (deciso il 2026-12-11). Dal 2026-11-12 al 2026-12-11 il plugin aveva anche
 un profilo per un secondo sito, scelto con la costante `SKIANET_SITE`, e un flag `bookings` per spegnere le

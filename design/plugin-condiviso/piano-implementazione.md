@@ -63,7 +63,7 @@ ogni 15 minuti) gira a vuoto. `coupon-sent` serve ai vecchi ordini.
 | Dato | Dov'è oggi | Dove va |
 |---|---|---|
 | Nome del marchio | `skianet_site()['name']` | pagina |
-| Email admin del coupon | `skianet_site()['admin_email']` | pagina |
+| Email dello staff: copia del coupon e avvisi automatici (codici esauriti, scorta bassa, prenotazione non creata) | `skianet_site()['admin_email']`, letto da `skianet_mail_staff()` (dal 2026-12-18; prima gli avvisi andavano all'`admin_email` di WordPress) | pagina. Su staging2 resta la costante `SKIANET_EMAIL_STAFF` del wp-config: senza, gli avvisi non partono |
 | Destinatario della copia admin dell'email di prenotazione | `Booking_Email_Notification::send_email()`, riga 305: è il Gmail personale dello sviluppatore | pagina |
 | Link al regolamento nell'email di prenotazione | `Booking_Email_Notification`, riga 280 | pagina |
 | Immagine d'intestazione del PDF | file in `assets/img/`, letto da `LOGO_TERME_PATH` | pagina (dalla libreria media), con il file del plugin come riserva |
@@ -71,6 +71,8 @@ ogni 15 minuti) gira a vuoto. `coupon-sent` serve ai vecchi ordini.
 | Testo "link utili" del coupon | `skianet_site()['coupon_links_html']` | pagina |
 | Prodotti senza "link utili" | `skianet_site()['no_links_variations']`, ID del DB di laviadelleterme | pagina (ricerca prodotto) |
 | Categoria TermeGest → prodotto/variazione (`p1` `p2` `p3` `p4` `pm` `v3` `v4`) | `Booking_Redirect::$product_config` | pagina, con il nome del prodotto in vista e un avviso se la variazione non è del prodotto |
+| Soglie dell'avviso di scorta bassa | `Booking_Codes_Stock_Alert`: 300 per i biglietti principali, 100 per gli altri (costanti) | pagina. Per pro, che vende 20 codici per ordine, vanno decise |
+| Quali sono i biglietti principali (soglia alta) | categorie `p1`–`p4` della mappa di `Booking_Redirect`, cioè ID di laviadelleterme | dalla mappa della pagina (`skianet_product_config()`). Sui siti senza prenotazioni la mappa è vuota: tutti i prodotti hanno la soglia normale |
 | Prenotazioni attive sì/no | non c'è più (era `bookings`, tolto in 5f7ade7) | pagina |
 | Chiave TermeGest di setVenduto | `skianet_site()['termegest_security_key']` | wp-config, `SKIANET_TERMEGEST_SECURITY_KEY` |
 | Chiave di cifratura dei parametri delle strutture | `Termegest_Encryption::ENCRYPTION_KEY` | wp-config se è per canale, altrimenti resta nel codice: va chiesto a TermeGest |

@@ -288,8 +288,7 @@ class Booking_Code_Assignment {
             );
         }
 
-        wp_mail(
-            get_option('admin_email'),
+        skianet_mail_staff(
             sprintf('Ordine #%d pagato senza codici: codici esauriti', $order_id),
             sprintf(
                 "L'ordine #%d e' stato pagato ma alcuni articoli non hanno ricevuto i codici perche' sono esauriti:\n\n%s\n\n"
