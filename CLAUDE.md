@@ -64,7 +64,7 @@ All classes follow the singleton pattern with `get_instance()` and are initializ
 | `Booking_Cart_Handler` | `includes/class-booking-cart-handler.php` | Stores booking metadata in WooCommerce cart/order items |
 | `Booking_Code_Assignment` | `includes/class-booking-code-assignment.php` | Assigns license codes on `woocommerce_payment_complete` |
 | `Booking_Codes_Stock_Alert` | `includes/class-booking-codes-stock-alert.php` | Daily email to the admin when free codes fall below threshold or run out |
-| `Booking_Termegest_Sync` | `includes/class-booking-termegest-sync.php` | Syncs orders to TermeGest via `setVenduto` + `setPrenotazione` |
+| `Booking_Termegest_Sync` | `includes/class-booking-termegest-sync.php` | Syncs orders to TermeGest via `setVenduto` + `setPrenotazione`, in the background (Action Scheduler), with per-code state, retries and "Reinvia a TermeGest" |
 | `Booking_Email_Notification` | `includes/class-booking-email-notification.php` | Sends booking confirmation emails on `woocommerce_payment_complete` |
 | `Booking_Nonbooking_Email` | `includes/class-booking-nonbooking-email.php` | Sends coupon emails for non-booking products |
 | `Booking_Order_Status` | `includes/class-booking-order-status.php` | Custom WooCommerce order status management |
@@ -121,10 +121,69 @@ until 2026-11-11 the list held only older ids (`#wc-stripe-payment-request-wrapp
 ### Payment Flow
 
 On `woocommerce_payment_complete` (priority order):
-1. `Booking_Code_Assignment` (priority 10) — assigns license codes
-2. `Booking_Termegest_Sync` — sends `setVenduto` (all items) and `setPrenotazione` (booking items) to TermeGest
-3. `Booking_Email_Notification` (priority 20) — sends confirmation email (booking details + coupon codes)
-4. `Booking_Nonbooking_Email` — sends coupon email for non-booking products in mixed orders
+1. `Booking_Code_Assignment` (priority 10) — assigns license codes, then **queues** the TermeGest sync
+   (`Booking_TermeGest_Sync::queue_order()`); nothing is sent to TermeGest inside the payment request
+2. `Booking_Email_Notification` (priority 20) — sends confirmation email (booking details + coupon codes)
+3. `Booking_Nonbooking_Email` — sends coupon email for non-booking products in mixed orders
+
+Then, in the background, `Booking_Termegest_Sync` sends `setVenduto` (all items) and `setPrenotazione` (booking items)
+— see "TermeGest sync in the background" below.
+
+### TermeGest sync in the background (since 2026-12-18)
+
+**Why.** Until then the sync ran inside `woocommerce_payment_complete`, i.e. in the customer's checkout request, at
+~1.7 s per code (twice that with a booking). On pro.laviadelleterme.it order 117832 (30/11/2026, two lines of 20 codes)
+outlived SiteGround's request limit: the process was killed after 22 codes with nothing in the PHP log, 18 codes never
+reached TermeGest, and the email with the codes — which runs after the sync on the same hook — died with it. PHP's
+`max_execution_time` doesn't fire there: on Linux it counts CPU time, not the wait on SOAP calls.
+
+**How.**
+- `queue_order()` enqueues one Action Scheduler action **per order** (`skianet_termegest_sync_order`, args
+  `[order_id]`, group `skianet-termegest`, `unique`). One per order, not per line: two actions on the same order could
+  run together and overwrite each other's notes and meta. A per-order lock (a `skianet_tg_lock_<id>` row in
+  `wp_options`, taken with `INSERT IGNORE` — `add_option()` is not atomic under an object cache) keeps runs apart.
+- Each run works for at most **15 s** (`TIME_BUDGET`), then queues itself again. The Action Scheduler runner launched
+  by WP-Cron is itself a web request with the same SiteGround limit, and it only checks its own 30 s limit *between*
+  actions.
+- **Per-code state** in the line item meta `_skianet_termegest_sync`: for each code `v` (setVenduto) and, on booking
+  lines, `p` (setPrenotazione), each with `stato` (`in attesa`, `in invio`, `confermato`, `rifiutato`, `errore`,
+  `tentativi esauriti`, `da verificare`), `tentativi`, `msg`, `data`, and if needed `prossimo` / `incerto`. It is written
+  **before** each call (`in invio`) and after it, so a resumed run sends only what's missing. The code order is that of
+  `get_item_license_codes()`, which also decides who counts as male in setPrenotazione.
+- **What is retried.** Only calls that got no answer: waits of 5 min, 15 min, 1 h, 4 h (`RETRY_DELAYS`), 5 attempts in
+  all, then `tentativi esauriti`. A TermeGest refusal (`AGGIORNATI: 0`, an unrecognised answer, setPrenotazione `false`)
+  is `rifiutato` and not retried: it would answer the same. `TermeGest_API` now returns `answered` (TermeGest replied)
+  and `rows` (the `AGGIORNATI` number) next to `status`/`message`, and `is_pre_send_error()` recognises the errors that
+  stop a call before it leaves ("Could not connect to host" — the SOAP calls use PHP's own HTTP via ExtSoapEngine, not
+  cURL — plus cURL 5/6/7).
+- **setPrenotazione takes a real seat, so it is never repeated on its own when the outcome is uncertain.** It starts
+  only after a confirmed setVenduto. No answer (timeout), or `in invio` found at the start of a run (the previous run
+  died during the call) → `da verificare`, for a person to check on TermeGest. It is retried only after a pre-send error.
+  A setVenduto left uncertain is resent; if TermeGest then answers 0 it was almost certainly sold by the earlier attempt
+  → `da verificare` too, and its setPrenotazione doesn't start.
+- **Killed runs.** Action Scheduler marks an action still `in-progress` after 5 minutes as failed
+  (`action_scheduler_failed_action`; also `…_failed_execution` and `…_unexpected_shutdown`). `on_action_failed()`
+  requeues it in a minute, up to 5 times in a row, then a note, a log entry and an email to the staff.
+- **Notes.** "Sync TermeGest in coda" at payment; per line, once it has nothing pending, the same summary notes as
+  before ("TermeGest: n/n codici sincronizzati…", "TermeGest setVenduto/setPrenotazione: …", "ATTENZIONE: …"), now
+  also with "n da verificare su TermeGest"; "Sync TermeGest interrotto, ripresa n/5" on a resume.
+- **Staff email**: one per sync round, when the whole order has nothing pending (order meta
+  `_skianet_termegest_segnalato`), listing every code left uncovered, booking and non-booking lines alike, with its
+  state. It replaced the per-run `$booking_failures` collection of `a23359f`, which would have sent one email per chunk.
+- **"Reinvia a TermeGest"** in the order actions puts back in the queue only what isn't confirmed: `rifiutato`,
+  `errore` and `tentativi esauriti` calls go back to `in attesa`; `da verificare` stays out (it may have arrived). Lines
+  with no state — orders synced before 2026-12-18, or left without codes — are sent in full: on an old order TermeGest
+  answers 0 to codes already sold and setPrenotazione only follows a 1, so no duplicates. On pro it will be the way to
+  recover order 117832.
+- **Customer data** come from `$order->get_user()` (`user_login`/`user_email`, as when the sync ran in the logged-in
+  customer's checkout), else billing name and email: in the background there is no current user.
+- Orders `cancelled`/`refunded`/trashed by the time the run starts are not synced (note on the order).
+- **Simulation** is unchanged (`TermeGest_API::is_simulated()`). In simulation only, the filter
+  `skianet_termegest_simulated_result` can turn the fake outcome into an error or a slow answer, to test this flow in
+  DDEV from a throwaway mu-plugin; run the queue with `ddev wp action-scheduler run --group=skianet-termegest`.
+- **When the queue runs.** Action Scheduler's immediate async runner only fires on admin requests; otherwise it runs
+  from WP-Cron, i.e. on the next uncached visit — usually seconds to a few minutes. A real server cron every minute
+  (`wp cron event run --due-now`, from the CLI, so outside SiteGround's web limit) is recommended on every site.
 
 ### Custom Order Statuses (`booked` / `not-booked`)
 
@@ -192,18 +251,21 @@ true` for any answer without a SOAP fault, so a refusal would have been counted 
 `setPrenotazione` would have gone out anyway. Now a failed code lands in "ATTENZIONE … NON sincronizzati" / "Errori sync"
 with the reason and TermeGest's own answer, and its `setPrenotazione` is not sent. The 2026-12-10 diagnostic (the
 " - risposta TermeGest: …" tail on the success notes and the `termegest-setvenduto` log) was removed with it: 57
-production answers had all been `AGGIORNATI: 1`. `call_with_retry()` retries only cURL errors 5/6/7 (before sending),
-so a retry can't produce a false "already sold" 0.
+production answers had all been `AGGIORNATI: 1`. `call_with_retry()` retries only errors that stop the call before it leaves (`TermeGest_API::is_pre_send_error()`:
+"Could not connect to host", cURL 5/6/7), so a retry can't produce a false "already sold" 0. Until 2026-12-18 it
+matched only the cURL messages, which PHP's own SOAP HTTP never prints, so in practice it never retried.
 
 **A booking that doesn't reach TermeGest is reported (since 2026-12-18).** An order on 2026-12-05 had setVenduto 4/4
 and setPrenotazione 0/4, and still went to `booked` with the confirmation email to the customer: `Booking_Order_Status`
 and `Booking_Email_Notification` look only at `_booking_id`. The reason was lost, because `send_prenotazione()` reduced
 TermeGest's `ErrMsg` to true/false. Now the message goes into the "ATTENZIONE: Errori sync…" note
-(` - TermeGest setPrenotazione: …`), and `report_booking_failures()` sends **one email per order** to the staff (`skianet_mail_staff()`, see "Configurazione del sito")
-(log source `skianet-termegest`) listing every code of a booking line left without a seat, with date, slot, fascia,
-category and the customer's contacts. It counts three cases: setPrenotazione refused, setVenduto refused (so
-setPrenotazione never went out), and the location that can't be encrypted (until then nothing was sent and no note
-was written). The order status and the customer email are unchanged. The email tells staff to check on TermeGest before booking by hand: after a timeout the call may have gone through anyway, and a second booking would take another seat.
+(` - TermeGest setPrenotazione: …`), and the staff gets **one email per order** (`skianet_mail_staff()`, see
+"Configurazione del sito"; log source `skianet-termegest`) listing every code left uncovered, with date, slot, fascia,
+category and the customer's contacts. It covers setPrenotazione refused, setVenduto refused (so setPrenotazione never
+went out), and the location that can't be encrypted (until then nothing was sent and no note was written). The order
+status and the customer email are unchanged. The email tells staff to check on TermeGest before fixing by hand: after
+a timeout the call may have gone through anyway, and a second booking would take another seat. Since the background
+sync (above) the list comes from the per-code state and also covers non-booking lines (`report_failures()`).
 
 ### Out-of-stock codes must not crash the checkout
 

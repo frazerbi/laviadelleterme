@@ -188,6 +188,10 @@ Prove da fare:
 
 ### 7. lvdt-pro
 
+- **È il sito che ne ha più bisogno.** Vende decine di codici per ordine, e con la versione di marzo il sync dentro il
+  pagamento supera il limite di SiteGround: l'ordine 117832 (30/11/2026) ha perso 18 codici su 40. Il sync in
+  background (dal 2026-12-18, nel plugin di qui) risolve, e "Reinvia a TermeGest" recupera quell'ordine: rimanda tutti
+  i codici, e quelli già venduti rispondono 0. Fino ad allora gli ordini grandi di pro vanno controllati a mano.
 - Si parte dalla copia scaricata, come per termeshop.
 - **Solo codici** (deciso il 2026-12-18): prenotazioni spente, ordini in `not-booked`. Il cliente prenota su
   termegest.it. Serve ancora la risposta di TermeGest sul prezzo B2B.

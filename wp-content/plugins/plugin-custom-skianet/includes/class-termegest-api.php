@@ -70,7 +70,11 @@ class TermeGest_API {
      * "termegest-simulato" (WooCommerce → Stato → Log) per controllare cosa
      * sarebbe partito.
      *
-     * @return array{status: bool, message: string}
+     * Il filtro skianet_termegest_simulated_result permette, solo in modalita'
+     * simulata, di cambiare l'esito per provare errori, rifiuti e lentezze del
+     * sync (es. da un mu-plugin in DDEV). Non esiste fuori dalla simulazione.
+     *
+     * @return array{status: bool, message: string, answered: bool, rows: int|null}
      */
     private function simulated_result(string $method, array $parameters): array {
         unset($parameters['security'], $parameters['protection']);
@@ -82,7 +86,27 @@ class TermeGest_API {
             );
         }
 
-        return ['status' => true, 'message' => 'SIMULATO (ambiente di prova): nessuna chiamata a TermeGest'];
+        $result = [
+            'status' => true,
+            'message' => 'SIMULATO (ambiente di prova): nessuna chiamata a TermeGest',
+            'answered' => true,
+            'rows' => 'setVenduto' === $method ? 1 : null,
+        ];
+
+        return (array) apply_filters('skianet_termegest_simulated_result', $result, $method, $parameters) + $result;
+    }
+
+    /**
+     * Vero se l'errore e' di quelli che fermano la chiamata prima che parta
+     * (nome host non risolto, connessione rifiutata): la richiesta non e' arrivata
+     * a TermeGest, quindi ripeterla non puo' creare un doppione. Le chiamate SOAP
+     * passano dall'HTTP di PHP (ExtSoapEngine), che scrive "Could not connect to
+     * host"; i "cURL error 5/6/7" restano per un eventuale trasporto cURL. Un
+     * timeout ("Error Fetching http headers") NON e' fra questi: la richiesta puo'
+     * essere arrivata.
+     */
+    public static function is_pre_send_error(string $message): bool {
+        return (bool) preg_match('/cURL error (5|6|7):|Could not connect to host|php_network_getaddresses/i', $message);
     }
 
     /**
@@ -113,13 +137,11 @@ class TermeGest_API {
             try {
                 return $call();
             } catch (Exception $exception) {
-                $is_pre_send_curl_error = (bool) preg_match('/cURL error (5|6|7):/', $exception->getMessage());
-                if (!$is_pre_send_curl_error || $attempt >= $max_attempts) {
+                if (!self::is_pre_send_error($exception->getMessage()) || $attempt >= $max_attempts) {
                     throw $exception;
                 }
-                // Pausa breve e crescente: questo retry gira dentro
-                // woocommerce_payment_complete, cioe' nella richiesta di
-                // checkout del cliente, moltiplicata per il numero di codici.
+                // Pausa breve e crescente: i tentativi lunghi li fa il sync in
+                // background (Booking_TermeGest_Sync), con attese di minuti.
                 usleep(200000 * $attempt);
             }
         } while ($attempt < $max_attempts);
@@ -248,8 +270,12 @@ class TermeGest_API {
 
     /**
      * Crea prenotazione su TermeGest
-     * 
-     * @return array{status: bool, message: string}
+     *
+     * answered e' vero quando TermeGest ha risposto (con un si' o con un no);
+     * falso quando la chiamata e' finita in un'eccezione: in quel caso la
+     * prenotazione puo' essere arrivata comunque, salvo is_pre_send_error().
+     *
+     * @return array{status: bool, message: string, answered: bool, rows: null}
      */
     public function set_prenotazione(
         int $idDisponibilita,
@@ -292,11 +318,13 @@ class TermeGest_API {
             ));
 
             return [
-                'status' => $response->getSetPrenotazioneResult(), 
-                'message' => $response->getErrMsg()
+                'status' => (bool) $response->getSetPrenotazioneResult(),
+                'message' => (string) $response->getErrMsg(),
+                'answered' => true,
+                'rows' => null,
             ];
         } catch (Exception $exception) {
-            return ['status' => false, 'message' => $exception->getMessage()];
+            return ['status' => false, 'message' => $exception->getMessage(), 'answered' => false, 'rows' => null];
         }
     }
 
@@ -307,7 +335,9 @@ class TermeGest_API {
      * @param float $prezzo Prezzo
      * @param string $nome Nome cliente
      * @param string $email Email cliente
-     * @return array{status: bool, message: string}
+     * @return array{status: bool, message: string, answered: bool, rows: int|null}
+     *         answered: TermeGest ha risposto (anche con un rifiuto); rows: il
+     *         numero di AGGIORNATI, null se la risposta non lo contiene o non c'e'.
      */
     public function set_venduto(string $codice, float $prezzo, string $nome, string $email): array {
         if (self::is_simulated()) {
@@ -335,9 +365,9 @@ class TermeGest_API {
                 )
             ));
 
-            return self::parse_venduto_result((string) $response->getSetVendutoResult());
+            return self::parse_venduto_result((string) $response->getSetVendutoResult()) + ['answered' => true];
         } catch (Exception $exception) {
-            return ['status' => false, 'message' => $exception->getMessage()];
+            return ['status' => false, 'message' => $exception->getMessage(), 'answered' => false, 'rows' => null];
         }
     }
 
@@ -354,7 +384,7 @@ class TermeGest_API {
      * contata come tale, e su una riga con prenotazione faceva partire
      * setPrenotazione.
      *
-     * @return array{status: bool, message: string}
+     * @return array{status: bool, message: string, rows: int|null}
      */
     public static function parse_venduto_result(string $result): array {
         $result = trim($result);
@@ -363,19 +393,20 @@ class TermeGest_API {
             return [
                 'status' => false,
                 'message' => 'risposta non riconosciuta: "' . ('' === $result ? '(vuota)' : mb_substr($result, 0, 200)) . '"',
+                'rows' => null,
             ];
         }
 
         $rows = (int) $matches[1];
 
         if (1 === $rows) {
-            return ['status' => true, 'message' => $result];
+            return ['status' => true, 'message' => $result, 'rows' => 1];
         }
 
         $reason = 0 === $rows
             ? 'codice non trovato o gia\' venduto'
             : sprintf('%d righe aggiornate invece di 1', $rows);
 
-        return ['status' => false, 'message' => $reason . ' - ' . $result];
+        return ['status' => false, 'message' => $reason . ' - ' . $result, 'rows' => $rows];
     }
 }

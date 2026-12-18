@@ -1,17 +1,20 @@
 # Prova su staging2 delle scritture vere verso TermeGest
 
 Stato al 2026-12-18: **in attesa dei codici di prova** chiesti al gestore di TermeGest. Si fa prima di mandare in
-produzione i commit `a23359f` (motivo di setPrenotazione nella nota ed email all'admin) e `47b1ab4` (email dei codici
-sotto soglia). Quei due commit sono già su staging2 dal 2026-12-18.
+produzione i commit `a23359f` (motivo di setPrenotazione nella nota ed email allo staff), `47b1ab4` (email dei codici
+sotto soglia), `de256d9` (avvisi allo staff a biglietti@, mai da staging2) e il **sync in background** (Action
+Scheduler, stesso giorno).
 
 ## Scopo
 
 Vedere su TermeGest che, dopo un acquisto, i codici risultano **venduti** (setVenduto) e, per gli ingressi con
 prenotazione, **prenotati** sulla fascia giusta (setPrenotazione).
 
-I due commit non cambiano le chiamate a TermeGest: i parametri e l'ordine delle chiamate sono gli stessi di prima.
-Cambia solo l'uso della risposta, cioè la nota sull'ordine e l'email all'admin. Quindi la prova verifica il flusso che
-è già in produzione.
+I parametri delle chiamate sono gli stessi di prima. Cambiano **quando** partono e l'uso della risposta: dal sync in
+background le chiamate non partono più nel pagamento ma da un'azione di Action Scheduler (gruppo `skianet-termegest`),
+pochi secondi o minuti dopo. Quindi la prova verifica anche che su staging2 la coda parta davvero: le note di
+riepilogo arrivano dopo la nota "Sync TermeGest in coda", non insieme al pagamento. Se tardano, aprire una pagina
+dell'admin (fa partire la coda) o guardare Strumenti → Azioni pianificate, gruppo `skianet-termegest`.
 
 ## Perché staging2 così com'è non basta
 
@@ -30,9 +33,10 @@ Togliendo i due blocchi, staging2 scrive davvero su TermeGest con la chiave di p
   prenotazione va annullata su TermeGest alla fine della prova.
 - **Vendita registrata.** Su staging2 Stripe è in modalità test, ma TermeGest registra comunque prezzo e cliente.
   Questi dati vanno annullati o segnalati al gestore.
-- **Email vere.** Su staging2 WP Mail SMTP spedisce davvero. Con 20 codici per prodotto parte subito l'avviso "Codici in
-  esaurimento" all'`admin_email` (copiato dalla produzione: `info@laviadelleterme.it`). Se serve, prima va cambiato
-  l'`admin_email` di staging2 (Impostazioni → Generali).
+- **Email vere.** Su staging2 WP Mail SMTP spedisce davvero. Gli avvisi allo staff (scorta bassa, codici non
+  registrati) da `de256d9` su staging2 non partono, salvo che nel wp-config ci sia `SKIANET_EMAIL_STAFF`: per vedere
+  l'email del passo 5 aggiungere `define( 'SKIANET_EMAIL_STAFF', '<proprio indirizzo>' );` e toglierlo alla fine. Senza,
+  l'avviso resta nel log `skianet-staff`.
 
 ## Da chiedere al gestore di TermeGest
 
@@ -55,13 +59,14 @@ Togliendo i due blocchi, staging2 scrive davvero su TermeGest con la chiave di p
 4. Su TermeGest: i codici risultano venduti, con prezzo e cliente, e quelli dell'ordine 1 sono prenotati su data e
    fascia giuste.
 5. Facoltativo, per provare l'email di errore: un ordine con un codice `STAGING-…`. TermeGest rifiuta il setVenduto
-   (`AGGIORNATI: 0`) senza cambiare niente da lui. Arrivano la nota "ATTENZIONE … NON sincronizzati" e, sulla riga con
-   prenotazione, l'email "prenotazione non registrata su TermeGest" con "setVenduto fallito". In questo caso
-   setPrenotazione non parte.
+   (`AGGIORNATI: 0`) senza cambiare niente da lui. Arrivano la nota "ATTENZIONE … NON sincronizzati" (o "Errori sync"
+   sulla riga con prenotazione) e una sola email allo staff, "codici non registrati" o "prenotazione non registrata su
+   TermeGest", con "setVenduto rifiutato". In questo caso setPrenotazione non parte, e "Reinvia a TermeGest" dalle
+   azioni dell'ordine lo rimanda (riceverà di nuovo 0).
 6. Alla fine:
    - rimettere `SKIANET_TERMEGEST_SIMULATO` nel wp-config (lo riscrive anche `riallinea-staging2.sh`, ma fino ad
      allora staging2 scriverebbe su TermeGest a ogni ordine);
    - annullare su TermeGest vendite e prenotazioni di prova;
-   - rimettere l'`admin_email` se è stato cambiato.
+   - togliere `SKIANET_EMAIL_STAFF` se è stata aggiunta.
 
 Poi la produzione: GitHub → Actions → "Deploy in produzione", prima con "Solo prova", poi l'invio vero.

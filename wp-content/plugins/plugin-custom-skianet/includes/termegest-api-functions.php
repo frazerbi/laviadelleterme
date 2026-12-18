@@ -39,7 +39,7 @@ function skianet_termegest_get_disponibilita(int $month, int $year, string $cate
 /**
  * Crea prenotazione
  * 
- * @return array{status: bool, message: string}
+ * @return array{status: bool, message: string, answered: bool, rows: null}
  */
 function skianet_termegest_set_prenotazione(
     int $idDisponibilita,
@@ -80,7 +80,7 @@ function skianet_termegest_set_prenotazione(
  * @param float $prezzo Prezzo
  * @param string $nome Nome cliente
  * @param string $email Email cliente
- * @return array{status: bool, message: string} Esito operazione
+ * @return array{status: bool, message: string, answered: bool, rows: int|null} Esito operazione
  */
 function skianet_termegest_set_venduto(string $codice, float $prezzo, string $nome, string $email): array {
     return TermeGest_API::get_instance()->set_venduto($codice, $prezzo, $nome, $email);

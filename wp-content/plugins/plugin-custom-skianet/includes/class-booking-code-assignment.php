@@ -177,9 +177,9 @@ class Booking_Code_Assignment {
         }
 
         // Il flag si salva PRIMA del lavoro: e' una prenotazione del turno, non
-        // un attestato di riuscita. Un fallimento a meta' strada non si ripara
-        // da solo, resta la nota d'ordine - e' la scelta voluta, un doppione su
-        // TermeGest e' piu' difficile da correggere di un sync mancato.
+        // un attestato di riuscita, e impedisce di mettere in coda due volte lo
+        // stesso ordine. Le riprese e i nuovi tentativi verso TermeGest li gestisce
+        // Booking_TermeGest_Sync, che tiene lo stato di ogni codice.
         $order->update_meta_data('_skianet_payment_processed', current_time('mysql'));
         $order->save();
 
@@ -190,11 +190,14 @@ class Booking_Code_Assignment {
             $order->add_order_note('Codici di accesso alle terme assegnati.');
         }
 
-        // ✅ STEP 2: Sincronizza con TermeGest - anche con codici mancanti: gli altri
-        // articoli vanno inviati, e per quelli scoperti il sync lascia la sua nota.
+        // ✅ STEP 2: Sync con TermeGest in background - anche con codici mancanti:
+        // gli altri articoli vanno inviati, e per quelli scoperti il sync lascia la
+        // sua nota. Non qui dentro: questa e' la richiesta di pagamento del
+        // cliente, e con decine di codici superava il limite di durata di
+        // SiteGround (ordine 117832 su pro, 30/11/2026), fermando a meta' anche
+        // l'email con i codici che parte dopo su questo stesso hook.
         if (class_exists('Booking_TermeGest_Sync')) {
-            $sync = Booking_TermeGest_Sync::get_instance();
-            $sync->sync_order_to_termegest($order_id);
+            Booking_TermeGest_Sync::get_instance()->queue_order($order_id);
         }
     }
 
